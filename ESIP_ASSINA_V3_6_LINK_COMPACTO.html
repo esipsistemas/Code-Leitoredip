@@ -1,1 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>ESIP ASSINA — Plataforma V3.5</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102945;--line:#21486c;--blue:#39a7ff;--cyan:#64d8ff;--text:#edf6ff;--muted:#a9bfd4;--green:#25c78a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#12365b 0,#071426 42%,#040b14 100%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid #1b4265;background:#071426dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:1px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 18px #168ce955;font-size:20px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.status{font-size:11px;color:#8de7c2;border:1px solid #236b57;padding:6px 10px;border-radius:20px}
+main{max-width:1180px;margin:24px auto;padding:0 16px 45px}.intro{margin:0 0 20px}.intro h2{font-size:clamp(23px,4vw,32px);margin:0 0 5px}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#102945ee,#091a2eee);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 15px 40px #0003}.panel h3{font-size:15px;margin:0 0 14px;color:#d9efff;letter-spacing:.4px}.section{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #1d3c5a}.section:last-child{border:0;margin:0;padding:0}
+label{display:block;font-size:12px;color:#b9cee0;margin:0 0 6px}input,textarea,select{width:100%;border:1px solid #2a5277;background:#07182b;color:#f2f8ff;border-radius:9px;padding:11px 12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a7ff20}input[type=file]{padding:8px;font-size:12px}input[type=color]{height:42px;padding:4px}textarea{min-height:130px;resize:vertical}.field{margin-bottom:12px}.hint{font-size:11px;color:#8faac2;margin-top:6px}.btn{border:0;border-radius:10px;padding:12px 14px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,#1688e8,#36baff);color:#031426;box-shadow:0 7px 20px #1688e833}.btn.secondary{background:#163451;color:#dcefff;border:1px solid #2b5b82;box-shadow:none}.btn.ghost{background:transparent;color:#b9d7ef;border:1px solid #2b5274;box-shadow:none}.btn.pdf-btn{width:100%;margin-top:8px;background:linear-gradient(100deg,#159c6b,#25c78a);color:#031b12;box-shadow:0 7px 20px #25c78a33}.btn.sign-main{width:100%;min-height:54px;font-size:15px;margin-top:12px;background:linear-gradient(100deg,#159c6b,#25c78a);color:#031b12;box-shadow:0 8px 24px #25c78a44}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .btn{flex:1}
+.preview-wrap{position:sticky;top:100px}.preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.preview-top h3{margin:0}.paper{background:#fff;color:#172333;min-height:720px;position:relative;padding:44px 48px 38px;overflow:hidden;border-radius:4px;box-shadow:0 20px 55px #0007}.paper-content{position:relative;z-index:1}.watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;opacity:.075;transform:rotate(-28deg);font-size:40px;font-weight:900;text-align:center;color:#163b60;word-break:break-word}.doc-head{display:flex;align-items:center;gap:16px;border-bottom:2px solid #d9e4ed;padding-bottom:16px;margin-bottom:24px}.doc-logo{width:76px;height:76px;object-fit:contain;display:none}.doc-org{font-size:19px;font-weight:800;color:#123454}.doc-sub{font-size:12px;color:#62758a;letter-spacing:1.2px;text-transform:uppercase}.doc-title{text-align:center;font-size:22px;font-weight:800;margin:22px 0;color:#172f48}.doc-body{font-family:Arial,sans-serif;font-size:16px;line-height:1.7;white-space:pre-wrap;min-height:100px;overflow-wrap:anywhere}.meta{font:13px/1.55 Arial;color:#52677b;margin-top:20px;border-top:1px solid #dbe4ec;padding-top:11px}.signatures{display:grid;grid-template-columns:minmax(220px,360px);justify-content:center;margin-top:30px;align-items:end}.sig-block{border-top:1px solid #68798a;padding-top:8px;font-size:13px;line-height:1.45;text-align:center;min-height:42px}.sig-image{max-width:100%;height:48px;object-fit:contain;display:block;margin:0 auto 2px;position:relative}.qr-dummy{width:58px;height:58px;border:1px dashed #8da0b3;display:grid;place-items:center;text-align:center;font-size:8px;color:#63788c;padding:4px}.footer{font:10.5px/1.45 Arial;color:#718296;text-align:center;margin-top:25px}
+canvas{width:100%;height:150px;background:#fff;border-radius:9px;border:1px solid #b9c8d5;touch-action:none;display:block}.canvas-tools{display:flex;justify-content:space-between;align-items:center;margin:7px 0 0;color:var(--muted);font-size:11px}.success{background:#0c3029;border:1px solid #236b57;color:#a5f0d1;border-radius:10px;padding:10px;font-size:12px;display:none;margin-top:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:650px;padding:30px 24px}.head{align-items:flex-start}.status{display:none}}
+@media print{body{background:#fff!important;color:#000!important}.no-print,header,.intro,.panel,.preview-top{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.preview-wrap{position:static}.paper{box-shadow:none;border-radius:0;width:100%;height:auto;min-height:0;padding:5mm 6mm;overflow:visible;page-break-after:auto;break-inside:auto}.watermark{opacity:.075}.doc-body{min-height:0;font-size:11.5px;line-height:1.42}.doc-title{font-size:16px;margin:12px 0}.doc-head{margin-bottom:12px;padding-bottom:9px}.signatures{margin-top:18px}.auth-row{margin-top:12px}.footer{margin-top:12px}.photo-print{margin-top:8px;gap:6px}@page{size:A4;margin:8mm}}
 
+.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.photo-thumb{position:relative;background:#07182b;border:1px solid #2a5277;border-radius:9px;padding:6px;min-width:0}
+.photo-thumb img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:6px}
+.photo-thumb button{width:100%;margin-top:5px;padding:6px;border:1px solid #795050;background:#3b2028;color:#ffe5e5;border-radius:7px}
+.photo-print{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.photo-print img{width:100%;max-height:250px;object-fit:contain;border:1px solid #d5dde5;padding:3px}
+#qrCode{width:82px;height:82px;min-width:82px;background:#fff;color:#172333;border:1px solid #8da0b3;display:grid;place-items:center;padding:3px;overflow:hidden}
+#qrCode img{width:100%;height:100%;object-fit:contain}
+@media print{.photo-print{break-inside:auto}.photo-print img{max-height:125px;break-inside:avoid;page-break-inside:avoid}.signatures,.doc-head{break-inside:avoid;page-break-inside:avoid}}
+
+.auth-row{display:grid;grid-template-columns:120px minmax(0,1fr) 82px;justify-content:initial;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid #dbe4ec;break-inside:avoid;page-break-inside:avoid}
+.auth-seal{width:132px;min-width:132px;height:132px;border:3px double #176aa4;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#14527f;background:radial-gradient(circle,#fff 52%,#eaf6ff 53%,#fff 72%);box-shadow:inset 0 0 0 4px #d8edff;position:relative}
+.auth-seal:before{content:"";position:absolute;inset:7px;border:1px solid #4d9bd0;border-radius:50%}
+.seal-brand{font:900 13px Arial;letter-spacing:1px}.seal-check{font:900 27px Arial;line-height:1.1;color:#1685c9}.seal-caption{font:700 8px/1.25 Arial;letter-spacing:.5px;max-width:100px}.seal-code{font:700 8px monospace;margin-top:4px;max-width:108px;overflow-wrap:anywhere}
+.auth-details{flex:1;min-width:0;font:12px/1.55 Arial;color:#52677b}.auth-details strong{color:#173d5d}.hash-print{overflow-wrap:anywhere;word-break:break-word;font:10px/1.45 monospace}
+@media(max-width:520px){.auth-row{grid-template-columns:108px minmax(0,1fr);gap:7px}.auth-row #qrCode{grid-column:1 / -1;justify-self:end}.auth-seal{width:108px;min-width:108px;height:108px}.seal-brand{font-size:10px}.seal-check{font-size:22px}}
+@media print{.auth-row,.auth-seal,.signatures>div{break-inside:avoid;page-break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sig-image{height:44px;margin:0 auto 2px}.sig-block{min-height:34px;padding-top:6px}.auth-row{grid-template-columns:112px minmax(0,1fr) 76px;gap:9px}#qrCode{width:76px;height:76px;min-width:76px}.auth-seal{width:112px;min-width:112px;height:112px}}
+
+@media print{
+  .doc-body{font-size:13px;line-height:1.5}
+  .meta{font-size:11.5px;line-height:1.5}
+  .sig-block{font-size:11.5px;line-height:1.4}
+  .auth-details{font-size:10.5px;line-height:1.45}
+  .hash-print{font-size:9px;line-height:1.4}
+  .seal-caption{font-size:7.5px}
+  .seal-code{font-size:7.5px}
+  .footer{font-size:9.5px;line-height:1.4}
+}
+
+.auth-seal{
+  border:4px double #145b91;
+  background:radial-gradient(circle at center,#ffffff 0 46%,#eaf5ff 47% 53%,#ffffff 54% 69%,#dcefff 70% 73%,#ffffff 74%);
+  box-shadow:inset 0 0 0 3px #d5eaff, inset 0 0 14px #5ca9df55, 0 1px 4px #123b5a22;
+}
+.auth-seal:before{inset:8px;border:1.5px solid #3989c2}
+.auth-seal:after{content:"REGISTRO LOCAL";position:absolute;bottom:15px;font:700 7px Arial;letter-spacing:1px;color:#39749e}
+.seal-brand{font-size:14px;letter-spacing:1.1px;color:#103f68}
+.seal-check{font-size:30px;color:#087fc2;text-shadow:0 1px 0 #fff}
+.seal-caption{font-size:8.5px;line-height:1.3;max-width:104px;letter-spacing:.65px}
+.seal-code{font-size:8.5px;line-height:1.2;max-width:108px;margin-top:3px}
+.auth-details{font-size:12.5px;line-height:1.6}
+.hash-print{font-size:10.5px;line-height:1.5}
+@media(max-width:520px){
+  .auth-seal:after{font-size:6px;bottom:11px}
+  .seal-brand{font-size:10px}
+  .seal-check{font-size:22px}
+  .seal-caption{font-size:7.5px}
+  .seal-code{font-size:7px}
+}
+@media print{
+  .auth-row{grid-template-columns:124px minmax(0,1fr) 76px;gap:8px}
+  .auth-seal{width:122px;min-width:122px;height:122px}
+  .auth-seal:before{inset:7px}
+  .auth-seal:after{bottom:13px;font-size:6.5px}
+  .seal-brand{font-size:12px}
+  .seal-check{font-size:26px}
+  .seal-caption{font-size:8px;line-height:1.25;max-width:96px}
+  .seal-code{font-size:7.5px;max-width:100px}
+  .auth-details{font-size:11.5px;line-height:1.5}
+  .hash-print{font-size:9.5px;line-height:1.45}
+}
+
+.paper,.paper *:not(.watermark){font-family:Arial,Helvetica,sans-serif}
+.doc-body{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6}
+.doc-title{font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700}
+.doc-org{font-family:Arial,Helvetica,sans-serif}
+.meta{font:13px/1.5 Arial,Helvetica,sans-serif}
+.sig-block{font:13px/1.45 Arial,Helvetica,sans-serif}
+.auth-details{font:12px/1.55 Arial,Helvetica,sans-serif}
+.hash-print{font:10px/1.45 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.footer{font:10px/1.45 Arial,Helvetica,sans-serif}
+
+@media print{
+  .doc-body{font:12pt/1.5 Arial,Helvetica,sans-serif}
+  .doc-title{font:700 14pt/1.3 Arial,Helvetica,sans-serif}
+  .doc-org{font:700 13pt/1.3 Arial,Helvetica,sans-serif}
+  .doc-sub{font:10pt/1.3 Arial,Helvetica,sans-serif}
+  .meta{font:10pt/1.5 Arial,Helvetica,sans-serif}
+  .sig-block{font:10.5pt/1.4 Arial,Helvetica,sans-serif}
+  .auth-details{font:9.5pt/1.45 Arial,Helvetica,sans-serif}
+  .hash-print{font:8.5pt/1.4 Arial,Helvetica,sans-serif}
+  .seal-brand{font-family:Arial,Helvetica,sans-serif}
+  .seal-caption{font-family:Arial,Helvetica,sans-serif}
+  .seal-code{font-family:Arial,Helvetica,sans-serif}
+  .footer{font:8.5pt/1.4 Arial,Helvetica,sans-serif}
+}
+
+/* Tela simples e direta para quem recebe o link */
+#recipientBox{display:none}
+body.recipient-mode #recipientBox{display:block}
+body.recipient-mode #senderPanelSections{display:none}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="head"><div class="brand"><div class="mark">E</div><div><h1>ESIP ASSINA</h1><small>GERADORA DE DOCUMENTOS</small></div></div><div class="status">● V3.5 · LINK COMPACTO</div></div></header>
+<main>
+<div class="intro no-print"><h2>Documentos profissionais, sem papel.</h2><p>Você preenche o documento e gera o link ou o PDF com o botão. Quem recebe abre, assina e gera o PDF final e o arquivo de validação — sem armazenar contratos na ESIP.</p></div>
+<div class="layout">
+<section class="panel no-print">
+  <!-- TELA SIMPLES DE QUEM RECEBE O LINK -->
+  <div id="recipientBox">
+    <h3>ASSINAR DOCUMENTO</h3>
+    <p class="hint" style="margin-bottom:14px">Confira o documento ao lado, informe seu nome completo e assine no quadro abaixo para gerar o PDF final e o arquivo JSON de validação com código, selo e QR Code.</p>
+    <div class="field">
+      <label for="signerNameSimple">Seu nome completo *</label>
+      <input id="signerNameSimple" autocomplete="name" placeholder="Digite seu nome completo">
+    </div>
+    <div class="field">
+      <label>Sua assinatura *</label>
+      <canvas id="signatureSimple" width="900" height="240"></canvas>
+      <div class="canvas-tools"><span>Desenhe com o dedo ou mouse</span><button class="btn ghost" id="clearSigSimple" type="button">Limpar</button></div>
+    </div>
+    <div class="field">
+      <label style="display:flex;gap:9px;align-items:flex-start">
+        <input id="consentSimple" type="checkbox" style="width:auto;margin-top:3px">
+        <span>Declaro que li o documento e que esta assinatura é minha.</span>
+      </label>
+    </div>
+    <button class="btn sign-main" id="signSimpleBtn" type="button">ASSINAR E GERAR PDF + VALIDAÇÃO</button>
+    <div class="success" id="simpleSuccess"></div>
+    <button class="btn secondary" id="downloadJsonAgainBtn" type="button" style="width:100%;margin-top:10px;display:none">BAIXAR ARQUIVO DE VALIDAÇÃO (.JSON)</button>
+  </div>
+
+  <!-- TELA DO PROFISSIONAL (SÓ PREENCHE E GERA LINK/PDF COM BOTÃO) -->
+  <div id="senderPanelSections">
+    <div class="section" style="background:#0b2944;border:1px solid #2875a8;border-radius:12px;padding:13px">
+      <h3>GERAR ENVIO PARA QUEM VAI ASSINAR</h3>
+      <p style="font-size:12px;color:#c4d9eb;margin:0 0 10px">Você não precisa assinar aqui. Preencha os dados do documento e gere o link ou o PDF com o botão clicável para enviar a quem vai assinar.</p>
+      <div class="actions"><button class="btn" id="makeEnvelopeBtn" type="button">GERAR LINK DE ASSINATURA</button><button class="btn secondary" id="copyLinkBtn" type="button" disabled>COPIAR LINK</button></div>
+      <button class="btn pdf-btn" id="downloadInvitePdfBtn" type="button">📄 GERAR PDF COM BOTÃO DE ASSINATURA</button>
+      <div class="hint" id="envelopeStatus" role="status" aria-live="polite">Preencha o documento e gere o PDF com o botão ou o link.</div>
+    </div>
+    <div class="section">
+      <h3>01 · Sua identidade (empresa / profissional)</h3>
+      <div class="field"><label for="office">Nome da empresa / profissional</label><input id="office" placeholder="Ex.: Escritório Silva Advocacia"></div>
+      <div class="field"><label for="logo">Logotipo (imagem)</label><input id="logo" type="file" accept="image/*"><div class="hint">A imagem é utilizada somente nesta sessão do navegador.</div></div>
+      <div class="field"><label for="watermark">Texto da marca d'água</label><input id="watermark" placeholder="Nome da empresa / profissional"></div>
+    </div>
+    <div class="section">
+      <h3>02 · Dados do documento</h3>
+      <div class="field"><label for="title">Título</label><input id="title" value="INSTRUMENTO PARTICULAR"></div>
+      <div class="field"><label for="docType">Tipo de documento</label><select id="docType"><option>Contrato</option><option>Procuração</option><option>Declaração</option><option>Autorização</option><option>Termo de responsabilidade</option><option>Outro documento particular</option></select></div>
+      <div class="field"><label for="bodyText">Conteúdo do documento</label><textarea id="bodyText" placeholder="Digite ou cole aqui o conteúdo do documento..."></textarea></div>
+      <div class="field"><label for="signerDate">Data e hora</label><input id="signerDate" readonly></div>
+      <div class="actions"><button class="btn secondary" id="refreshBtn" type="button">ATUALIZAR PRÉVIA</button></div>
+    </div>
+    <div class="section">
+      <h3>03 · Conferir arquivo de validação</h3>
+      <div class="field"><label for="verifyFile">Selecionar o arquivo JSON de evidências</label><input id="verifyFile" type="file" accept="application/json,.json"></div>
+      <div id="verifyResult" class="success" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="preview-wrap">
+  <div class="preview-top no-print"><h3>Prévia do documento</h3><span style="font-size:11px;color:var(--muted)">Formato A4 aproximado</span></div>
+  <article class="paper" id="paper">
+    <div class="watermark" id="wmPreview">NOME DA EMPRESA</div>
+    <div class="paper-content">
+      <div class="doc-head"><img class="doc-logo" id="logoPreview" alt="Logotipo da empresa"><div><div class="doc-org" id="officePreview">NOME DA EMPRESA</div><div class="doc-sub">Documento particular</div></div></div>
+      <div class="doc-title" id="titlePreview">INSTRUMENTO PARTICULAR</div>
+      <div class="doc-body" id="bodyPreview">O conteúdo do documento aparecerá aqui.
+
+Digite o texto no painel ao lado para visualizar a composição.</div>
+      <div class="meta"><strong>Tipo:</strong> <span id="typePreview">Contrato</span><br><strong>Data de emissão:</strong> <span id="datePreview"></span></div>
+      <div class="signatures">
+        <div><img class="sig-image" id="sigPreview" alt="" style="display:none"><div class="sig-block"><strong id="signer1Preview">Aguardando assinatura</strong><br>Assinatura na tela</div></div>
+      </div>
+      <div class="auth-row">
+        <div class="auth-seal">
+          <div class="seal-brand">ESIP ASSINA</div><div class="seal-check">✓</div>
+          <div class="seal-caption" id="sealCaption">AGUARDANDO ASSINATURA</div>
+          <div class="seal-code" id="sealCode">SEM CÓDIGO</div>
+        </div>
+        <div class="auth-details">
+          <strong>IDENTIFICAÇÃO E INTEGRIDADE</strong><br>
+          Código: <span id="validationCode">Aguardando assinatura</span><br>
+          Situação: <span id="validationStatus">Aguardando assinatura</span><br>
+          SHA-256:<br><span class="hash-print" id="hashPreview">Será gerado ao assinar</span>
+          <div style="margin-top:5px">Selo visual de registro local. A consulta pública e a confirmação de identidade dependem de serviços adicionais.</div>
+        </div>
+        <div id="qrCode" class="qr-dummy">QR<br>AGUARDANDO</div>
+      </div>
+      <div class="footer">Documento preparado por ferramenta de geração local · A validade e a autoria dependem dos mecanismos de assinatura efetivamente implementados.</div>
+    </div>
+  </article>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['office','watermark','title','docType','bodyText'];
+let logoData='', validationPrepared=false, hashSnapshot='', codeSnapshot='', signerNameValue='', lastReportPayload=null;
+const issuedAt=new Date();
+function stamp(d=issuedAt){return d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'medium'})}
+$('signerDate').value=stamp();
+
+function setupSignature(canvasId,clearId){
+ const c=$(canvasId),cx=c.getContext('2d');let drawing=false,has=false,lastPoint=null;
+ cx.strokeStyle='#142f4a';cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';
+ function point(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+ c.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;lastPoint=point(e);if(c.setPointerCapture)c.setPointerCapture(e.pointerId);cx.beginPath();cx.arc(lastPoint.x,lastPoint.y,cx.lineWidth/2,0,Math.PI*2);cx.fillStyle=cx.strokeStyle;cx.fill();has=true;invalidate('Assinatura alterada');update()});
+ c.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);cx.beginPath();cx.moveTo(lastPoint.x,lastPoint.y);cx.lineTo(p.x,p.y);cx.stroke();lastPoint=p;has=true;invalidate('Assinatura alterada');update()});
+ const stop=()=>{drawing=false;lastPoint=null};c.addEventListener('pointerup',stop);c.addEventListener('pointercancel',stop);c.addEventListener('lostpointercapture',stop);
+ $(clearId).onclick=()=>{cx.clearRect(0,0,c.width,c.height);has=false;invalidate('Assinatura limpa');update()};
+ return {canvas:c,has:()=>has,data:()=>has?c.toDataURL('image/png'):'',_clear:()=>{cx.clearRect(0,0,c.width,c.height);has=false}};
+}
+const sigSimple=setupSignature('signatureSimple','clearSigSimple');
+
+function triggerJsonDownload(report){
+ if(!report || !report.codigo)return;
+ const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download=report.codigo+'-validacao.json';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function invalidate(message='Aguardando assinatura'){
+ if(validationPrepared){validationPrepared=false;codeSnapshot='';hashSnapshot='';lastReportPayload=null;$('downloadJsonAgainBtn').style.display='none';$('validationStatus').textContent=message;$('sealCaption').textContent='AGUARDANDO ASSINATURA';$('sealCode').textContent='SEM CÓDIGO';$('hashPreview').textContent='Será gerado ao assinar';$('qrCode').innerHTML='QR AGUARDANDO';$('qrCode').className='qr-dummy';}
+}
+$('logo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{logoData=reader.result;$('logoPreview').src=logoData;$('logoPreview').style.display='block';invalidate();update()};reader.readAsDataURL(f)});
+function update(){
+ const office=$('office').value.trim()||'NOME DA EMPRESA';
+ $('officePreview').textContent=office;$('wmPreview').textContent=$('watermark').value.trim()||office;
+ $('titlePreview').textContent=$('title').value.trim()||'DOCUMENTO PARTICULAR';$('typePreview').textContent=$('docType').value;
+ $('bodyPreview').textContent=$('bodyText').value||'O conteúdo do documento aparecerá aqui.';
+ $('signer1Preview').textContent=signerNameValue.trim()||'Aguardando assinatura';
+ $('datePreview').textContent=$('signerDate').value;
+ const el=$('sigPreview');
+ if(sigSimple.has()){el.src=sigSimple.data();el.style.display='block'}else{el.removeAttribute('src');el.style.display='none'}
+}
+
+async function prepareValidation(options={downloadJson:true}){
+ const shouldDownloadJson=options.downloadJson!==false;
+ const nome=signerNameValue.trim();
+ if(!$('bodyText').value.trim()){alert('Conteúdo do documento vazio.');return false}
+ if(!nome){alert('Digite seu nome completo antes de assinar.');$('signerNameSimple').focus();return false}
+ if(!$('consentSimple').checked){alert('Marque a caixinha confirmando que leu o documento e que a assinatura é sua.');$('consentSimple').focus();return false}
+ if(!sigSimple.has()){alert('Faça sua assinatura no quadro antes de continuar.');$('signatureSimple').scrollIntoView({behavior:'smooth',block:'center'});return false}
+ if(!window.crypto?.subtle){alert('SHA-256 indisponível neste contexto. Abra o arquivo em HTTPS ou localhost.');return false}
+ const data={produto:'ESIP ASSINA',empresa:$('office').value.trim(),titulo:$('title').value.trim(),tipo:$('docType').value,conteudo:$('bodyText').value,assinante:nome,assinatura:sigSimple.data(),dataAssinatura:$('signerDate').value,consentimento:$('consentSimple').checked,marcaDagua:$('watermark').value.trim(),logo:logoData};
+ const canonical=JSON.stringify(data);const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+ const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const shortId='ESIP-'+hash.slice(0,16).toUpperCase();
+ hashSnapshot=hash;codeSnapshot=shortId;validationPrepared=true;
+ const report={produto:'ESIP ASSINA',codigo:shortId,sha256:hash,dataLocal:$('signerDate').value,documento:$('title').value,tipo:$('docType').value,assinante:nome,assinaturaCapturada:!!sigSimple.data(),consentimento:$('consentSimple').checked,arquivoDeEvidencias:data,aviso:'Registro local. O selo e o QR não comprovam identidade nem oferecem consulta pública online. O hash permite comparar a integridade dos dados incluídos no relatório, mas não é autenticação nem trilha de auditoria independente.'};
+ lastReportPayload=report;
+ $('hashPreview').textContent=hash;$('validationCode').textContent=shortId;$('validationStatus').textContent='Assinado e registrado localmente';$('sealCaption').textContent='ASSINATURA REGISTRADA';$('sealCode').textContent=shortId;
+ const qr=$('qrCode');qr.innerHTML='';qr.className='qr-dummy';const payload='ESIP ASSINA | '+shortId+' | SHA-256:'+hash+' | REGISTRO LOCAL';
+ if(window.QRCode){new QRCode(qr,{text:payload,width:82,height:82,correctLevel:QRCode.CorrectLevel.M})}else{qr.textContent='QR indisponível'}
+ if(shouldDownloadJson){
+  triggerJsonDownload(report);
+ }
+ $('downloadJsonAgainBtn').style.display='block';
+ update();
+ return true;
+}
+
+$('downloadJsonAgainBtn').onclick=()=>{
+ if(!lastReportPayload)return;
+ triggerJsonDownload(lastReportPayload);
+};
+
+function bytesToBase64Url(bytes){let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'')}
+function base64UrlToBytes(value){const b64=value.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(b64);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+async function compressEnvelope(env){const raw=new TextEncoder().encode(JSON.stringify(env));if(!window.CompressionStream)throw new Error('Este navegador não oferece compactação de link. Atualize o navegador ou use Chrome.');const stream=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+async function decompressEnvelope(encoded){const bytes=base64UrlToBytes(encoded);if(!window.DecompressionStream)throw new Error('Este navegador não consegue abrir este link compactado. Atualize o navegador.');const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));const raw=await new Response(stream).arrayBuffer();return JSON.parse(new TextDecoder().decode(raw))}
+
+async function makeEnvelope(){
+ const content=$('bodyText').value.trim();
+ if(!content){alert('Preencha o conteúdo do documento antes de gerar o link.');$('bodyText').focus();return null}
+ const envelopeId='ENV-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const envelope=['ESIP-A1',envelopeId,$('office').value.trim(),$('watermark').value.trim(),$('title').value.trim(),$('docType').value,content];
+ try{
+  const packed=await compressEnvelope(envelope);const link=location.href.split('#')[0]+'#esip='+bytesToBase64Url(packed);
+  if(link.length>12000){alert('O texto ainda gerou um link grande ('+link.length+' caracteres). Reduza o conteúdo do documento.');return null}
+  window.__esipLastLink=link;window.__esipLastEnvelopeId=envelopeId;$('copyLinkBtn').disabled=false;$('envelopeStatus').textContent='Link compacto pronto ('+link.length+' caracteres). Fotos e logotipo não entram no link. A ESIP não armazena o documento.';
+  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(link);$('envelopeStatus').textContent+=' Link copiado.'}catch(_){$('envelopeStatus').textContent+=' Use o botão COPIAR LINK para copiar manualmente.'}}
+  return {link,envelopeId};
+ }catch(err){alert('Não foi possível gerar o link: '+err.message);return null}
+}
+
+async function generateInvitePdfWithButton(){
+ if(!window.jspdf || !window.jspdf.jsPDF){alert('Biblioteca jsPDF não carregada. Verifique sua conexão.');return}
+ const res=await makeEnvelope();
+ if(!res)return;
+ const {link,envelopeId}=res;
+ if(link.length>3500){
+  const ok=confirm('Este documento gerou um link longo ('+link.length+' caracteres). Alguns leitores de PDF podem cortar links muito extensos. Deseja gerar o PDF com o botão mesmo assim?');
+  if(!ok)return;
+ }
+ const {jsPDF}=window.jspdf;
+ const doc=new jsPDF({unit:'mm',format:'a4'});
+ const pageW=doc.internal.pageSize.getWidth();
+ const margin=18;
+ const contentW=pageW-margin*2;
+ const office=$('office').value.trim()||'ESIP ASSINA';
+ const title=$('title').value.trim()||'DOCUMENTO PARTICULAR';
+ const docType=$('docType').value||'Documento';
+ const bodyPreviewText=$('bodyText').value.trim().slice(0,700)+($('bodyText').value.trim().length>700?'...':'');
+
+ doc.setFillColor(7,20,38);
+ doc.rect(0,0,pageW,34,'F');
+ doc.setTextColor(100,216,255);
+ doc.setFont('helvetica','bold');
+ doc.setFontSize(16);
+ doc.text('ESIP ASSINA',margin,15);
+ doc.setTextColor(237,246,255);
+ doc.setFont('helvetica','normal');
+ doc.setFontSize(10);
+ doc.text('CONVITE PARA ASSINATURA DIGITAL · '+office.toUpperCase(),margin,24);
+
+ let y=46;
+ doc.setTextColor(23,47,72);
+ doc.setFont('helvetica','bold');
+ doc.setFontSize(14);
+ doc.text(title,margin,y);
+
+ y+=8;
+ doc.setFont('helvetica','normal');
+ doc.setFontSize(10);
+ doc.setTextColor(82,103,123);
+ doc.text('Tipo: '+docType+'   |   Código do envelope: '+envelopeId+'   |   Data: '+stamp(new Date()),margin,y);
+
+ y+=12;
+ const btnX=margin, btnY=y, btnW=contentW, btnH=16;
+ doc.setFillColor(22,136,232);
+ doc.roundedRect(btnX,btnY,btnW,btnH,3,3,'F');
+ doc.setDrawColor(54,186,255);
+ doc.setLineWidth(0.5);
+ doc.roundedRect(btnX,btnY,btnW,btnH,3,3,'S');
+ doc.setTextColor(255,255,255);
+ doc.setFont('helvetica','bold');
+ doc.setFontSize(11.5);
+ doc.text('CLIQUE AQUI PARA ABRIR E ASSINAR O DOCUMENTO',pageW/2,btnY+10.2,{align:'center'});
+ doc.link(btnX,btnY,btnW,btnH,{url:link});
+
+ y+=26;
+ doc.setTextColor(23,47,72);
+ doc.setFont('helvetica','bold');
+ doc.setFontSize(11);
+ doc.text('Resumo do documento:',margin,y);
+
+ y+=7;
+ doc.setFont('helvetica','normal');
+ doc.setFontSize(10);
+ doc.setTextColor(35,52,70);
+ const lines=doc.splitTextToSize(bodyPreviewText,contentW);
+ const maxLines=Math.min(lines.length,32);
+ doc.text(lines.slice(0,maxLines),margin,y);
+
+ const fileName=envelopeId+'-ASSINATURA.pdf';
+ doc.save(fileName);
+ $('envelopeStatus').textContent='PDF "'+fileName+'" gerado com o botão clicável embutido.';
+}
+
+async function loadEnvelope(env){
+ let d, envelopeId='';
+ if(Array.isArray(env)&&env[0]==='ESIP-A1'&&env.length>=7){
+  envelopeId=env[1]||'ENVELOPE';
+  d={empresa:env[2],marcaDagua:env[3],titulo:env[4],tipo:env[5],conteudo:env[6]};
+ }else if(env&&env.formato==='ESIP-ASSINA-ENVELOPE'&&env.documento&&env.documento.conteudo){
+  d=env.documento;envelopeId=env.id||'ENVELOPE';
+ }else{
+  throw new Error('Este link não contém um documento ESIP ASSINA válido.');
+ }
+ $('office').value=d.empresa||'';$('watermark').value=d.marcaDagua||'';$('title').value=d.titulo||'DOCUMENTO PARTICULAR';$('docType').value=d.tipo||'Contrato';$('bodyText').value=d.conteudo||'';
+ signerNameValue='';$('signerNameSimple').value='';
+ logoData='';$('logoPreview').removeAttribute('src');$('logoPreview').style.display='none';
+ sigSimple._clear();
+ $('consentSimple').checked=false;
+ $('signerDate').value=stamp(new Date());
+ validationPrepared=false;codeSnapshot='';hashSnapshot='';lastReportPayload=null;$('downloadJsonAgainBtn').style.display='none';
+ $('hashPreview').textContent='Será gerado ao assinar';
+ $('validationCode').textContent='Aguardando assinatura';
+ $('validationStatus').textContent='Aguardando assinatura';
+ $('sealCaption').textContent='AGUARDANDO ASSINATURA';
+ $('sealCode').textContent=envelopeId;
+ $('qrCode').innerHTML='QR AGUARDANDO';$('qrCode').className='qr-dummy';
+ update();
+}
+
+$('makeEnvelopeBtn').addEventListener('click',makeEnvelope);
+$('downloadInvitePdfBtn').addEventListener('click',generateInvitePdfWithButton);
+$('copyLinkBtn').addEventListener('click',async()=>{if(!window.__esipLastLink)return;try{await navigator.clipboard.writeText(window.__esipLastLink);$('envelopeStatus').textContent='Link copiado. Agora é só enviar para quem vai assinar.'}catch(_){prompt('Copie o link de assinatura:',window.__esipLastLink)}});
+
+async function openLinkEnvelope(){
+ const match=location.hash.match(/^#esip=(.+)$/);if(!match)return;
+ try{
+  const env=await decompressEnvelope(match[1]);
+  await loadEnvelope(env);
+  document.body.classList.add('recipient-mode');
+  document.querySelector('.intro h2').textContent='Documento para assinatura';
+  document.querySelector('.intro p').textContent='Confira o documento ao lado, digite seu nome, assine e clique em ASSINAR E GERAR PDF + VALIDAÇÃO.';
+  $('signerNameSimple').addEventListener('input',()=>{
+   signerNameValue=$('signerNameSimple').value;
+   invalidate('Nome alterado — será atualizado ao assinar');
+   update();
+  });
+  $('consentSimple').addEventListener('change',()=>{
+   invalidate();
+   update();
+  });
+  $('signerNameSimple').focus();
+ }catch(err){alert('Não foi possível abrir o link: '+err.message)}
+}
+openLinkEnvelope();
+
+$('signSimpleBtn').onclick=async()=>{
+ signerNameValue=$('signerNameSimple').value.trim();
+ $('signerDate').value=stamp(new Date());
+ $('signSimpleBtn').disabled=true;
+ $('signSimpleBtn').textContent='GERANDO CÓDIGO, SELO, QR E ARQUIVO...';
+ try{
+  const ok=await prepareValidation({downloadJson:true});
+  if(!ok || !validationPrepared || !codeSnapshot) throw new Error('Não foi possível gerar o código de validação.');
+  update();
+  $('simpleSuccess').innerHTML='Pronto! Código gerado: <strong>'+codeSnapshot+'</strong>. O arquivo <strong>'+codeSnapshot+'-validacao.json</strong> foi baixado para validar na sua página de validação, e a janela do PDF vai abrir para você salvar.';
+  $('simpleSuccess').style.display='block';
+  setTimeout(()=>window.print(),800);
+ }catch(err){
+  alert(err.message||'Erro ao gerar o PDF assinado.');
+ }finally{
+  $('signSimpleBtn').disabled=false;
+  $('signSimpleBtn').textContent='ASSINAR E GERAR PDF + VALIDAÇÃO';
+ }
+};
+
+async function verifyEvidenceFile(file){
+ const box=$('verifyResult');box.style.display='block';box.textContent='Conferindo arquivo...';
+ try{
+  const report=JSON.parse(await file.text());
+  if(!report || !report.arquivoDeEvidencias || !report.sha256 || !report.codigo){throw new Error('Estrutura de arquivo não reconhecida. Selecione um JSON gerado pelo ESIP ASSINA.');}
+  if(!window.crypto?.subtle)throw new Error('SHA-256 indisponível. Abra esta página em HTTPS ou localhost.');
+  const canonical=JSON.stringify(report.arquivoDeEvidencias);
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+  const actual=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const code='ESIP-'+actual.slice(0,16).toUpperCase();
+  if(actual.toLowerCase()===String(report.sha256).toLowerCase() && code===report.codigo){
+   box.textContent='✓ INTEGRIDADE CONFERIDA. O conteúdo do JSON corresponde ao SHA-256 registrado. Código: '+code+'.';
+   box.style.background='#0c3029';box.style.borderColor='#236b57';box.style.color='#a5f0d1';
+  }else{
+   box.textContent='⚠ DIVERGÊNCIA DETECTADA. O conteúdo do JSON não corresponde ao hash/código informado.';
+   box.style.background='#3b2028';box.style.borderColor='#8a3948';box.style.color='#ffe0e5';
+  }
+ }catch(err){box.textContent='Não foi possível conferir: '+err.message;box.style.background='#3b2028';box.style.borderColor='#8a3948';box.style.color='#ffe0e5';}
+}
+$('verifyFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)verifyEvidenceFile(f)});
+fields.forEach(id=>$(id).addEventListener('input',()=>{invalidate();update()}));
+$('refreshBtn').onclick=update;
+update();
+</script>
+</body>
+</html>
