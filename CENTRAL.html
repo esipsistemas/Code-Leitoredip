@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📡 ESIP-Sistemas — Geradora de Central Completa & Redes</title>
+  <style>
+    :root {
+      --bg-navy: #061020;
+      --bg-card: #0c1f3a;
+      --bg-input: #071529;
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --neon-green: #2dff7a;
+      --neon-green-soft: rgba(45, 255, 122, 0.14);
+      --danger: #ff2449;
+      --danger-dark: #9e0b24;
+      --ok: #2dff7a;
+      --text: #f3f9ff;
+      --muted: #9bb4d4;
+      --border: rgba(0, 240, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #102b54 0%, var(--bg-navy) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--cyan);
+    }
+
+    .badge-neon {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--neon-green-soft);
+      color: var(--neon-green);
+      border: 1px solid var(--neon-green);
+      font-weight: 800;
+    }
+
+    .sub {
+      margin: 6px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .box-neon {
+      background: var(--neon-green-soft);
+      border: 1px solid var(--neon-green);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .section-divider {
+      margin: 18px 0 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 240, 255, 0.2);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--neon-green);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(155, 180, 212, 0.3);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--neon-green);
+    }
+
+    .btn-neon {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2dff7a, #00d668);
+      color: #03160c;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(45, 255, 122, 0.4);
+      margin-top: 6px;
+    }
+
+    .btn-cyan {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .link-box {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px dashed var(--neon-green);
+      font-size: 0.79rem;
+      word-break: break-all;
+      color: var(--neon-green);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .links-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .connected-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+    }
+
+    .connected-link-meta {
+      overflow: hidden;
+    }
+
+    .connected-link-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .connected-link-url {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .open-mini-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--neon-green);
+      background: var(--neon-green-soft);
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sos-wrap {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .central-info-card {
+      background: var(--bg-input);
+      border: 1px solid var(--neon-green);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      text-align: left;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    @keyframes balancarAlerta {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-6deg) scale(1.04); }
+      30% { transform: rotate(6deg) scale(1.04); }
+      45% { transform: rotate(-5deg) scale(1.02); }
+      60% { transform: rotate(5deg) scale(1.02); }
+      75% { transform: rotate(-2deg) scale(1); }
+    }
+
+    .sos-btn {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 5px solid var(--neon-green);
+      background: radial-gradient(circle at top, #ff5977, var(--danger) 62%, var(--danger-dark));
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 36px rgba(255, 36, 73, 0.65), 0 0 14px rgba(45, 255, 122, 0.35);
+      margin: 8px auto;
+      display: block;
+      animation: balancarAlerta 1.6s infinite ease-in-out;
+    }
+
+    .sos-btn:active {
+      animation: none;
+      transform: scale(0.95);
+    }
+
+    .sound-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sound-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--neon-green);
+      background: var(--neon-green-soft);
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .sound-btn.stop {
+      border-color: #ff6b86;
+      background: rgba(255, 36, 73, 0.16);
+      color: #ff8ca1;
+    }
+
+    .video-call-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg-input);
+      border: 2px solid var(--neon-green);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(45, 255, 122, 0.22);
+    }
+
+    .video-call-box.active {
+      display: block;
+    }
+
+    .call-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+    }
+
+    video, canvas {
+      width: 100%;
+      max-height: 290px;
+      border-radius: 10px;
+      background: #000;
+      object-fit: cover;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .call-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .call-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .call-btn.neon {
+      border-color: var(--neon-green);
+      background: var(--neon-green-soft);
+      color: var(--neon-green);
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid rgba(155, 180, 212, 0.25);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .ok { color: var(--ok); font-weight: 800; }
+    .err { color: #ff6b86; font-weight: 800; }
+
+    .vitrine-box {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .vitrine-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .vitrine-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      color: var(--text);
+    }
+
+    .cta-email {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--neon-green-soft);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .calc-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #12161f;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .calc-overlay.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .calc-display {
+      background: #1e2534;
+      color: #fff;
+      font-size: 2rem;
+      text-align: right;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .calc-key {
+      padding: 18px;
+      font-size: 1.2rem;
+      border-radius: 12px;
+      border: none;
+      background: #273043;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-key.op { background: #0d5c75; }
+    .calc-key.eq { background: #2dff7a; color: #05180d; }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>📡 ESIP-Sistemas</h1>
+        <span class="badge-neon">CENTRAL COMPLETA • CHIP TOKEN</span>
+      </div>
+      <p class="sub">Geradora de Central + Redes Conectadas + Links Ilimitados • GFS Grupo Fauna Serviços</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabGenBtn" onclick="switchTab('gen')">⚙️ Geradora da Central</button>
+      <button class="tab-btn" id="tabCentralLiveBtn" onclick="switchTab('centralLive')">🚨 Central & Redes</button>
+    </div>
+
+    <!-- ABA 1: SUA GERADORA (CHIP TOKEN + VENCIMENTO + GERA A CENTRAL COMPLETA) -->
+    <section class="panel active" id="panelGen">
+      <div class="box-neon">
+        <strong>Geradora com Chip Token Digital:</strong><br>
+        Insira o <strong>Chip Token</strong>, a <strong>data de vencimento</strong> e os dados da central. O botão verde neon gera <strong>a Central completa</strong> com suporte para conectar redes e gerar quantos links quiser.
+      </div>
+
+      <div class="field">
+        <label for="genChipToken">1. Código do Chip Token Digital</label>
+        <input type="text" id="genChipToken" value="CHIP-CENTRAL-2026" />
+      </div>
+
+      <div class="field">
+        <label for="genValidade">2. Data de Vencimento do Chip Token</label>
+        <input type="date" id="genValidade" />
+      </div>
+
+      <div class="field">
+        <label for="genNomeCentral">3. Nome da Central / Cliente</label>
+        <input type="text" id="genNomeCentral" value="Central ESIP & GFS" />
+      </div>
+
+      <div class="field">
+        <label for="genEndereco">4. Endereço / Base de Referência</label>
+        <input type="text" id="genEndereco" placeholder="Ex: Av. Goiás, Centro - Anápolis, GO" />
+      </div>
+
+      <div class="field">
+        <label for="genAdminIds">5. ID(s) do Telegram para Receber Alertas</label>
+        <input type="text" id="genAdminIds" placeholder="Cole seu ID numérico do Telegram (Ex: 123456789)" />
+      </div>
+
+      <div class="field">
+        <label for="genBotToken">6. Token do Robô (@EsipEmergencia_bot)</label>
+        <input type="text" id="genBotToken" value="9250333109:AAHS4AHntGdc2F4aeJFZJIPuxOSoWOEWKOI" />
+      </div>
+
+      <button class="btn-neon" onclick="gerarCentralCompleta()">⚡ GERAR CENTRAL COMPLETA COM CHIP TOKEN</button>
+
+      <div class="link-box" id="generatedCentralLink" style="display:none;"></div>
+      <div class="row-2" id="centralLinkBtns" style="display:none;">
+        <button class="btn-cyan" onclick="copiarLinkCentral()">📋 Copiar Link da Central</button>
+        <button class="btn-cyan" onclick="abrirCentralGerada()">🚀 Abrir Central Gerada</button>
+      </div>
+
+      <div class="status-box" id="genStatus">Preencha o Chip Token, a validade e o ID do Telegram para gerar a Central.</div>
+    </section>
+
+    <!-- ABA 2: A CENTRAL COMPLETA (BOTÃO BALANÇANDO, VERDE NEON, ALARME, VÍDEO + REDES + GERAR OUTROS LINKS) -->
+    <section class="panel" id="panelCentralLive">
+      <div class="sos-wrap">
+        <div class="central-info-card" id="centralResumo">
+          <strong>Central:</strong> —<br>
+          <strong>Chip Token:</strong> — | <strong>Vencimento:</strong> —<br>
+          <strong>Endereço:</strong> —
+        </div>
+
+        <button class="sos-btn" onclick="dispararEmergenciaCentral()">ALERTA</button>
+
+        <div class="sound-controls">
+          <button class="sound-btn" onclick="tocarAlarmeAlto(true)">🔊 ALARME ALTO</button>
+          <button class="sound-btn stop" onclick="pararAlarme()">🔇 SILENCIAR</button>
+        </div>
+
+        <!-- VISOR DE CHAMADA DE VÍDEO -->
+        <div class="video-call-box" id="videoCallBox">
+          <div class="call-top">
+            <span>📹 CHAMADA DE VÍDEO DA CENTRAL</span>
+            <span id="camModeText">Ativa</span>
+          </div>
+          <video id="callVideo" autoplay playsinline muted></video>
+          <canvas id="callCanvas" style="display:none;"></canvas>
+          <div class="call-actions">
+            <button class="call-btn neon" onclick="enviarFotoTelegram()">📸 Enviar Foto</button>
+            <button class="call-btn" onclick="trocarCamera()">🔄 Virar</button>
+            <button class="call-btn" onclick="fecharChamadaVideo()">✖ Fechar</button>
+          </div>
+        </div>
+
+        <button class="btn-secondary" onclick="toggleDisfarce(true)">🧮 Abrir Modo Disfarce (Calculadora)</button>
+      </div>
+
+      <div class="status-box" id="liveStatus">Central pronta. Ao apertar ALERTA, envia nome, endereço, data, hora, GPS e abre o vídeo.</div>
+
+      <!-- REDES CONECTADAS & GERAR QUANTOS LINKS QUISER DENTRO DA CENTRAL -->
+      <div class="section-divider">🌐 Redes Conectadas & Adicionar Outros Links</div>
+
+      <div class="field">
+        <label for="novoLinkTitulo">Nome da Rede / Canal / Link</label>
+        <input type="text" id="novoLinkTitulo" placeholder="Ex: Instagram Oficial, Canal de Aviso, Ponto 02..." />
+      </div>
+
+      <div class="field">
+        <label for="novoLinkUrl">Endereço do Link (https://...)</label>
+        <input type="url" id="novoLinkUrl" placeholder="https://..." />
+      </div>
+
+      <button class="btn-cyan" onclick="adicionarLinkConectado()">➕ Adicionar Link / Rede à Central</button>
+      <button class="btn-neon" style="margin-top:8px;" onclick="abrirTodasRedesConectadas()">🚀 ABRIR TODAS AS REDES CONECTADAS</button>
+
+      <div class="links-grid" id="listaLinksConectados"></div>
+    </section>
+
+    <!-- VITRINE DE AUTOVENDA (SEM WHATSAPP -> E-MAIL) -->
+    <div class="vitrine-box">
+      <div class="vitrine-title">
+        <span>🚀 📡 ESIP-Sistemas & GFS Grupo Fauna Serviços</span>
+        <span style="font-size:0.74rem; color:var(--neon-green);">Sem app pesado</span>
+      </div>
+      <div style="font-size:0.83rem; color:var(--muted); line-height:1.4;">
+        Central completa com <strong>Chip Token Digital</strong>, chamada de vídeo, alarme sonoro, conexão com redes e gestão de links, integrada às soluções <strong>ESIP-Sistemas</strong> e <strong>GFS Grupo Fauna Serviços</strong>.
+      </div>
+      <div class="vitrine-pills">
+        <span class="pill">🚨 Central + Vídeo + GPS</span>
+        <span class="pill">🔑 Chip Token com Validade</span>
+        <span class="pill">🌐 Redes & Links Ilimitados</span>
+        <span class="pill">🔔 Interfone & QR ID Único</span>
+        <span class="pill">🏢 GFS Grupo Fauna Serviços</span>
+      </div>
+      <a class="cta-email" href="mailto:Esip-telecomunicacaoveloz@outlook.com.br?subject=Contratar%20Central%20Completa%20ESIP-Sistemas%20%2F%20GFS&body=Ol%C3%A1%2C%20quero%20contratar%20a%20Central%20Completa%20com%20Chip%20Token%20Digital%20da%20ESIP-Sistemas%20e%20servi%C3%A7os%20GFS.">
+        ✉️ Contratar / Renovar Chip Token (Esip-telecomunicacaoveloz@outlook.com.br)
+      </a>
+    </div>
+
+    <footer>
+      📡 ESIP-Sistemas • Contato: Esip-telecomunicacaoveloz@outlook.com.br
+    </footer>
+  </div>
+
+  <!-- MODO DISFARCE CALCULADORA -->
+  <div class="calc-overlay" id="calcOverlay">
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc-grid">
+      <button class="calc-key" onclick="calcClear()">C</button>
+      <button class="calc-key" onclick="calcPress('(')">(</button>
+      <button class="calc-key" onclick="calcPress(')')">)</button>
+      <button class="calc-key op" onclick="calcPress('/')">÷</button>
+
+      <button class="calc-key" onclick="calcPress('7')">7</button>
+      <button class="calc-key" onclick="calcPress('8')">8</button>
+      <button class="calc-key" onclick="calcPress('9')">9</button>
+      <button class="calc-key op" onclick="calcPress('*')">×</button>
+
+      <button class="calc-key" onclick="calcPress('4')">4</button>
+      <button class="calc-key" onclick="calcPress('5')">5</button>
+      <button class="calc-key" onclick="calcPress('6')">6</button>
+      <button class="calc-key op" onclick="calcPress('-')">-</button>
+
+      <button class="calc-key" onclick="calcPress('1')">1</button>
+      <button class="calc-key" onclick="calcPress('2')">2</button>
+      <button class="calc-key" onclick="calcPress('3')">3</button>
+      <button class="calc-key op" onclick="calcPress('+')">+</button>
+
+      <button class="calc-key" onclick="calcPress('0')">0</button>
+      <button class="calc-key" onclick="calcPress('.')">.</button>
+      <button class="calc-key eq" style="grid-column: span 2;" onclick="calcExecutar()">=</button>
+    </div>
+    <button class="btn-secondary" onclick="toggleDisfarce(false)">Voltar ao Painel</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "esip_central_completa_v5";
+    const DEFAULT_BOT_TOKEN = "9250333109:AAHS4AHntGdc2F4aeJFZJIPuxOSoWOEWKOI";
+
+    let centralData = {
+      chipToken: "CHIP-CENTRAL-2026",
+      validade: "",
+      nomeCentral: "Central ESIP & GFS",
+      endereco: "",
+      adminIds: "",
+      botToken: DEFAULT_BOT_TOKEN,
+      redes: [
+        { titulo: "Instagram Oficial", url: "https://www.instagram.com/" }
+      ]
+    };
+
+    let generatedUrl = "";
+    let audioCtx = null;
+    let alarmInterval = null;
+    let videoStream = null;
+    let facingMode = "user";
+
+    function dataFuturaISO(dias = 30) {
+      const d = new Date();
+      d.setDate(d.getDate() + dias);
+      return d.toISOString().split("T")[0];
+    }
+
+    function hojeISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function validarChip(chip, validade) {
+      if (!chip) return { ok: false, motivo: "Informe o Chip Token Digital." };
+      if (!validade) return { ok: false, motivo: "Informe a data de vencimento do Chip Token." };
+      if (validade < hojeISO()) {
+        return {
+          ok: false,
+          motivo: `Chip Token vencido em ${validade}. Renove pelo e-mail Esip-telecomunicacaoveloz@outlook.com.br.`
+        };
+      }
+      return { ok: true };
+    }
+
+    function lerFormularioGeradora() {
+      return {
+        chipToken: document.getElementById("genChipToken").value.trim(),
+        validade: document.getElementById("genValidade").value,
+        nomeCentral: document.getElementById("genNomeCentral").value.trim() || "Central ESIP & GFS",
+        endereco: document.getElementById("genEndereco").value.trim() || "Endereço não informado",
+        adminIds: document.getElementById("genAdminIds").value.trim(),
+        botToken: document.getElementById("genBotToken").value.trim() || DEFAULT_BOT_TOKEN,
+        redes: centralData.redes || []
+      };
+    }
+
+    function salvarLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(centralData));
+    }
+
+    function montarLinkCentralCompleta(dados) {
+      const params = new URLSearchParams({
+        modo: "central",
+        chip: dados.chipToken,
+        val: dados.validade,
+        nome: dados.nomeCentral,
+        end: dados.endereco,
+        ids: dados.adminIds,
+        bot: dados.botToken,
+        redes: JSON.stringify(dados.redes || [])
+      });
+      return `${window.location.href.split("?")[0]}?${params.toString()}`;
+    }
+
+    function gerarCentralCompleta() {
+      const dados = lerFormularioGeradora();
+      const statusEl = document.getElementById("genStatus");
+
+      if (!dados.adminIds) {
+        statusEl.innerHTML = `<span class="err">Atenção:</span> Cole o seu ID numérico do Telegram no campo 5.`;
+        return;
+      }
+
+      const valid = validarChip(dados.chipToken, dados.validade);
+      if (!valid.ok) {
+        statusEl.innerHTML = `<span class="err">Chip Token bloqueado:</span> ${valid.motivo}`;
+        return;
+      }
+
+      centralData = dados;
+      salvarLocal();
+      atualizarResumoCentral();
+      renderizarRedesConectadas();
+
+      generatedUrl = montarLinkCentralCompleta(centralData);
+      const box = document.getElementById("generatedCentralLink");
+      box.style.display = "block";
+      box.textContent = "Link da Central Completa: " + generatedUrl;
+      document.getElementById("centralLinkBtns").style.display = "grid";
+
+      statusEl.innerHTML =
+        `<span class="ok">✔ CENTRAL COMPLETA GERADA!</span>\n` +
+        `Chip Token: ${centralData.chipToken} | Vencimento: ${centralData.validade}\n` +
+        `Pronta para abrir a Central, conectar redes e adicionar quantos links quiser.`;
+    }
+
+    function copiarLinkCentral() {
+      if (!generatedUrl) return;
+      navigator.clipboard?.writeText(generatedUrl).catch(() => {});
+      document.getElementById("genStatus").innerHTML =
+        `<span class="ok">✔ Link da Central copiado!</span>`;
+    }
+
+    function abrirCentralGerada() {
+      if (!generatedUrl) return;
+      window.location.href = generatedUrl;
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabGenBtn").classList.toggle("active", tab === "gen");
+      document.getElementById("tabCentralLiveBtn").classList.toggle("active", tab === "centralLive");
+      document.getElementById("panelGen").classList.toggle("active", tab === "gen");
+      document.getElementById("panelCentralLive").classList.toggle("active", tab === "centralLive");
+
+      if (tab === "centralLive") {
+        atualizarResumoCentral();
+        renderizarRedesConectadas();
+        abrirChamadaVideo();
+      } else {
+        fecharChamadaVideo();
+        pararAlarme();
+      }
+    }
+
+    function atualizarResumoCentral() {
+      document.getElementById("centralResumo").innerHTML =
+        `<strong>Central:</strong> ${escapeHtml(centralData.nomeCentral)}<br>` +
+        `<strong>Chip Token:</strong> ${escapeHtml(centralData.chipToken || "—")} | <strong>Vencimento:</strong> ${escapeHtml(centralData.validade || "—")}<br>` +
+        `<strong>Endereço:</strong> ${escapeHtml(centralData.endereco || "—")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizarUrl(url) {
+      const limpo = (url || "").trim();
+      if (!limpo) return "";
+      if (/^https?:\/\//i.test(limpo)) return limpo;
+      return "https://" + limpo;
+    }
+
+    function adicionarLinkConectado() {
+      const tituloInput = document.getElementById("novoLinkTitulo");
+      const urlInput = document.getElementById("novoLinkUrl");
+      const statusEl = document.getElementById("liveStatus");
+
+      const titulo = tituloInput.value.trim() || "Rede / Link Conectado";
+      const url = normalizarUrl(urlInput.value);
+
+      if (!url) {
+        statusEl.innerHTML = `<span class="err">Informe o link:</span> digite o endereço da rede ou canal.`;
+        return;
+      }
+
+      centralData.redes.push({ titulo, url });
+      salvarLocal();
+      renderizarRedesConectadas();
+
+      tituloInput.value = "";
+      urlInput.value = "";
+      statusEl.innerHTML = `<span class="ok">✔ Link "${escapeHtml(titulo)}" conectado à Central!</span>`;
+    }
+
+    function abrirUrlSegura(url) {
+      if (!url) return;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function abrirTodasRedesConectadas() {
+      if (!centralData.redes.length) return;
+      centralData.redes.forEach((item) => {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function renderizarRedesConectadas() {
+      const container = document.getElementById("listaLinksConectados");
+      if (!centralData.redes.length) {
+        container.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);">Nenhum link conectado ainda. Adicione acima.</div>`;
+        return;
+      }
+
+      container.innerHTML = centralData.redes
+        .map(
+          (item) =>
+            `<div class="connected-link-card">
+              <div class="connected-link-meta">
+                <div class="connected-link-title">${escapeHtml(item.titulo)}</div>
+                <div class="connected-link-url">${escapeHtml(item.url)}</div>
+              </div>
+              <button class="open-mini-btn" onclick="abrirUrlSegura('${escapeHtml(item.url)}')">Abrir</button>
+            </div>`
+        )
+        .join("");
+    }
+
+    /* Som de Alarme Alto */
+    function tocarAlarmeAlto(autoPararDepois = false) {
+      pararAlarme();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        let toggle = false;
+        const beep = () => {
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(toggle ? 1220 : 820, audioCtx.currentTime);
+          toggle = !toggle;
+
+          gain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.24);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        };
+
+        beep();
+        alarmInterval = setInterval(beep, 280);
+        if (autoPararDepois) setTimeout(() => pararAlarme(), 12000);
+      } catch {}
+    }
+
+    function pararAlarme() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+    }
+
+    /* Chamada de Vídeo */
+    async function abrirChamadaVideo() {
+      const box = document.getElementById("videoCallBox");
+      const videoEl = document.getElementById("callVideo");
+      const label = document.getElementById("camModeText");
+
+      box.classList.add("active");
+      label.textContent = facingMode === "user" ? "Câmera Frontal" : "Câmera Traseira";
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      if (videoStream) videoStream.getTracks().forEach((t) => t.stop());
+
+      try {
+        videoStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode },
+          audio: false
+        });
+        videoEl.srcObject = videoStream;
+      } catch {}
+    }
+
+    function fecharChamadaVideo() {
+      if (videoStream) {
+        videoStream.getTracks().forEach((t) => t.stop());
+        videoStream = null;
+      }
+      document.getElementById("callVideo").srcObject = null;
+      document.getElementById("videoCallBox").classList.remove("active");
+    }
+
+    async function trocarCamera() {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      await abrirChamadaVideo();
+    }
+
+    function obterLocalizacao() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ texto: "GPS não suportado.", mapa: "" });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lon = pos.coords.longitude.toFixed(6);
+            resolve({
+              texto: `${lat}, ${lon} (~${Math.round(pos.coords.accuracy)}m)`,
+              mapa: `https://maps.google.com/?q=${lat},${lon}`
+            });
+          },
+          () => resolve({ texto: "GPS não autorizado ou indisponível.", mapa: "" }),
+          { enableHighAccuracy: true, timeout: 7000 }
+        );
+      });
+    }
+
+    async function enviarFotoTelegram(legendaExtra = "") {
+      const statusEl = document.getElementById("liveStatus");
+      const videoEl = document.getElementById("callVideo");
+      const canvasEl = document.getElementById("callCanvas");
+
+      if (!videoStream || !videoEl.videoWidth) {
+        statusEl.innerHTML = `<span class="err">Vídeo indisponível:</span> permita a câmera para enviar imagem.`;
+        return;
+      }
+
+      canvasEl.width = videoEl.videoWidth;
+      canvasEl.height = videoEl.videoHeight;
+      canvasEl.getContext("2d").drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+
+      const blob = await new Promise((resolve) => canvasEl.toBlob(resolve, "image/jpeg", 0.8));
+      if (!blob) return;
+
+      const listaIds = (centralData.adminIds || "").split(",").map((s) => s.trim()).filter(Boolean);
+      let enviados = 0;
+
+      for (const chatId of listaIds) {
+        try {
+          const fd = new FormData();
+          fd.append("chat_id", chatId);
+          fd.append("caption", `📹 Imagem da Central — 📡 ESIP-Sistemas | ${centralData.nomeCentral} | Chip: ${centralData.chipToken}${legendaExtra ? " | " + legendaExtra : ""}`);
+          fd.append("photo", blob, "central-esip.jpg");
+
+          const url = `https://api.telegram.org/bot${encodeURIComponent(centralData.botToken)}/sendPhoto`;
+          const resp = await fetch(url, { method: "POST", body: fd });
+          const data = await resp.json();
+          if (data.ok) enviados++;
+        } catch {}
+      }
+
+      if (enviados > 0) {
+        statusEl.innerHTML += `\n<span class="ok">✔ Foto enviada (${enviados})!</span>`;
+      }
+    }
+
+    async function dispararEmergenciaCentral() {
+      const statusEl = document.getElementById("liveStatus");
+      tocarAlarmeAlto(true);
+      await abrirChamadaVideo();
+
+      if (!centralData.adminIds) {
+        statusEl.innerHTML = `<span class="err">Falta o ID do Telegram:</span> preencha na Geradora da Central.`;
+        return;
+      }
+
+      const valid = validarChip(centralData.chipToken, centralData.validade);
+      if (!valid.ok) {
+        statusEl.innerHTML = `<span class="err">Bloqueado:</span> ${valid.motivo}`;
+        return;
+      }
+
+      statusEl.textContent = "🚨 ALARME ATIVADO! Coletando data, hora, endereço, GPS e enviando alerta...";
+
+      const loc = await obterLocalizacao();
+      const agora = new Date();
+      const dataStr = agora.toLocaleDateString("pt-BR");
+      const horaStr = agora.toLocaleTimeString("pt-BR");
+
+      const mensagem =
+        `🚨 ALERTA DE EMERGÊNCIA — CENTRAL 📡 ESIP-Sistemas\n` +
+        `🏢 Central: ${centralData.nomeCentral}\n` +
+        `🏠 Endereço: ${centralData.endereco}\n` +
+        `📅 Data: ${dataStr}\n` +
+        `🕒 Hora: ${horaStr}\n` +
+        `🔑 Chip Token: ${centralData.chipToken} (Val: ${centralData.validade})\n` +
+        `📹 Chamada de Vídeo: ATIVA NA TELA\n` +
+        `📌 GPS: ${loc.texto}` +
+        (loc.mapa ? `\n🗺️ Mapa: ${loc.mapa}` : "");
+
+      const listaIds = centralData.adminIds.split(",").map((s) => s.trim()).filter(Boolean);
+      let sucessos = 0;
+      let falhas = [];
+
+      for (const chatId of listaIds) {
+        try {
+          const url = `https://api.telegram.org/bot${encodeURIComponent(centralData.botToken)}/sendMessage`;
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, text: mensagem })
+          });
+          const data = await resp.json();
+          if (data.ok) sucessos++;
+          else falhas.push(`ID ${chatId}: ${data.description || "erro"}`);
+        } catch {
+          falhas.push(`ID ${chatId}: falha de rede`);
+        }
+      }
+
+      if (sucessos > 0 && falhas.length === 0) {
+        statusEl.innerHTML =
+          `<span class="ok">✔ ALERTA ENVIADO + VÍDEO ATIVO + ALARME SONORO!</span>\n` +
+          `${dataStr} às ${horaStr} • ${centralData.nomeCentral}`;
+        await enviarFotoTelegram(`${dataStr} ${horaStr}`);
+      } else {
+        statusEl.innerHTML = `<span class="err">Aviso:</span>\n` + falhas.join("\n");
+      }
+    }
+
+    /* Disfarce Calculadora */
+    let calcExpr = "";
+    function toggleDisfarce(ativo) {
+      document.getElementById("calcOverlay").classList.toggle("active", ativo);
+    }
+    function calcPress(val) {
+      if (calcExpr === "0" && val !== ".") calcExpr = "";
+      calcExpr += val;
+      document.getElementById("calcDisplay").textContent = calcExpr || "0";
+    }
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcDisplay").textContent = "0";
+    }
+    function calcExecutar() {
+      try {
+        const res = Function('"use strict";return (' + calcExpr + ")")();
+        calcExpr = String(res);
+        document.getElementById("calcDisplay").textContent = calcExpr;
+      } catch {
+        document.getElementById("calcDisplay").textContent = "Erro";
+        calcExpr = "";
+      }
+    }
+
+    (function iniciar() {
+      centralData.validade = dataFuturaISO(30);
+
+      const salvo = localStorage.getItem(STORAGE_KEY);
+      if (salvo) {
+        try {
+          centralData = { ...centralData, ...JSON.parse(salvo) };
+        } catch {}
+      }
+
+      const q = new URLSearchParams(window.location.search);
+      if (q.get("chip")) centralData.chipToken = q.get("chip");
+      if (q.get("val")) centralData.validade = q.get("val");
+      if (q.get("nome")) centralData.nomeCentral = q.get("nome");
+      if (q.get("end")) centralData.endereco = q.get("end");
+      if (q.get("ids")) centralData.adminIds = q.get("ids");
+      if (q.get("bot")) centralData.botToken = q.get("bot");
+      if (q.get("redes")) {
+        try {
+          const parsedRedes = JSON.parse(q.get("redes"));
+          if (Array.isArray(parsedRedes)) centralData.redes = parsedRedes;
+        } catch {}
+      }
+
+      document.getElementById("genChipToken").value = centralData.chipToken;
+      document.getElementById("genValidade").value = centralData.validade || dataFuturaISO(30);
+      document.getElementById("genNomeCentral").value = centralData.nomeCentral;
+      document.getElementById("genEndereco").value = centralData.endereco;
+      document.getElementById("genAdminIds").value = centralData.adminIds;
+      document.getElementById("genBotToken").value = centralData.botToken || DEFAULT_BOT_TOKEN;
+
+      atualizarResumoCentral();
+      renderizarRedesConectadas();
+
+      if (q.get("modo") === "central") {
+        switchTab("centralLive");
+      }
+    })();
+  </script>
+</body>
+</html>
