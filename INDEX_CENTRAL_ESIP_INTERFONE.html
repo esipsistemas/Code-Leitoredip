@@ -1,1 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050e1d">
+<title>📡 ESIP-Sistemas | Interfone Digital</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --bg:#050e1d;
+  --bg-2:#08172f;
+  --card:rgba(10,25,49,0.94);
+  --primary:#00e5ff;
+  --primary-dark:#0099cc;
+  --accent:#1687e8;
+  --text:#f8fafc;
+  --muted:#9db4cf;
+  --line:rgba(0,229,255,0.24);
+  --danger:#ef4444;
+  --ok:#10b981;
+}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100dvh;background:radial-gradient(circle at top,#0d274d 0%,var(--bg) 68%);color:var(--text)}
+body{display:flex;justify-content:center;align-items:center;padding:12px}
 
+.app-shell{
+  width:100%;
+  max-width:520px;
+  min-height:calc(100dvh - 24px);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:18px 16px 22px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.65),0 0 28px rgba(0,229,255,0.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+
+.top-hud{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:12px;
+  border-radius:16px;
+  background:rgba(4,14,29,0.9);
+  border:1px solid rgba(0,229,255,0.22);
+  margin-bottom:14px;
+}
+.top-hud-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+}
+.brand-badge{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-align:left;
+  min-width:0;
+  flex:1;
+}
+.intercom-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0c2c54,#06152b);
+  border:1px solid var(--primary);
+  box-shadow:0 0 14px rgba(0,229,255,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  flex-shrink:0;
+}
+.brand-title{font-size:0.96rem;font-weight:800;letter-spacing:0.2px;color:#fff;line-height:1.2}
+.brand-sub{font-size:0.74rem;color:var(--primary);line-height:1.2}
+
+.sound-btn{
+  flex-shrink:0;
+  min-width:86px;
+  border:1px solid rgba(0,229,255,0.45);
+  background:rgba(0,229,255,0.14);
+  color:#fff;
+  border-radius:11px;
+  padding:8px 12px;
+  font-size:0.82rem;
+  font-weight:800;
+  cursor:pointer;
+  text-align:center;
+  white-space:nowrap;
+}
+.sound-btn.muted{
+  opacity:0.65;
+  border-color:rgba(157,180,207,0.35);
+  background:rgba(255,255,255,0.06);
+}
+
+.radar-clock{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:rgba(0,229,255,0.06);
+  border:1px solid rgba(0,229,255,0.2);
+  padding:8px 12px;
+  border-radius:12px;
+  width:100%;
+}
+.radar-status-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.radar{
+  position:relative;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1.5px solid var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.radar::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--primary);
+  box-shadow:0 0 8px var(--primary);
+}
+.radar::after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:1.5px solid rgba(0,229,255,0.55);
+  animation:radarPulse 1.8s infinite;
+}
+@keyframes radarPulse{
+  0%{transform:scale(0.75);opacity:0.95}
+  100%{transform:scale(1.45);opacity:0}
+}
+.clock-label{font-size:0.72rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.clock-time{font-size:0.88rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+
+h1{font-size:1.34rem;margin:4px 0 6px;text-align:center;color:#fff}
+p{color:var(--muted);line-height:1.45;margin:0 0 14px;text-align:center;font-size:0.9rem}
+
+.status{
+  font-size:0.85rem;
+  padding:11px 13px;
+  border-radius:12px;
+  background:rgba(0,229,255,0.07);
+  border:1px solid rgba(0,229,255,0.22);
+  color:#e2f1ff;
+  margin:10px 0 12px;
+  line-height:1.45;
+  text-align:center;
+}
+.status.expired-box{
+  background:rgba(239,68,68,0.14);
+  border-color:rgba(239,68,68,0.5);
+  color:#fecaca;
+}
+
+.client{
+  display:block;
+  width:100%;
+  padding:15px 16px;
+  margin:10px 0;
+  border:1px solid rgba(0,229,255,0.28);
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(12,31,59,0.96),rgba(7,19,38,0.96));
+  color:#fff;
+  text-align:left;
+  font-size:0.98rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform 0.15s ease,border-color 0.15s ease,box-shadow 0.15s ease;
+}
+.client:hover,.client:active{
+  border-color:var(--primary);
+  box-shadow:0 0 16px rgba(0,229,255,0.22);
+  transform:translateY(-1px);
+}
+.client small{display:block;color:var(--muted);font-weight:400;margin-top:4px;font-size:0.82rem}
+
+.btn{
+  width:100%;
+  padding:14px 16px;
+  border:0;
+  border-radius:13px;
+  font-size:0.96rem;
+  font-weight:800;
+  margin:6px 0;
+  cursor:pointer;
+  letter-spacing:0.2px;
+  transition:opacity 0.15s ease,transform 0.12s ease;
+}
+.btn:active{transform:scale(0.99)}
+.btn:disabled{opacity:0.55;cursor:not-allowed}
+
+.primary{
+  background:linear-gradient(135deg,#00e5ff 0%,#0099cc 100%);
+  color:#031224;
+  box-shadow:0 6px 20px rgba(0,229,255,0.28);
+}
+.telegram-btn{
+  background:linear-gradient(135deg,#229ed9 0%,#146fa0 100%);
+  color:#fff;
+}
+.secondary{
+  background:rgba(41,69,99,0.72);
+  border:1px solid rgba(157,180,207,0.28);
+  color:#f1f5f9;
+}
+.danger{
+  background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);
+  color:#fff;
+}
+
+.fullscreen-stage{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  background:#020813;
+  z-index:999;
+  display:none;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.fullscreen-stage.active{display:flex}
+
+.stage-header{
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:linear-gradient(180deg,rgba(2,8,19,0.92) 0%,rgba(2,8,19,0.25) 100%);
+}
+.stage-title{font-size:0.95rem;font-weight:800;color:#fff;text-shadow:0 2px 8px #000}
+.stage-clock{font-size:0.85rem;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+
+.video-box{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:#030c1a;
+  overflow:hidden;
+}
+.video-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+  gap:12px;
+  background:radial-gradient(circle at center,#0c284f 0%,#030b18 75%);
+}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#stageLocalVideo{
+  position:absolute;
+  right:14px;
+  bottom:175px;
+  width:96px;
+  height:132px;
+  border:2px solid var(--primary);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.7);
+  z-index:4;
+  background:#000;
+}
+
+.stage-bottom-bar{
+  position:relative;
+  z-index:5;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(2,8,19,0.96) 15%,rgba(2,8,19,0.78) 75%,transparent 100%);
+}
+.stage-status{
+  font-size:0.84rem;
+  color:#e2f1ff;
+  background:rgba(8,23,47,0.88);
+  border:1px solid rgba(0,229,255,0.28);
+  padding:8px 12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  text-align:center;
+}
+.bottom-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+.bottom-actions.two-cols{
+  grid-template-columns:1fr 1fr;
+}
+
+#callScreen,#residentScreen,#endScreen{display:none}
+.hint{font-size:0.75rem;color:var(--muted);margin-top:8px;text-align:center}
+.footer-contact{font-size:0.74rem;color:var(--muted);text-align:center;margin-top:12px;opacity:0.88}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(0,229,255,0.3);background:#07172e;color:#fff;font-size:0.9rem}
+.tts{display:none;gap:8px;margin-bottom:10px}
+.tts input{flex:1;min-width:0}
+.tts button{padding:0 16px;border:0;border-radius:10px;background:var(--primary);color:#031224;font-weight:800;cursor:pointer}
+
+/* Painel reservado do dono (?admin=esip) */
+.chip-panel{
+  display:none;
+  margin-top:12px;
+  padding:14px;
+  border-radius:16px;
+  background:rgba(4,14,29,0.92);
+  border:1px solid rgba(0,229,255,0.35);
+}
+.chip-panel.active{display:block}
+.chip-section{
+  padding:10px;
+  border-radius:12px;
+  background:rgba(10,25,49,0.75);
+  border:1px solid rgba(0,229,255,0.16);
+  margin-bottom:10px;
+}
+.chip-section-title{
+  font-size:0.84rem;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.field-grid{
+  display:grid;
+  grid-template-columns:1fr 110px;
+  gap:8px;
+  margin-bottom:8px;
+}
+.field-lbl{
+  display:block;
+  font-size:0.75rem;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.chip-out{
+  width:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#040d1b;
+  border:1px dashed rgba(0,229,255,0.35);
+  color:#e2f1ff;
+  font-size:0.78rem;
+  word-break:break-all;
+  margin-top:6px;
+}
+.chip-msg{
+  font-size:0.8rem;
+  margin-top:8px;
+  text-align:center;
+  color:var(--primary);
+  font-weight:700;
+}
+</style>
+</head>
+<body>
+<div class="app-shell" id="mainShell">
+  <div>
+    <header class="top-hud">
+      <div class="top-hud-row">
+        <div class="brand-badge">
+          <div class="intercom-icon" aria-hidden="true">🔔</div>
+          <div>
+            <div class="brand-title">📡 ESIP-Sistemas</div>
+            <div class="brand-sub">Interfone Digital • Acesso Zero-App</div>
+          </div>
+        </div>
+        <button class="sound-btn" id="btnSoundToggle" type="button" onclick="toggleSoundAndWelcome()" title="Ativar ou silenciar som de boas-vindas">🔊 Som</button>
+      </div>
+
+      <div class="radar-clock">
+        <div class="radar-status-group">
+          <div class="radar" aria-hidden="true"></div>
+          <span class="clock-label">Radar Ativo • P2P</span>
+        </div>
+        <div class="clock-time" id="liveClock">--:--:--</div>
+      </div>
+    </header>
+
+    <section id="directory">
+      <h1>Central de Interfone Digital</h1>
+      <p>Selecione o canal de atendimento para iniciar a chamada de voz e vídeo em tela cheia.</p>
+      <div id="clientList"></div>
+      <div class="status" id="dirStatus">Conexão direta sem instalar aplicativo. Escolha alerta privado via Telegram (sem expor número) ou aviso comercial via WhatsApp.</div>
+
+      <!-- Painel só visível quando abrir com ?admin=esip -->
+      <div class="chip-panel" id="chipAdminPanel">
+        <div class="chip-section">
+          <div class="chip-section-title">1. Criar Chip Token e Link do Cliente</div>
+          <div class="field-grid">
+            <div>
+              <label class="field-lbl" for="createChatId">ID do Cliente (Telegram)</label>
+              <input type="text" inputmode="numeric" id="createChatId" placeholder="Ex.: 9012546288">
+            </div>
+            <div>
+              <label class="field-lbl" for="createDays">Dias</label>
+              <input type="number" min="1" id="createDays" value="30">
+            </div>
+          </div>
+          <button class="btn primary" type="button" onclick="createChipToken()">⚡ Criar Chip Token e Link</button>
+        </div>
+
+        <div class="chip-section">
+          <div class="chip-section-title">2. Renovar Chip Token Existente</div>
+          <div class="field-grid">
+            <div>
+              <label class="field-lbl" for="renewTokenInput">Colar Chip Token ou Link do Cliente</label>
+              <input type="text" id="renewTokenInput" placeholder="Cole o token ou o link aqui">
+            </div>
+            <div>
+              <label class="field-lbl" for="renewDays">+ Dias</label>
+              <input type="number" min="1" id="renewDays" value="30">
+            </div>
+          </div>
+          <button class="btn telegram-btn" type="button" onclick="renewChipToken()">🔄 Renovar Chip Token</button>
+        </div>
+
+        <div class="chip-section" style="margin-bottom:0;">
+          <div class="chip-section-title">3. Chip Token Ativo e Replicar Link</div>
+          <label class="field-lbl" for="activeTokenField">Chip Token Gerado</label>
+          <input type="text" id="activeTokenField" readonly placeholder="Aparece aqui ao criar ou renovar">
+          <div class="chip-out" id="generatedLinkOut">Nenhum link gerado ainda.</div>
+          <button class="btn secondary" type="button" onclick="replicateClientLink()">📋 Replicar / Copiar Link do Cliente</button>
+          <div class="chip-msg" id="chipAdminMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="callScreen">
+      <h1 id="callTitle">🔔 Interfone</h1>
+      <p id="callSubtitle">Toque para iniciar a chamada do portão em tela cheia.</p>
+      <div class="status" id="callStatus" role="status" aria-live="polite">Pronto para iniciar</div>
+      <button class="btn primary" id="btnCall" type="button" onclick="startGateCall()">🔔 Tocar Interfone (Tela Cheia)</button>
+      <button class="btn secondary" type="button" onclick="goToStart()">🏠 Voltar ao início</button>
+      <p class="hint">Requer conexão com a internet, HTTPS e permissão de câmera e microfone.</p>
+    </section>
+
+    <section id="residentScreen">
+      <h1 id="residentTitle">🏠 Atender Interfone</h1>
+      <p>Autorize câmera e microfone para conversar com o visitante em tela cheia.</p>
+      <div class="status" id="residentStatus" role="status" aria-live="polite">Preparando atendimento...</div>
+      <button class="btn primary" id="btnEnterResidentStage" type="button" onclick="openFullscreenStage('resident')">📺 Abrir Visor em Tela Cheia</button>
+      <button class="btn secondary" type="button" onclick="goToStart()">🏠 Voltar ao início</button>
+      <p class="hint">Requer conexão com a internet, HTTPS e permissão de câmera e microfone.</p>
+    </section>
+
+    <section id="endScreen">
+      <h1>Chamada Encerrada</h1>
+      <p>O atendimento foi finalizado com segurança e os recursos de câmera e microfone foram liberados.</p>
+      <div class="status">📡 ESIP-Sistemas • Interfone Digital pronto para um novo chamado.</div>
+      <button class="btn primary" type="button" onclick="goToStart()">🏠 Voltar ao início</button>
+    </section>
+  </div>
+
+  <div class="footer-contact">📡 ESIP-Sistemas • Contato: Esip-telecomunicacaoveloz@outlook.com.br</div>
+</div>
+
+<!-- PALCO EM TELA CHEIA COM VISOR E BOTÕES FIXOS NA PARTE INFERIOR -->
+<div class="fullscreen-stage" id="fullscreenStage" role="dialog" aria-modal="true" aria-label="Visor do Interfone em Tela Cheia">
+  <div class="stage-header">
+    <div class="stage-title" id="stageTitle">📡 ESIP-Sistemas • Visor</div>
+    <div class="stage-clock" id="stageClock">--:--:--</div>
+  </div>
+
+  <div class="video-box" id="stageVideoBox">
+    <div class="video-placeholder" id="videoPlaceholder">
+      <div class="intercom-icon" style="width:62px;height:62px;font-size:1.8rem;">📡</div>
+      <div style="font-weight:800;font-size:1.05rem;">Visor em Tela Cheia Ativo</div>
+      <div style="font-size:0.84rem;color:var(--muted);max-width:300px;">A imagem da chamada aparecerá aqui assim que o vídeo iniciar.</div>
+    </div>
+    <video id="stageRemoteVideo" autoplay playsinline></video>
+    <video id="stageLocalVideo" autoplay muted playsinline></video>
+  </div>
+
+  <div class="stage-bottom-bar">
+    <div class="stage-status" id="stageStatus" role="status" aria-live="polite">Pronto para iniciar</div>
+
+    <div class="tts" id="ttsBox">
+      <input id="ttsText" maxlength="250" placeholder="Digite para falar em voz alta no portão">
+      <button type="button" onclick="sendSpeechText()">Falar</button>
+    </div>
+
+    <div class="bottom-actions two-cols" id="visitorShareRow" style="display:none;margin-bottom:8px;">
+      <button class="btn telegram-btn" id="btnTelegram" type="button" onclick="notifyTelegram()">✈️ Telegram (Sigilo)</button>
+      <button class="btn secondary" id="btnShare" type="button" onclick="shareWhatsApp()">📲 WhatsApp</button>
+    </div>
+
+    <div class="bottom-actions two-cols">
+      <button class="btn danger" id="btnEndStage" type="button" onclick="endCall(true)">✖ Encerrar</button>
+      <button class="btn secondary" id="btnStageHome" type="button" onclick="goToStart()">🏠 Voltar ao início</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// CONFIGURAÇÃO DE SOM E BOAS-VINDAS
+const SOUND_CONFIG = {
+  enabledByDefault: true,
+  welcomeVoice: true,
+  welcomeMessage: "Bem-vindo ao interfone digital ESIP Sistemas."
+};
+
+// BOT DO TELEGRAM DO INTERFONE
+const TELEGRAM_CONFIG = {
+  botToken: "9198119737:AAFMtDoLHDKFexgSIY0orNWT45VTuJrPsoc",
+  chatId: "9012546288"
+};
+
+// CANAIS PROFISSIONAIS DO INTERFONE DIGITAL
+const CLIENTS = [
+  {id:"portaria-principal", name:"Portaria / Entrada Principal", description:"Atendimento direto ao portão • Modo Sigilo (Telegram) ou Comercial (WhatsApp)"},
+  {id:"recepcao-central", name:"Recepção / Escritório Corporativo", description:"Atendimento remoto com vídeo em tela cheia e mensagem por voz"}
+];
+
+const $=id=>document.getElementById(id);
+let selectedClient=null, peer=null, localStream=null, activeCall=null, dataConn=null, currentLink="", closing=false, stageMode="visitor";
+let soundEnabled=SOUND_CONFIG.enabledByDefault, welcomePlayed=false, audioCtx=null;
+const params=new URLSearchParams(location.search);
+const room=params.get("sala");
+const clientId=params.get("cliente");
+const tokenParam=params.get("token");
+const isAdmin=params.get("admin")==="esip";
+
+let activeTargetChatId=TELEGRAM_CONFIG.chatId;
+let tokenExpired=false;
+let lastGeneratedLink="";
+
+function encodeChipPayload(obj){
+  const json=JSON.stringify(obj);
+  const bytes=new TextEncoder().encode(json);
+  let bin="";
+  bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return "ESIP-" + btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+
+function decodeChipPayload(tokenStr){
+  if(!tokenStr)return null;
+  let clean=String(tokenStr).trim();
+  if(clean.includes("token=")){
+    try{
+      const u=new URL(clean);
+      clean=u.searchParams.get("token")||clean;
+    }catch(e){
+      const m=clean.match(/[?&]token=([^&]+)/);
+      if(m)clean=decodeURIComponent(m[1]);
+    }
+  }
+  if(clean.startsWith("ESIP-"))clean=clean.slice(5);
+  let b64=clean.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  try{
+    const bin=atob(b64);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const parsed=JSON.parse(new TextDecoder().decode(bytes));
+    if(parsed && parsed.chatId && parsed.exp)return parsed;
+  }catch(e){}
+  return null;
+}
+
+function buildClientLinkWithToken(tokenValue){
+  const base=location.origin+location.pathname;
+  return base+"?token="+encodeURIComponent(tokenValue);
+}
+
+function evaluateTokenState(){
+  if(!tokenParam){
+    tokenExpired=false;
+    activeTargetChatId=TELEGRAM_CONFIG.chatId;
+    return;
+  }
+  const data=decodeChipPayload(tokenParam);
+  if(!data){
+    tokenExpired=true;
+    return;
+  }
+  activeTargetChatId=String(data.chatId);
+  if(Date.now() > Number(data.exp)){
+    tokenExpired=true;
+  }else{
+    tokenExpired=false;
+  }
+}
+
+function applyExpirationLock(){
+  if(!tokenExpired || isAdmin)return;
+  const expMsg="⛔ Chip Token vencido! Assinatura expirada. Fale com o suporte: Esip-telecomunicacaoveloz@outlook.com.br";
+  if($("dirStatus")){
+    $("dirStatus").textContent=expMsg;
+    $("dirStatus").classList.add("expired-box");
+  }
+  if($("callStatus")){
+    $("callStatus").textContent=expMsg;
+    $("callStatus").classList.add("expired-box");
+  }
+  if($("stageStatus")){
+    $("stageStatus").textContent=expMsg;
+    $("stageStatus").classList.add("expired-box");
+  }
+  if($("btnCall")) $("btnCall").disabled=true;
+  if($("btnTelegram")) $("btnTelegram").disabled=true;
+  if($("btnShare")) $("btnShare").disabled=true;
+  if($("btnEnterResidentStage")) $("btnEnterResidentStage").disabled=true;
+  document.querySelectorAll("#clientList .client").forEach(btn=>{btn.disabled=true;});
+}
+
+function createChipToken(){
+  const chatId=($("createChatId")?.value||"").replace(/\D/g,"");
+  const days=Math.max(1,parseInt($("createDays")?.value||"30",10));
+  if(!chatId){
+    $("chipAdminMsg").textContent="Digite o ID do cliente no Telegram.";
+    return;
+  }
+  const exp=Date.now() + days*24*60*60*1000;
+  const token=encodeChipPayload({chatId,exp,v:1});
+  const link=buildClientLinkWithToken(token);
+  lastGeneratedLink=link;
+  $("activeTokenField").value=token;
+  $("renewTokenInput").value=token;
+  $("generatedLinkOut").textContent=link;
+  const validStr=new Date(exp).toLocaleDateString("pt-BR");
+  $("chipAdminMsg").textContent="✅ Chip Token criado! Válido até "+validStr+".";
+}
+
+function renewChipToken(){
+  const rawInput=($("renewTokenInput")?.value||"").trim();
+  const addDays=Math.max(1,parseInt($("renewDays")?.value||"30",10));
+  const decoded=decodeChipPayload(rawInput);
+  if(!decoded || !decoded.chatId){
+    $("chipAdminMsg").textContent="Cole um Chip Token ou link válido para renovar.";
+    return;
+  }
+  const baseTime=Math.max(Date.now(),Number(decoded.exp)||Date.now());
+  const newExp=baseTime + addDays*24*60*60*1000;
+  const newToken=encodeChipPayload({chatId:String(decoded.chatId),exp:newExp,v:1});
+  const link=buildClientLinkWithToken(newToken);
+  lastGeneratedLink=link;
+  $("activeTokenField").value=newToken;
+  $("renewTokenInput").value=newToken;
+  $("generatedLinkOut").textContent=link;
+  const validStr=new Date(newExp).toLocaleDateString("pt-BR");
+  $("chipAdminMsg").textContent="🔄 Chip Token renovado! Nova validade até "+validStr+".";
+}
+
+function replicateClientLink(){
+  const linkToCopy=lastGeneratedLink || $("generatedLinkOut")?.textContent || "";
+  if(!linkToCopy || linkToCopy==="Nenhum link gerado ainda."){
+    $("chipAdminMsg").textContent="Crie ou renove um Chip Token primeiro.";
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(linkToCopy).then(()=>{
+      $("chipAdminMsg").textContent="📋 Link replicado e copiado! Pronto para o QR Code.";
+    }).catch(()=>{
+      $("chipAdminMsg").textContent="📋 Link pronto logo acima para copiar.";
+    });
+  }else{
+    $("chipAdminMsg").textContent="📋 Link pronto logo acima para copiar.";
+  }
+}
+
+function getAudioContext(){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==="suspended"){audioCtx.resume().catch(()=>{});}
+  return audioCtx;
+}
+
+function playWelcomeChime(){
+  if(!soundEnabled)return;
+  const ctx=getAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  [587.33, 880, 1174.66].forEach((freq,idx)=>{
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type="sine";
+    osc.frequency.setValueAtTime(freq,now+idx*0.11);
+    gain.gain.setValueAtTime(0.001,now+idx*0.11);
+    gain.gain.exponentialRampToValueAtTime(0.12,now+idx*0.11+0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0008,now+idx*0.11+0.26);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now+idx*0.11);
+    osc.stop(now+idx*0.11+0.28);
+  });
+}
+
+function playCallRingTone(){
+  if(!soundEnabled)return;
+  const ctx=getAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  [740, 987.77].forEach((freq,idx)=>{
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type="triangle";
+    osc.frequency.setValueAtTime(freq,now+idx*0.14);
+    gain.gain.setValueAtTime(0.001,now+idx*0.14);
+    gain.gain.exponentialRampToValueAtTime(0.14,now+idx*0.14+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008,now+idx*0.14+0.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now+idx*0.14);
+    osc.stop(now+idx*0.14+0.27);
+  });
+}
+
+function speakWelcome(){
+  if(!soundEnabled || !SOUND_CONFIG.welcomeVoice)return;
+  if("speechSynthesis"in window){
+    speechSynthesis.cancel();
+    const utter=new SpeechSynthesisUtterance(SOUND_CONFIG.welcomeMessage);
+    utter.lang="pt-BR";
+    utter.rate=1.02;
+    speechSynthesis.speak(utter);
+  }
+}
+
+function triggerWelcomeOnce(){
+  if(welcomePlayed || !soundEnabled)return;
+  welcomePlayed=true;
+  playWelcomeChime();
+  speakWelcome();
+}
+
+function toggleSoundAndWelcome(){
+  soundEnabled=!soundEnabled;
+  const btn=$("btnSoundToggle");
+  if(btn){
+    btn.textContent=soundEnabled?"🔊 Som":"🔇 Mudo";
+    btn.classList.toggle("muted",!soundEnabled);
+  }
+  if(soundEnabled){
+    welcomePlayed=false;
+    triggerWelcomeOnce();
+  }else if("speechSynthesis"in window){
+    speechSynthesis.cancel();
+  }
+}
+
+window.addEventListener("load",()=>{
+  playWelcomeChime();
+  speakWelcome();
+});
+["pointerdown","keydown","touchstart"].forEach(ev=>{
+  document.addEventListener(ev,()=>triggerWelcomeOnce(),{once:true,passive:true});
+});
+
+function updateClocks(){
+  const now=new Date();
+  const formatted=now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  if($("liveClock")) $("liveClock").textContent=formatted;
+  if($("stageClock")) $("stageClock").textContent=formatted;
+}
+setInterval(updateClocks,1000);
+updateClocks();
+
+function openFullscreenStage(mode="visitor"){
+  if(tokenExpired && !isAdmin){applyExpirationLock();return;}
+  stageMode=mode;
+  $("fullscreenStage").classList.add("active");
+  $("stageTitle").textContent=mode==="resident"
+    ? "🏠 " + ($("residentTitle").textContent || "Atender Interfone")
+    : "🔔 " + (selectedClient ? selectedClient.name : "📡 ESIP-Sistemas");
+  if(mode==="visitor" && currentLink){
+    $("visitorShareRow").style.display="grid";
+  }
+}
+
+function closeFullscreenStage(){
+  $("fullscreenStage").classList.remove("active");
+}
+
+function showScreen(screenId){
+  ["directory","callScreen","residentScreen","endScreen"].forEach(id=>{
+    if($(id)) $(id).style.display = (id===screenId) ? "block" : "none";
+  });
+  if(screenId==="directory" && isAdmin && $("chipAdminPanel")){
+    $("chipAdminPanel").classList.add("active");
+  }
+}
+
+function goToStart(){
+  cleanupConnection();
+  closeFullscreenStage();
+  selectedClient=null;
+  currentLink="";
+  if($("btnCall")) $("btnCall").disabled=false;
+  if($("visitorShareRow")) $("visitorShareRow").style.display="none";
+  try{
+    if(tokenParam){
+      history.replaceState(null,"",location.pathname+"?token="+encodeURIComponent(tokenParam)+(isAdmin?"&admin=esip":""));
+    }else if(location.search){
+      history.replaceState(null,"",location.pathname);
+    }
+  }catch(e){}
+  showScreen("directory");
+  applyExpirationLock();
+}
+
+function renderDirectory(){
+  $("clientList").innerHTML="";
+  CLIENTS.forEach(c=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="client";
+    const name=document.createElement("span"); name.textContent=c.name;
+    const desc=document.createElement("small"); desc.textContent=c.description||"Interfone";
+    b.append(name,desc);
+    b.onclick=()=>selectClient(c.id);
+    $("clientList").appendChild(b);
+  });
+}
+
+function selectClient(id){
+  if(tokenExpired && !isAdmin){applyExpirationLock();return;}
+  selectedClient=CLIENTS.find(c=>c.id===id);
+  if(!selectedClient)return;
+  playCallRingTone();
+  showScreen("callScreen");
+  $("callTitle").textContent="🔔 "+selectedClient.name;
+  $("callSubtitle").textContent="Toque para iniciar a chamada do portão em tela cheia.";
+  setStatus("Pronto para iniciar",false);
+  applyExpirationLock();
+}
+
+function setStatus(text,resident=false){
+  $(resident?"residentStatus":"callStatus").textContent=text;
+  if($("stageStatus")) $("stageStatus").textContent=text;
+}
+
+function secureReady(resident=false){
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
+    setStatus("Abra este endereço por HTTPS e autorize câmera e microfone.",resident);
+    return false;
+  }
+  if(typeof Peer==="undefined"){
+    setStatus("Biblioteca de conexão indisponível. Verifique a internet e recarregue.",resident);
+    return false;
+  }
+  return true;
+}
+
+function attachRemoteStream(stream,isResident=false){
+  const videoEl=$("stageRemoteVideo");
+  if(videoEl){
+    videoEl.srcObject=stream;
+    videoEl.play().catch(()=>{});
+    if($("videoPlaceholder")) $("videoPlaceholder").style.display="none";
+  }
+  if(isResident && $("ttsBox")){
+    $("ttsBox").style.display="flex";
+  }
+}
+
+async function startGateCall(){
+  if(tokenExpired && !isAdmin){applyExpirationLock();return;}
+  if(!selectedClient||!secureReady())return;
+  closing=false;
+  playCallRingTone();
+  openFullscreenStage("visitor");
+  $("btnCall").disabled=true;
+  setStatus("Solicitando câmera e microfone...");
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:"user"}});
+  }catch(e){
+    setStatus("Não foi possível acessar câmera/microfone. Verifique as permissões.");
+    $("btnCall").disabled=false;
+    return;
+  }
+  if($("stageLocalVideo")) $("stageLocalVideo").srcObject=localStream;
+
+  const roomId="portao-"+Math.random().toString(36).slice(2,10);
+  const base=location.origin+location.pathname;
+  const tokenQuery=tokenParam?("&token="+encodeURIComponent(tokenParam)):"";
+  currentLink=base+"?cliente="+encodeURIComponent(selectedClient.id)+"&sala="+encodeURIComponent(roomId)+tokenQuery;
+  setStatus("Preparando chamada em tela cheia...");
+
+  try{peer=new Peer(roomId)}catch(e){
+    setStatus("Não foi possível iniciar a conexão.");
+    stopMedia();
+    $("btnCall").disabled=false;
+    return;
+  }
+
+  peer.on("open",()=>{
+    $("visitorShareRow").style.display="grid";
+    setStatus("Interfone pronto. Chame pelo Telegram (sigilo) ou avise pelo WhatsApp.");
+  });
+
+  peer.on("call",call=>{
+    activeCall=call;
+    playCallRingTone();
+    setStatus("Atendimento conectando áudio e vídeo...");
+    call.answer(localStream);
+    call.on("stream",stream=>{
+      attachRemoteStream(stream,false);
+      setStatus("✅ Conectado em tela cheia. Conversa ao vivo.");
+    });
+    call.on("close",()=>{if(!closing)setStatus("A chamada foi encerrada pelo outro aparelho.")});
+    call.on("error",()=>setStatus("Falha na chamada. Encerre e tente novamente."));
+  });
+
+  peer.on("connection",conn=>{
+    dataConn=conn;
+    conn.on("data",msg=>{if(typeof msg==="string")speak(msg.slice(0,250))});
+    conn.on("close",()=>dataConn=null);
+  });
+
+  peer.on("error",e=>{
+    console.error(e);
+    setStatus("Falha na conexão. Verifique a internet e tente novamente.");
+    $("btnCall").disabled=false;
+  });
+}
+
+async function notifyTelegram(){
+  if(tokenExpired && !isAdmin){applyExpirationLock();return;}
+  if(!currentLink){setStatus("Inicie o interfone primeiro.");return}
+  playCallRingTone();
+  const text=`🔔 *INTERFONE 📡 ESIP-Sistemas*\nChamado em *${selectedClient.name}*.\n\n👉 [Abrir Visor do Interfone](${currentLink})`;
+  const targetChat=activeTargetChatId || TELEGRAM_CONFIG.chatId;
+  if(TELEGRAM_CONFIG.botToken && targetChat){
+    try{
+      const url=`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_CONFIG.botToken)}/sendMessage`;
+      const res=await fetch(url,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({chat_id:targetChat,text,parse_mode:"Markdown"})
+      });
+      if(res.ok){
+        setStatus("✅ Alerta enviado ao Telegram sem expor número. Aguardando atendimento...");
+        return;
+      }
+    }catch(err){}
+  }
+  const shareUrl="https://t.me/share/url?url="+encodeURIComponent(currentLink)+"&text="+encodeURIComponent("🔔 Interfone ESIP-Sistemas em "+selectedClient.name);
+  window.open(shareUrl,"_blank","noopener,noreferrer");
+}
+
+function shareWhatsApp(){
+  if(tokenExpired && !isAdmin){applyExpirationLock();return;}
+  if(!currentLink){setStatus("Inicie o interfone primeiro.");return}
+  const message=`🔔 INTERFONE TOCANDO!\nChamado em ${selectedClient.name}.\n\nAbra este link para atender:\n${currentLink}`;
+  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+}
+
+async function startResident(roomId,client){
+  if(tokenExpired && !isAdmin){showScreen("residentScreen");applyExpirationLock();return;}
+  closing=false;
+  playCallRingTone();
+  showScreen("residentScreen");
+  const found=CLIENTS.find(c=>c.id===client);
+  $("residentTitle").textContent="🏠 Atender "+(found?found.name:"Interfone ESIP");
+  openFullscreenStage("resident");
+  if(!secureReady(true))return;
+  setStatus("Solicitando câmera e microfone...",true);
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
+  }catch(e){
+    setStatus("Permita o acesso à câmera e ao microfone para atender.",true);
+    return;
+  }
+  if($("stageLocalVideo")) $("stageLocalVideo").srcObject=localStream;
+
+  try{peer=new Peer()}catch(e){
+    setStatus("Não foi possível iniciar a conexão.",true);
+    stopMedia();
+    return;
+  }
+
+  peer.on("open",()=>{
+    setStatus("Chamando o aparelho do portão...",true);
+    activeCall=peer.call(roomId,localStream);
+    if(!activeCall){setStatus("O visitante pode ter encerrado o interfone.",true);return}
+    activeCall.on("stream",stream=>{
+      attachRemoteStream(stream,true);
+      setStatus("✅ Conectado ao portão em tela cheia.",true);
+    });
+    activeCall.on("close",()=>{if(!closing)setStatus("A chamada foi encerrada pelo outro aparelho.",true)});
+    activeCall.on("error",()=>setStatus("Falha ao conectar. Verifique se o visitante ainda aguarda.",true));
+    dataConn=peer.connect(roomId);
+  });
+
+  peer.on("error",e=>{
+    console.error(e);
+    setStatus("Não foi possível localizar o aparelho do portão. Confirme se o visitante ainda aguarda.",true);
+  });
+}
+
+function sendSpeechText(){
+  const input=$("ttsText"),txt=input.value.trim().slice(0,250);if(!txt)return;
+  if(!dataConn||dataConn.open!==true){setStatus("Canal de mensagens ainda não conectado.",true);return}
+  dataConn.send(txt);
+  input.value="";
+}
+
+function speak(text){
+  if(!("speechSynthesis"in window)){setStatus("Este navegador não oferece leitura de texto em voz alta.");return}
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="pt-BR";
+  speechSynthesis.speak(utterance);
+}
+
+function stopMedia(){
+  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+  ["stageLocalVideo","stageRemoteVideo"].forEach(id=>{if($(id))$(id).srcObject=null});
+  if($("videoPlaceholder")) $("videoPlaceholder").style.display="flex";
+  if($("ttsBox")) $("ttsBox").style.display="none";
+}
+
+function cleanupConnection(){
+  closing=true;
+  try{activeCall?.close()}catch(e){}
+  try{dataConn?.close()}catch(e){}
+  try{peer?.destroy()}catch(e){}
+  activeCall=null;
+  dataConn=null;
+  peer=null;
+  if("speechSynthesis"in window)speechSynthesis.cancel();
+  stopMedia();
+}
+
+function endCall(showEndScreen=true){
+  cleanupConnection();
+  closeFullscreenStage();
+  if(showEndScreen){
+    showScreen("endScreen");
+  }else{
+    showScreen("directory");
+  }
+}
+
+evaluateTokenState();
+renderDirectory();
+if(isAdmin && $("chipAdminPanel")){
+  $("chipAdminPanel").classList.add("active");
+  if($("createChatId")) $("createChatId").value=TELEGRAM_CONFIG.chatId;
+}
+if(room){startResident(room,clientId)}
+else if(clientId){selectClient(clientId)}
+applyExpirationLock();
+</script>
+</body>
+</html>
