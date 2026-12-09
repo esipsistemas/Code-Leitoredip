@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>ESIP Escritório Virtual | Organize seus processos e documentos</title>
+<meta name="description" content="Tenha seu próprio escritório digital para organizar processos, guardar documentos, registrar acontecimentos e montar dossiês em PDF para compartilhar com seu advogado.">
+<meta name="robots" content="index,follow">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{--bg:#061326;--panel:#0b1d34;--panel2:#102744;--line:rgba(91,173,255,.19);--blue:#28a8ff;--cyan:#63dcff;--text:#edf6ff;--muted:#9bb2ca;--good:#5de0b0;--warn:#ffc86b;--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12345a 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#0b3150 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#0c3e70,#071a30);border:1px solid #277ab6;display:grid;place-items:center;box-shadow:0 0 25px #168de533;color:var(--cyan);font-weight:900;font-size:20px}.brand h1{font-size:18px;letter-spacing:1.7px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}.top-actions{display:flex;align-items:center;gap:9px}.select,.ghost,.primary,.soft{border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--text);background:#0b2038}.select{max-width:130px}.ghost:hover,.soft:hover{border-color:#43b8ff;background:#102b49}.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:18px;margin-bottom:18px}.hero-main,.hero-side,.card,.assistant,.workspace{background:linear-gradient(145deg,rgba(14,38,65,.96),rgba(7,24,43,.96));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.hero-main{padding:28px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-130px;background:radial-gradient(circle,#159eea2b,transparent 70%)}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.12;margin:12px 0 10px;max-width:720px}.hero p{color:var(--muted);line-height:1.6;max-width:680px;margin:0}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.profile{display:flex;align-items:center;gap:12px}.avatar{width:42px;height:42px;border-radius:14px;background:#153e63;display:grid;place-items:center;color:var(--cyan);font-weight:800}.profile small{display:block;color:var(--muted);margin-top:3px}.status{display:inline-flex;align-items:center;gap:7px;color:#a9f4d8;font-size:12px}.dot{width:7px;height:7px;background:var(--good);border-radius:50%;box-shadow:0 0 12px var(--good)}.token{border:1px dashed #3986bb;border-radius:14px;padding:13px;background:#071a2c}.token label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;margin-bottom:7px}.token strong{font-size:13px;letter-spacing:1.5px;color:#c9edff}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.sidebar{background:rgba(8,26,46,.8);border:1px solid var(--line);border-radius:18px;padding:13px;height:max-content;position:sticky;top:14px}.navtitle{color:#6f91af;font-size:10px;letter-spacing:1.7px;padding:10px 10px 8px}.nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid transparent;color:#b8cce0;background:transparent;padding:12px;border-radius:11px;margin:2px 0}.nav span:first-child{width:22px;text-align:center;color:#65caff}.nav.active,.nav:hover{background:#102c49;border-color:#20537c;color:white}.nav.active{box-shadow:inset 3px 0 var(--blue)}.nav-note{font-size:10px;color:#7895b1;line-height:1.5;padding:12px 10px}.main{min-width:0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:3px 0 14px}.section-head h3{margin:0;font-size:21px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:18px;min-height:158px;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-2px);border-color:#3b9ed8}.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#103456;border:1px solid #235d88;color:var(--cyan);font-size:20px;margin-bottom:15px}.card h4{margin:0 0 7px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;margin-top:12px;color:#85d9ff;font-size:10px;letter-spacing:.7px;text-transform:uppercase}.assistant{margin-top:16px;padding:18px}.assistant-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.assistant-title{display:flex;align-items:center;gap:11px}.assistant-title .ico{margin:0}.assistant-title h3{margin:0;font-size:16px}.assistant-title p{margin:4px 0 0;color:var(--muted);font-size:11px}.chat{height:225px;overflow:auto;padding:12px;background:#06182a;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}.bot{background:#102c49;border:1px solid #1e527b;align-self:flex-start}.user{background:#075b91;align-self:flex-end}.chat-compose{display:flex;gap:9px;margin-top:10px}.chat-compose input,.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#06182a;color:var(--text);padding:12px;border-radius:11px;outline:none}.chat-compose input:focus,.field input:focus,.field textarea:focus{border-color:#3caeff}.primary{background:linear-gradient(110deg,#087ac3,#13a6dc);border:0;font-weight:700;padding:11px 17px;white-space:nowrap}.primary:hover{filter:brightness(1.12)}.soft{background:#102b49}.workspace{padding:20px;min-height:400px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#a9bfd5}.field textarea{min-height:90px;resize:vertical}.list{display:flex;flex-direction:column;gap:9px;margin-top:14px}.item{padding:13px;border:1px solid var(--line);background:#081c31;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{font-size:13px}.item small{display:block;color:var(--muted);margin-top:4px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;font-size:13px}.notice{padding:12px 14px;border-radius:12px;background:#102b43;border:1px solid #245578;color:#b8d6ec;font-size:12px;line-height:1.55;margin:12px 0}.notice.warn{border-color:#245578;background:#102b43;color:#c6e4f8}.footer{color:#708ba5;text-align:center;font-size:10px;padding:22px 0 8px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#123a58;color:#8edbff}.danger{color:#ffb4a9;border-color:#713b3b}.smallbtn{padding:7px 10px;font-size:11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.kpi{padding:14px;background:#081c31;border:1px solid var(--line);border-radius:13px}.kpi b{font-size:22px;display:block}.kpi small{color:var(--muted)}.language-note{font-size:10px;color:#6e8aa5}.notice{border-color:#245578;background:#102b43;color:#c6e4f8}.notice strong{color:#e8f7ff}.section-head p{line-height:1.55}.card p{font-size:13px}.card{min-height:168px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.navtitle,.nav-note{display:none}.nav{white-space:nowrap;width:auto;flex:0 0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.app{padding:13px}.top{align-items:flex-start}.brand h1{font-size:15px}.top-actions{gap:5px}.select,.ghost{padding:9px;font-size:11px}.hero-main{padding:21px}.hero-side{padding:17px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px;min-height:155px}.card h4{font-size:13px}.card p{font-size:11px}.layout{gap:12px}.sidebar{padding:7px}.nav{padding:9px;font-size:11px}.two{grid-template-columns:1fr}.chat-compose{flex-direction:column}.chat-compose .primary{width:100%}.section-head{align-items:flex-start;flex-direction:column}}
+
+.download-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0;padding:19px;border:1px solid #278bd0;border-radius:17px;background:linear-gradient(120deg,#10385b,#0a2038);box-shadow:0 0 28px #168de522}
+.download-panel strong{font-size:16px;color:#eaf7ff}.download-panel p{font-size:12px;color:#b5cce0;line-height:1.55;margin:6px 0 0;max-width:650px}
+.download-hero{border:0;border-radius:13px;padding:15px 20px;background:linear-gradient(110deg,#087ac3,#12b8e8);color:white;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 25px #058bd755;white-space:nowrap}
+.download-hero:hover{filter:brightness(1.12);transform:translateY(-1px)}.download-hero:disabled{opacity:.65;cursor:wait;transform:none}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);background:#081c31;border-radius:11px}
+.file-row small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+@media(max-width:650px){.download-panel{align-items:stretch;flex-direction:column}.download-hero{width:100%;white-space:normal}.file-row{align-items:flex-start;flex-direction:column}}
+\n</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo">E</div><div><h1>ESIP <span style="color:#65d9ff">ESCRITÓRIO DIGITAL</span></h1><small>SEU ESCRITÓRIO DIGITAL PESSOAL</small></div></div>
+  <div class="top-actions">
+    <select class="select" id="lang" aria-label="Idioma"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>
+    <button class="ghost" id="profileBtn">Meu perfil</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="eyebrow" data-i18n="eyebrow">SEU ESPAÇO DIGITAL</div>
+    <h2 data-i18n="heroTitle">Seu escritório digital para organizar documentos, processos e acontecimentos.</h2>
+    <p data-i18n="heroText">Guarde documentos, registre acontecimentos, reúna fotografias e PDFs e prepare um material organizado para conversar com seu advogado. Você não precisa saber criar um PDF: o escritório ajuda a montar tudo.</p>
+  </div>
+  <div class="hero-side">
+    <div>
+      <div class="profile"><div class="avatar" id="avatar">U</div><div><strong id="welcomeName">Meu escritório</strong><small data-i18n="privateArea">Área pessoal do assinante</small></div></div>
+      <div class="status" style="margin-top:15px"><span class="dot"></span><span data-i18n="demoStatus">Seu ambiente pessoal está pronto</span></div>
+    </div>
+    <div class="token"><label>SEU ESPAÇO DE ORGANIZAÇÃO</label><strong>DOCUMENTOS · REGISTROS · DOSSIÊS</strong><div class="language-note" style="margin-top:7px">Tudo organizado em um só lugar.</div></div>
+  </div>
+</section>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="navtitle" data-i18n="menu">MENU PRINCIPAL</div>
+  <button class="nav active" data-page="home"><span>⌂</span><span data-i18n="overview">Visão geral</span></button>
+  <button class="nav" data-page="processes"><span>▤</span><span data-i18n="processes">Gestor de processos</span></button>
+  <button class="nav" data-page="documents"><span>▧</span><span data-i18n="documents">Documentos</span></button>
+  <button class="nav" data-page="assistant"><span>✧</span><span data-i18n="assistant">Ajuda do escritório</span></button>
+  <button class="nav" data-page="services"><span>◇</span><span data-i18n="services">Serviços ESIP</span></button>
+  <button class="nav" data-page="lawyer"><span>☏</span><span data-i18n="lawyer">Minha advogada</span></button>
+  <button class="nav" data-page="profile"><span>⚙</span><span data-i18n="settings">Meu ambiente</span></button>
+  <div class="nav-note" data-i18n="localNote">Seus registros ficam guardados neste dispositivo. Baixe também uma cópia dos documentos importantes.</div>
+</aside>
+
+<main class="main">
+<section id="page-home">
+  <div class="section-head"><div><h3 data-i18n="yourOffice">Seu escritório</h3><p data-i18n="homeSub">Comece pelo que precisa organizar. Cada etapa explica o que fazer.</p></div><span class="pill">ESIP DIGITAL</span></div>
+  <div class="notice" style="margin:0 0 14px"><strong>Comece de um jeito simples:</strong> escolha uma área abaixo, adicione seus documentos ou registre o que aconteceu. Quando terminar, toque em baixar para guardar uma cópia do seu material.</div>
+  <div class="grid">
+    <div class="card" data-open="processes"><div class="ico">▤</div><h4 data-i18n="cardProcess">Gestor de processos</h4><p data-i18n="cardProcessDesc">Organize processos, etapas, datas e pendências.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="documents"><div class="ico">▧</div><h4 data-i18n="cardDocs">Central de documentos</h4><p data-i18n="cardDocsDesc">Registre documentos, comprovantes e observações.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="assistant"><div class="ico">✧</div><h4 data-i18n="cardAssistant">Ajuda do escritório</h4><p data-i18n="cardAssistantDesc">Veja orientações simples para organizar seus documentos.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="lawyer"><div class="ico">☏</div><h4 data-i18n="cardLawyer">Falar com minha advogada</h4><p data-i18n="cardLawyerDesc">Configure um contato profissional de sua confiança.</p><span class="tag" data-i18n="openModule">CONFIGURAR →</span></div>
+    <div class="card" data-open="services"><div class="ico">◇</div><h4 data-i18n="cardServices">Serviços ESIP</h4><p data-i18n="cardServicesDesc">Assinatura, comunicação privada e controle QR.</p><span class="tag" data-i18n="openModule">CONHECER →</span></div>
+    <div class="card" data-open="profile"><div class="ico">⚙</div><h4 data-i18n="cardProfile">Meu ambiente</h4><p data-i18n="cardProfileDesc">Personalize seu escritório e seus dados.</p><span class="tag" data-i18n="openModule">CONFIGURAR →</span></div>
+  </div>
+  <section class="assistant">
+    <div class="assistant-top"><div class="assistant-title"><div class="ico">✧</div><div><h3 data-i18n="assistantTitle">Assistente do seu escritório</h3><p data-i18n="assistantSub">Faça uma pergunta sobre organização e uso da plataforma.</p></div></div><span class="pill">AJUDA RÁPIDA</span></div>
+    <div class="chat" id="chatHome"><div class="bubble bot" data-i18n="welcomeBot">Olá! Seja bem-vindo ao seu escritório. Posso orientar você a organizar documentos, registrar acontecimentos e preparar um dossiê. O que você gostaria de fazer?</div></div>
+    <form class="chat-compose" data-chat="chatHome"><input id="questionHome" data-i18n-placeholder="askPlaceholder" placeholder="Digite sua pergunta..." required><button class="primary" type="submit" data-i18n="send">Enviar</button></form>
+  </section>
+</section>
+
+<section id="page-processes" class="hidden">
+  <div class="section-head"><div><h3 data-i18n="processTitle">Gestor de processos</h3><p data-i18n="processSub">Mantenha etapas, datas e pendências organizadas.</p></div><button class="primary" id="addProcessBtn" data-i18n="newProcess">+ Novo registro</button></div>
+  <div class="two"><div class="kpi"><b id="processCount">0</b><small data-i18n="registeredItems">Registros cadastrados</small></div><div class="kpi"><b id="pendingCount">0</b><small data-i18n="pendingItems">Pendências anotadas</small></div></div>
+  <div id="processForm" class="workspace hidden" style="margin-top:14px">
+    <h4 data-i18n="newProcess">Novo registro</h4>
+    <div class="field"><label data-i18n="processName">Nome ou identificação</label><input id="pName" placeholder="Ex.: Partilha do imóvel"></div>
+    <div class="two"><div class="field"><label data-i18n="processNumber">Número (opcional)</label><input id="pNumber" placeholder="Número ou referência"></div><div class="field"><label data-i18n="processStatus">Situação</label><select id="pStatus"><option value="Em andamento">Em andamento</option><option value="Aguardando documento">Aguardando documento</option><option value="Concluído">Concluído</option></select></div></div>
+    <div class="field"><label data-i18n="nextStep">Próxima providência / pendência</label><input id="pNext" placeholder="Ex.: Aguardar emissão de documento"></div>
+    <div class="row"><button class="primary" id="saveProcess" data-i18n="save">Salvar registro</button><button class="soft" id="cancelProcess" data-i18n="cancel">Cancelar</button></div>
+  </div>
+  <div id="processList" class="list"><div class="empty" data-i18n="noProcesses">Nenhum registro ainda. Use “Novo registro” para começar.</div></div>
+  <div class="download-panel">
+    <div><strong>Guarde uma cópia do seu trabalho</strong><p>Gere um relatório com os registros e as providências anotadas neste módulo.</p></div>
+    <button class="download-hero" id="exportProcessPdf">⬇ BAIXAR MEU RELATÓRIO</button>
+  </div>
+  <div class="notice" data-i18n="processDisclaimer">Este módulo organiza informações fornecidas pelo usuário. Não consulta tribunais, não verifica andamento processual e não substitui orientação jurídica.</div>
+</section>
+
+<section id="page-documents" class="hidden">
+  <div class="section-head"><div><h3 data-i18n="docsTitle">Central de documentos</h3><p data-i18n="docsSub">Adicione um documento, uma fotografia ou um PDF. O escritório organiza os arquivos para você.</p></div></div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="docTitle">Nome do documento</label><input id="docName" placeholder="Ex.: Boletim de ocorrência"></div>
+    <div class="two"><div class="field"><label data-i18n="docDate">Data do documento</label><input type="date" id="docDate"></div><div class="field"><label data-i18n="docCategory">Categoria</label><select id="docCategory"><option>Processo</option><option>Comprovante</option><option>Contrato</option><option>Ocorrência</option><option>Outro</option></select></div></div>
+    <div class="field"><label data-i18n="docNotes">Observações / localização do arquivo</label><textarea id="docNotes" placeholder="Anote o que é importante localizar..."></textarea></div>
+    <button class="primary" id="saveDoc" data-i18n="saveDoc">GUARDAR REGISTRO E ANEXOS</button>
+    <div id="docList" class="list"><div class="empty" data-i18n="noDocs">Nenhum documento indexado.</div></div>
+  </div>
+  <div class="workspace" style="margin-top:14px">
+    <div class="section-head"><div><h3>📎 Anexos e digitalização</h3><p>Fotografe um documento ou escolha arquivos que já estão no seu celular. Depois, informe o nome e toque em GUARDAR REGISTRO E ANEXOS.</p></div></div>
+    <div class="two">
+      <div class="field">
+        <label for="cameraFiles">Fotografar com a câmera</label>
+        <input id="cameraFiles" type="file" accept="image/*" capture="environment">
+        <small class="language-note">Toque para abrir a câmera do celular e fotografar o documento.</small>
+      </div>
+      <div class="field">
+        <label for="attachFiles">Anexar documento ou arquivo</label>
+        <input id="attachFiles" type="file" accept="image/*,application/pdf,.doc,.docx,.txt" multiple>
+        <small class="language-note">Você pode selecionar PDFs, fotografias e documentos.</small>
+      </div>
+    </div>
+    <div id="pendingFiles" class="list"><div class="empty">Nenhum anexo selecionado.</div></div>
+    <div class="notice"><strong>Uma dica para manter seus documentos seguros:</strong> seus arquivos ficam guardados neste dispositivo. Para ter uma cópia de segurança, baixe o dossiê e guarde-o também em outro local. Se os dados do navegador forem apagados, os arquivos guardados aqui poderão ser perdidos.</div>
+  </div>
+  <div class="download-panel">
+    <div>
+      <strong>Monte seu dossiê completo</strong>
+      <p>Com um toque, reúna o relatório, as fotografias e todas as páginas dos PDFs anexados em um único arquivo. Os documentos originais também continuam disponíveis para baixar separadamente.</p>
+    </div>
+    <button class="download-hero" id="exportDocsPdf">⬇ MONTAR E BAIXAR MEU DOSSIÊ</button>
+  </div>
+  <div class="notice" data-i18n="docDisclaimer">Seus registros e anexos são armazenados localmente neste navegador. Para manter uma cópia fora do aparelho, baixe seu dossiê e guarde-o em outro local.</div>
+</section>
+
+<section id="page-assistant" class="hidden">
+  <div class="section-head"><div><h3 data-i18n="assistantPageTitle">Assistente virtual</h3><p data-i18n="assistantPageSub">Um ponto de apoio para organizar informações e usar seu escritório.</p></div><span class="pill">ORIENTAÇÕES</span></div>
+  <div class="assistant" style="margin:0">
+    <div class="chat" id="chatFull" style="height:360px"><div class="bubble bot" data-i18n="welcomeBot">Olá! Seja bem-vindo ao seu escritório. Posso orientar você a organizar documentos, registrar acontecimentos e preparar um dossiê. O que você gostaria de fazer?</div></div>
+    <form class="chat-compose" data-chat="chatFull"><input id="questionFull" data-i18n-placeholder="askPlaceholder" placeholder="Digite sua pergunta..." required><button class="primary" type="submit" data-i18n="send">Enviar</button></form>
+    <div class="row" style="margin-top:10px"><button class="soft smallbtn quick" data-q="Como organizo os acontecimentos por data?">Organizar acontecimentos</button><button class="soft smallbtn quick" data-q="Como preparo uma lista de documentos para minha advogada?">Preparar lista para advogada</button><button class="soft smallbtn quick" data-q="Como acompanho uma pendência?">Acompanhar pendência</button></div>
+  </div>
+  <div class="notice" data-i18n="aiDisclaimer">As orientações desta área ajudam você a utilizar as ferramentas de organização. Para avaliar documentos, prazos, provas e estratégias de um processo, converse com sua advogada ou advogado.</div>
+</section>
+
+<section id="page-services" class="hidden">
+  <div class="section-head"><div><h3>Ferramentas do escritório</h3><p>Esta área reunirá acessos diretos às ferramentas complementares do seu ambiente.</p></div></div>
+  <div class="workspace">
+    <div class="ico">◇</div>
+    <h3 style="margin:0 0 8px">Seu espaço de ferramentas</h3>
+    <p style="color:var(--muted);line-height:1.6;margin:0">Os atalhos para assinatura de documentos e outras ferramentas serão organizados aqui, para que você possa abrir cada recurso sem sair do seu escritório.</p>
+  </div>
+</section>
+
+<section id="page-lawyer" class="hidden">
+  <div class="section-head"><div><h3 data-i18n="lawyerTitle">Contato profissional</h3><p data-i18n="lawyerSub">Configure o canal que você usa para falar com sua advogada ou advogado.</p></div></div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="contactName">Nome / identificação</label><input id="lawyerName" placeholder="Ex.: Dra. Ana"></div>
+    <div class="field"><label data-i18n="contactLink">Link de contato (WhatsApp ou outro canal)</label><input id="lawyerLink" placeholder="Cole aqui o link fornecido pelo profissional"></div>
+    <button class="primary" id="saveLawyer" data-i18n="saveContact">Salvar contato</button>
+    <div class="notice" data-i18n="lawyerPrivacy">Você configura o contato profissional. Depois, toque no link salvo para abrir o canal escolhido e compartilhar seus documentos.</div>
+    <div id="lawyerResult" class="item" style="margin-top:14px"><div><strong data-i18n="noContact">Nenhum contato configurado</strong><small data-i18n="configureContact">Adicione o link profissional acima.</small></div></div>
+  </div>
+</section>
+
+<section id="page-profile" class="hidden">
+  <div class="section-head"><div><h3 data-i18n="profileTitle">Meu ambiente</h3><p data-i18n="profileSub">Personalize a identificação do seu escritório.</p></div></div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="yourName">Como deseja ser identificado?</label><input id="userName" placeholder="Seu nome"></div>
+    <input id="userToken" type="hidden" value="">
+    <button class="primary" id="saveProfile" data-i18n="saveProfile">Salvar preferências</button>
+    <div class="notice">Seu nome será usado para identificar os relatórios e dossiês que você gerar.</div>
+  </div>
+</section>
+</main>
+</div>
+<div class="footer">ESIP SISTEMAS · ESCRITÓRIO VIRTUAL</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const translations={
+pt:{eyebrow:"SEU ESPAÇO DIGITAL",heroTitle:"Seu escritório digital para organizar documentos, processos e acontecimentos.",heroText:"Guarde documentos, registre acontecimentos, reúna fotografias e PDFs e prepare um material organizado para conversar com seu advogado. Você não precisa saber criar um PDF: o escritório ajuda a montar tudo.",privateArea:"Área pessoal do assinante",demoStatus:"Seu ambiente pessoal está pronto",menu:"MENU PRINCIPAL",overview:"Visão geral",processes:"Gestor de processos",documents:"Documentos",assistant:"Ajuda do escritório",services:"Serviços ESIP",lawyer:"Minha advogada",settings:"Meu ambiente",localNote:"Seus registros ficam guardados neste dispositivo. Baixe também uma cópia dos documentos importantes.",yourOffice:"Seu escritório",homeSub:"Comece pelo que precisa organizar. Cada etapa explica o que fazer.",cardProcess:"Gestor de processos",cardProcessDesc:"Organize processos, etapas, datas e pendências.",cardDocs:"Central de documentos",cardDocsDesc:"Registre documentos, comprovantes e observações.",cardAssistant:"Ajuda do escritório",cardAssistantDesc:"Veja orientações simples para organizar seus documentos.",cardLawyer:"Falar com minha advogada",cardLawyerDesc:"Configure um contato profissional de sua confiança.",cardServices:"Serviços ESIP",cardServicesDesc:"Assinatura, comunicação privada e controle QR.",cardProfile:"Meu ambiente",cardProfileDesc:"Personalize seu escritório e seus dados.",openModule:"ABRIR MÓDULO →",assistantTitle:"Ajuda do seu escritório",assistantSub:"Encontre orientações simples para organizar seus documentos.",welcomeBot:"Olá! Seja bem-vindo ao seu escritório. Posso orientar você a organizar documentos, registrar acontecimentos e preparar um dossiê. O que você gostaria de fazer?",askPlaceholder:"Digite sua pergunta...",send:"Enviar",processTitle:"Gestor de processos",processSub:"Mantenha etapas, datas e pendências organizadas.",newProcess:"+ Novo registro",registeredItems:"Registros cadastrados",pendingItems:"Pendências anotadas",processName:"Nome ou identificação",processNumber:"Número (opcional)",processStatus:"Situação",nextStep:"Próxima providência / pendência",save:"Salvar registro",cancel:"Cancelar",noProcesses:"Nenhum registro ainda. Use “Novo registro” para começar.",processDisclaimer:"Este módulo organiza informações fornecidas pelo usuário. Não consulta tribunais, não verifica andamento processual e não substitui orientação jurídica.",docsTitle:"Central de documentos",docsSub:"Adicione um documento, uma fotografia ou um PDF. O escritório organiza os arquivos para você.",docTitle:"Nome do documento",docDate:"Data do documento",docCategory:"Categoria",docNotes:"Observações / localização do arquivo",saveDoc:"GUARDAR REGISTRO E ANEXOS",noDocs:"Nenhum documento indexado.",docDisclaimer:"Seus registros e anexos são armazenados localmente neste navegador. Para manter uma cópia fora do aparelho, baixe seu dossiê e guarde-o em outro local.",assistantPageTitle:"Assistente virtual",assistantPageSub:"Um ponto de apoio para organizar informações e usar seu escritório.",aiDisclaimer:"As orientações desta área ajudam você a utilizar as ferramentas de organização. Para avaliar documentos, prazos, provas e estratégias de um processo, converse com sua advogada ou advogado.",servicesTitle:"Serviços ESIP",servicesSub:"Acesse ferramentas complementares dentro do seu ambiente.",signDesc:"Assinatura de documentos e geração de PDF.",planned:"MÓDULO PLANEJADO",privateComms:"Comunicação privada",commsDesc:"Comunicação entre usuários autorizados, conforme os recursos disponíveis.",qrAccess:"Controle de acesso QR",qrDesc:"Credenciais individuais, permissões e controle de validade.",serviceNote:"Os módulos aparecem aqui como conceito de integração. Este protótipo ainda não executa assinatura, chamadas privadas nem validação de QR.",lawyerTitle:"Contato profissional",lawyerSub:"Configure o canal que você usa para falar com sua advogada ou advogado.",contactName:"Nome / identificação",contactLink:"Link de contato (WhatsApp ou outro canal)",saveContact:"Salvar contato",lawyerPrivacy:"Você configura o contato profissional. Depois, toque no link salvo para abrir o canal escolhido e compartilhar seus documentos.",noContact:"Nenhum contato configurado",configureContact:"Adicione o link profissional acima.",profileTitle:"Meu ambiente",profileSub:"Personalize a identificação do seu escritório.",yourName:"Como deseja ser identificado?",saveProfile:"Salvar preferências",profileNotice:"A licença exibida é ilustrativa. O protótipo não emite, valida, renova ou bloqueia tokens reais."},
+en:{eyebrow:"YOUR DIGITAL SPACE",heroTitle:"Organize your documents and information in one place.",heroText:"Track matters, record events, organize documents, ask your assistant and access digital services in your personal workspace.",privateArea:"Subscriber personal area",demoStatus:"Demonstration prototype",menu:"MAIN MENU",overview:"Overview",processes:"Matter manager",documents:"Documents",assistant:"Virtual assistant",services:"ESIP services",lawyer:"My lawyer",settings:"My workspace",localNote:"Local prototype: demonstration records stay in this browser.",yourOffice:"Your workspace",homeSub:"Open your tools and pick up where you left off.",cardProcess:"Matter manager",cardProcessDesc:"Organize matters, stages, dates and pending tasks.",cardDocs:"Document center",cardDocsDesc:"Index documents, receipts and notes.",cardAssistant:"Virtual assistant",cardAssistantDesc:"Ask questions and get organization guidance.",cardLawyer:"Contact my lawyer",cardLawyerDesc:"Set up a trusted professional contact.",cardServices:"ESIP services",cardServicesDesc:"Signing, private communication and QR access.",cardProfile:"My workspace",cardProfileDesc:"Customize your workspace and profile.",openModule:"OPEN MODULE →",assistantTitle:"Your office assistant",assistantSub:"Ask about organizing information and using the platform.",welcomeBot:"Hello! I am the demo assistant for your Digital Office. I can help organize documents, record events, track pending tasks and find available modules. What would you like to organize?",askPlaceholder:"Type your question...",send:"Send",processTitle:"Matter manager",processSub:"Keep stages, dates and pending tasks organized.",newProcess:"+ New record",registeredItems:"Records created",pendingItems:"Pending tasks",processName:"Name or reference",processNumber:"Number (optional)",processStatus:"Status",nextStep:"Next step / pending task",save:"Save record",cancel:"Cancel",noProcesses:"No records yet. Select “New record” to begin.",processDisclaimer:"This module organizes user-provided information. It does not access court systems, verify case status or replace legal advice.",docsTitle:"Document center",docsSub:"Create a document index and track where information is stored.",docTitle:"Document name",docDate:"Document date",docCategory:"Category",docNotes:"Notes / file location",saveDoc:"Add to index",noDocs:"No documents indexed.",docDisclaimer:"This prototype stores only the index you enter. It does not upload or store legal files in the cloud.",assistantPageTitle:"Virtual assistant",assistantPageSub:"A place to organize information and use your workspace.",aiDisclaimer:"Demo assistant with preconfigured replies. It does not analyze real cases, predict decisions or replace a lawyer. A future version may integrate an AI service with privacy controls.",servicesTitle:"ESIP services",servicesSub:"Access additional tools in your workspace.",signDesc:"Document signing and PDF generation.",planned:"PLANNED MODULE",privateComms:"Private communication",commsDesc:"Communication between authorized users, depending on available features.",qrAccess:"QR access control",qrDesc:"Individual credentials, permissions and validity controls.",serviceNote:"These modules are shown as an integration concept. This prototype does not yet sign documents, make private calls or validate QR codes.",lawyerTitle:"Professional contact",lawyerSub:"Set up the channel you use to contact your lawyer.",contactName:"Name / label",contactLink:"Contact link (WhatsApp or another channel)",saveContact:"Save contact",lawyerPrivacy:"The user configures this contact. The prototype does not send messages automatically or access conversations.",noContact:"No contact configured",configureContact:"Add the professional link above.",profileTitle:"My workspace",profileSub:"Customize your workspace identity.",yourName:"How would you like to be identified?",saveProfile:"Save preferences",profileNotice:"The displayed license is illustrative. This prototype does not issue, validate, renew or revoke real tokens."},
+es:{eyebrow:"TU ESPACIO DIGITAL",heroTitle:"Organiza tus documentos e información en un solo lugar.",heroText:"Acompaña asuntos, registra acontecimientos, organiza documentos, consulta a tu asistente y accede a servicios digitales en tu espacio personal.",privateArea:"Área personal del suscriptor",demoStatus:"Prototipo demostrativo",menu:"MENÚ PRINCIPAL",overview:"Resumen",processes:"Gestor de asuntos",documents:"Documentos",assistant:"Asistente virtual",services:"Servicios ESIP",lawyer:"Mi abogado",settings:"Mi espacio",localNote:"Prototipo local: los registros de demostración permanecen en este navegador.",yourOffice:"Tu espacio",homeSub:"Accede a tus herramientas y continúa donde lo dejaste.",cardProcess:"Gestor de asuntos",cardProcessDesc:"Organiza asuntos, etapas, fechas y tareas pendientes.",cardDocs:"Centro de documentos",cardDocsDesc:"Registra documentos, comprobantes y notas.",cardAssistant:"Asistente virtual",cardAssistantDesc:"Haz preguntas y recibe orientación de organización.",cardLawyer:"Contactar a mi abogado",cardLawyerDesc:"Configura un contacto profesional de confianza.",cardServices:"Servicios ESIP",cardServicesDesc:"Firma, comunicación privada y acceso QR.",cardProfile:"Mi espacio",cardProfileDesc:"Personaliza tu espacio y tus datos.",openModule:"ABRIR MÓDULO →",assistantTitle:"Asistente de tu oficina",assistantSub:"Pregunta sobre organización y uso de la plataforma.",welcomeBot:"¡Hola! Soy el asistente demostrativo de tu Oficina Digital. Puedo ayudarte a organizar documentos, registrar acontecimientos, seguir tareas pendientes y encontrar módulos disponibles. ¿Qué deseas organizar?",askPlaceholder:"Escribe tu pregunta...",send:"Enviar",processTitle:"Gestor de asuntos",processSub:"Mantén organizadas las etapas, fechas y tareas pendientes.",newProcess:"+ Nuevo registro",registeredItems:"Registros creados",pendingItems:"Tareas pendientes",processName:"Nombre o referencia",processNumber:"Número (opcional)",processStatus:"Estado",nextStep:"Próximo paso / tarea pendiente",save:"Guardar registro",cancel:"Cancelar",noProcesses:"Todavía no hay registros. Selecciona “Nuevo registro” para comenzar.",processDisclaimer:"Este módulo organiza información proporcionada por el usuario. No consulta tribunales, no verifica el estado de expedientes ni sustituye el asesoramiento jurídico.",docsTitle:"Centro de documentos",docsSub:"Crea un índice de documentos y registra dónde está guardada cada información.",docTitle:"Nombre del documento",docDate:"Fecha del documento",docCategory:"Categoría",docNotes:"Notas / ubicación del archivo",saveDoc:"Añadir al índice",noDocs:"No hay documentos indexados.",docDisclaimer:"Este prototipo guarda solo el índice introducido. No carga ni almacena archivos jurídicos en la nube.",assistantPageTitle:"Asistente virtual",assistantPageSub:"Un espacio para organizar información y utilizar tu oficina.",aiDisclaimer:"Asistente demostrativo con respuestas preconfiguradas. No analiza casos reales, no predice decisiones ni sustituye a un abogado. Una versión futura podrá integrar un servicio de IA con controles de privacidad.",servicesTitle:"Servicios ESIP",servicesSub:"Accede a herramientas adicionales en tu espacio.",signDesc:"Firma de documentos y generación de PDF.",planned:"MÓDULO PLANIFICADO",privateComms:"Comunicación privada",commsDesc:"Comunicación entre usuarios autorizados, según las funciones disponibles.",qrAccess:"Control de acceso QR",qrDesc:"Credenciales individuales, permisos y control de validez.",serviceNote:"Estos módulos se muestran como concepto de integración. Este prototipo todavía no firma documentos, realiza llamadas privadas ni valida códigos QR.",lawyerTitle:"Contacto profesional",lawyerSub:"Configura el canal que utilizas para hablar con tu abogado.",contactName:"Nombre / identificación",contactLink:"Enlace de contacto (WhatsApp u otro canal)",saveContact:"Guardar contacto",lawyerPrivacy:"El usuario configura este contacto. El prototipo no envía mensajes automáticamente ni accede a conversaciones.",noContact:"Ningún contacto configurado",configureContact:"Añade arriba el enlace profesional.",profileTitle:"Mi espacio",profileSub:"Personaliza la identificación de tu oficina.",yourName:"¿Cómo deseas que te identifiquen?",saveProfile:"Guardar preferencias",profileNotice:"La licencia mostrada es ilustrativa. Este prototipo no emite, valida, renueva ni revoca tokens reales."}
+};
+function setLang(lang){const t=translations[lang]||translations.pt;document.documentElement.lang=lang==="pt"?"pt-BR":lang;$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});$$("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k]});localStorage.setItem("esip_lang",lang)}
+$("#lang").value=localStorage.getItem("esip_lang")||"pt";setLang($("#lang").value);$("#lang").addEventListener("change",e=>setLang(e.target.value));
+function showPage(page){$$("main section[id^='page-']").forEach(s=>s.classList.add("hidden"));$("#page-"+page).classList.remove("hidden");$$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));if(page==="processes")renderProcesses();if(page==="documents")renderDocs()}
+$$(".nav").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));$$("[data-open]").forEach(c=>c.addEventListener("click",()=>showPage(c.dataset.open)));
+let processes=JSON.parse(localStorage.getItem("esip_processes")||"[]"),docs=JSON.parse(localStorage.getItem("esip_docs")||"[]");
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function renderProcesses(){const list=$("#processList");$("#processCount").textContent=processes.length;$("#pendingCount").textContent=processes.filter(x=>x.next).length;if(!processes.length){list.innerHTML='<div class="empty">Nenhum registro ainda. Use “Novo registro” para começar.</div>';return}list.innerHTML=processes.map((p,i)=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${esc(p.number||"Sem número")} · ${esc(p.status)}${p.next?" · "+esc(p.next):""}</small></div><button class="ghost smallbtn danger" data-del-p="${i}">Excluir</button></div>`).join("");$$("[data-del-p]").forEach(b=>b.onclick=()=>{processes.splice(+b.dataset.delP,1);save("esip_processes",processes);renderProcesses()})}
+$("#addProcessBtn").onclick=()=>$("#processForm").classList.remove("hidden");$("#cancelProcess").onclick=()=>$("#processForm").classList.add("hidden");
+$("#saveProcess").onclick=()=>{const name=$("#pName").value.trim();if(!name){alert("Informe o nome ou identificação.");return}processes.push({name,number:$("#pNumber").value.trim(),status:$("#pStatus").value,next:$("#pNext").value.trim()});save("esip_processes",processes);["pName","pNumber","pNext"].forEach(id=>$("#"+id).value="");$("#processForm").classList.add("hidden");renderProcesses()};
+function renderDocs(){const list=$("#docList");if(!docs.length){list.innerHTML='<div class="empty">Nenhum documento indexado.</div>';return}list.innerHTML=docs.map((d,i)=>`<div class="item"><div><strong>${esc(d.name)}</strong><small>${esc(d.date||"Data não informada")} · ${esc(d.cat)}${d.notes?" · "+esc(d.notes):""}</small></div><button class="ghost smallbtn danger" data-del-d="${i}">Excluir</button></div>`).join("");$$("[data-del-d]").forEach(b=>b.onclick=()=>{docs.splice(+b.dataset.delD,1);save("esip_docs",docs);renderDocs()})}
+$("#saveDoc").onclick=()=>{const name=$("#docName").value.trim();if(!name){alert("Informe o nome do documento.");return}docs.push({name,date:$("#docDate").value,cat:$("#docCategory").value,notes:$("#docNotes").value.trim()});save("esip_docs",docs);["docName","docDate","docNotes"].forEach(id=>$("#"+id).value="");renderDocs()};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function reply(q){let s=q.toLowerCase();if(/prazo|venc|data/.test(s))return"Você pode registrar a data e a providência no Gestor de Processos. Anote a fonte da informação e confirme prazos judiciais diretamente com sua advogada ou advogado.";if(/advog|whats|contato/.test(s))return"Abra “Falar com minha advogada” e configure o nome e o link profissional que recebeu. O link salvo abre o canal de contato que você escolheu.";if(/document|boletim|prova|arquivo|certid/.test(s))return"Abra a Central de Documentos, informe um título, escolha a fotografia ou PDF e toque em “GUARDAR REGISTRO E ANEXOS”. Depois, use “MONTAR E BAIXAR MEU DOSSIÊ” para reunir o relatório, as fotos e as páginas dos PDFs em um único arquivo.";if(/process|andamento|pend|etapa/.test(s))return"No Gestor de Processos, crie um registro para cada assunto. Anote identificação, situação e próxima providência. Os registros são organizados por você; confirme movimentações e prazos diretamente com seu advogado.";if(/assin|pdf/.test(s))return"Para criar e assinar documentos, utilize a ferramenta de assinatura quando o atalho correspondente estiver disponível no seu escritório.";if(/priv|comunica|lig/.test(s))return"Os atalhos para ferramentas complementares serão reunidos na área Ferramentas do Escritório.";if(/qr|acesso|seguran/.test(s))return"Os recursos complementares serão apresentados nessa área assim que os respectivos acessos forem integrados.";if(/começ|organ|ajud/.test(s))return"Comece pelo assunto no Gestor de Processos. Depois, registre os documentos e os acontecimentos em ordem cronológica. Quando terminar, monte seu dossiê e baixe uma cópia para entregar ao advogado.";return"Posso ajudar com organização de documentos, registro de acontecimentos, pendências e navegação pelos módulos. Para questões jurídicas concretas, decisões, prazos e estratégia processual, converse com sua advogada ou advogado."}
+function sendChat(form){const id=form.dataset.chat,input=form.querySelector("input"),chat=$("#"+id),q=input.value.trim();if(!q)return;const u=document.createElement("div");u.className="bubble user";u.textContent=q;chat.appendChild(u);const b=document.createElement("div");b.className="bubble bot";b.textContent=reply(q);chat.appendChild(b);input.value="";chat.scrollTop=chat.scrollHeight}
+$$("form[data-chat]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();sendChat(f)}));
+$$(".quick").forEach(b=>b.onclick=()=>{showPage("assistant");$("#questionFull").value=b.dataset.q;$("#questionFull").focus()});
+$("#saveLawyer").onclick=()=>{const name=$("#lawyerName").value.trim(),link=$("#lawyerLink").value.trim();localStorage.setItem("esip_lawyer",JSON.stringify({name,link}));renderLawyer()};
+function renderLawyer(){const c=JSON.parse(localStorage.getItem("esip_lawyer")||"null"),r=$("#lawyerResult");if(!c||!c.link){r.innerHTML='<div><strong>Nenhum contato configurado</strong><small>Adicione o link profissional acima.</small></div>';return}r.innerHTML=`<div><strong>${esc(c.name||"Contato profissional")}</strong><small>Link salvo neste navegador</small></div><a class="primary" style="text-decoration:none" href="${esc(c.link)}" target="_blank" rel="noopener">Abrir contato ↗</a>`;$("#lawyerName").value=c.name;$("#lawyerLink").value=c.link}
+$("#saveProfile").onclick=()=>{const n=$("#userName").value.trim(),t=$("#userToken").value.trim()||"";localStorage.setItem("esip_profile",JSON.stringify({n,t}));loadProfile();alert("Preferências salvas neste navegador.")};
+function loadProfile(){const p=JSON.parse(localStorage.getItem("esip_profile")||"{}");$("#userName").value=p.n||"";$("#userToken").value=p.t||"";$("#welcomeName").textContent=p.n||"Meu escritório";$("#avatar").textContent=(p.n||"U").trim().charAt(0).toUpperCase()}
+$("#profileBtn").onclick=()=>showPage("profile");loadProfile();renderLawyer();renderProcesses();renderDocs();
+</script>
+
+<script>
+(()=> {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const DB_NAME="esip_escritorio_anexos_v1", STORE="files";
+  let db, pending=[];
+  const openDB=()=>new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)){reject(new Error("Armazenamento local de anexos não disponível neste navegador."));return}
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:"id"})};
+    req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);
+  });
+  const putFile=record=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(record);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
+  const getFile=id=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+  const getAll=()=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)});
+  const fmtSize=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`;
+  const id=()=>`anx-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const pendingBox=$("#pendingFiles");
+  function renderPending(){
+    if(!pending.length){pendingBox.innerHTML='<div class="empty">Nenhum anexo selecionado.</div>';return}
+    pendingBox.innerHTML=pending.map((f,i)=>`<div class="file-row"><div><strong>${esc(f.name)}</strong><small>${esc(f.type||"Arquivo")} · ${fmtSize(f.size)}</small></div><button type="button" class="ghost smallbtn danger" data-remove-pending="${i}">Remover</button></div>`).join("");
+    pendingBox.querySelectorAll("[data-remove-pending]").forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.removePending,1);renderPending()});
+  }
+  async function addFiles(fileList){
+    const files=[...fileList];
+    for(const file of files){
+      if(file.size>20*1024*1024){alert(`O arquivo "${file.name}" ultrapassa o limite de 20 MB por arquivo. Escolha um arquivo menor para anexar.`);continue}
+      pending.push({id:id(),name:file.name,type:file.type||"application/octet-stream",size:file.size,blob:file,createdAt:new Date().toISOString()});
+    }
+    renderPending();
+  }
+  $("#cameraFiles")?.addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});
+  $("#attachFiles")?.addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});
+
+  const originalSave=$("#saveDoc");
+  originalSave?.addEventListener("click",e=>{if(!$("#docName").value.trim()){e.preventDefault();e.stopImmediatePropagation();alert("Informe o nome do documento antes de salvar os anexos.");}},true);
+  originalSave?.addEventListener("click",async()=>{
+    if(!pending.length)return;
+    try{
+      await openDB();
+      const docKey=`doc-${Date.now()}`;
+      for(const f of pending){
+        await putFile({id:f.id,docKey,name:f.name,type:f.type,size:f.size,blob:f.blob,createdAt:f.createdAt});
+      }
+      const all=JSON.parse(localStorage.getItem("esip_docs")||"[]");
+      const latest=all[all.length-1];
+      if(latest)latest.attachments=[...(latest.attachments||[]),...pending.map(f=>({id:f.id,name:f.name,type:f.type,size:f.size}))];
+      localStorage.setItem("esip_docs",JSON.stringify(all));
+      pending=[];renderPending();
+      if(window.renderDocs)window.renderDocs();
+    }catch(err){alert("Não foi possível guardar os anexos localmente. Baixe os arquivos originais e tente novamente.")}
+  });
+
+  // Add download links for locally stored attachments in the document index.
+  const baseRenderDocs=window.renderDocs;
+  if(typeof baseRenderDocs==="function"){
+    window.renderDocs=function(){
+      baseRenderDocs();
+      const all=JSON.parse(localStorage.getItem("esip_docs")||"[]");
+      const list=$("#docList");
+      all.forEach((d,i)=>{
+        if(!d.attachments?.length)return;
+        const row=list.children[i];if(!row)return;
+        const extra=document.createElement("div");extra.style.cssText="margin:-4px 0 8px 10px;display:flex;flex-wrap:wrap;gap:7px";
+        d.attachments.forEach(a=>{
+          const b=document.createElement("button");b.className="soft smallbtn";b.type="button";b.textContent=`⬇ ${a.name}`;
+          b.onclick=async()=>{try{await openDB();const rec=await getFile(a.id);if(!rec){alert("Anexo não encontrado neste navegador. Use a cópia original.");return}const url=URL.createObjectURL(rec.blob),link=document.createElement("a");link.href=url;link.download=rec.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){alert("Não foi possível recuperar o anexo local.")}};
+          extra.appendChild(b);
+        });
+        row.after(extra);
+      });
+    };
+    // Replace the initial render with the enhanced renderer.
+    window.renderDocs();
+  }
+
+  function safeFileName(s){return String(s||"ESIP_Dossie").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60)||"ESIP_Dossie"}
+  function wrapText(text,max=86){
+    const words=String(text??"").replace(/\s+/g," ").trim().split(" ");const lines=[];let line="";
+    for(const word of words){const next=line?line+" "+word:word;if(next.length>max&&line){lines.push(line);line=word}else line=next}
+    if(line)lines.push(line);return lines;
+  }
+  async function makeReport(kind){
+    if(!window.PDFLib?.PDFDocument){alert("A ferramenta de montagem do PDF ainda está carregando. Verifique sua conexão e tente novamente.");return}
+    const btn=kind==="docs"?$("#exportDocsPdf"):$("#exportProcessPdf");
+    const old=btn?.textContent;if(btn){btn.disabled=true;btn.textContent="PREPARANDO SEU PDF..."}
+    try{
+      const {PDFDocument,StandardFonts,rgb}=window.PDFLib;
+      const profile=JSON.parse(localStorage.getItem("esip_profile")||"{}");
+      const processes=JSON.parse(localStorage.getItem("esip_processes")||"[]");
+      const docs=JSON.parse(localStorage.getItem("esip_docs")||"[]");
+      await openDB();
+      const allFiles=await getAll();
+      const fileMap=new Map(allFiles.map(f=>[f.id,f]));
+      const pdf=await PDFDocument.create();
+      pdf.setTitle(kind==="docs"?"Dossiê documental - ESIP Escritório Virtual":"Relatório de organização de processos - ESIP");
+      pdf.setAuthor(profile.n||"Usuário");pdf.setSubject("Organização pessoal de documentos e informações");
+      const regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
+      const W=595.28,H=841.89,margin=48;
+      let page=pdf.addPage([W,H]),y=H-58;
+      const blue=rgb(.035,.31,.52),dark=rgb(.08,.17,.25),muted=rgb(.32,.40,.47),light=rgb(.91,.96,.99);
+      function title(t){page.drawText(t,{x:margin,y,size:19,font:bold,color:blue});y-=32}
+      function line(t,opts={}){
+        const size=opts.size||10.5, font=opts.bold?bold:regular, color=opts.color||dark;
+        for(const l of wrapText(t,opts.max||88)){
+          if(y<margin+35){page=pdf.addPage([W,H]);y=H-55}
+          page.drawText(l,{x:margin+(opts.indent||0),y,size,font,color});y-=size+6;
+        }
+      }
+      function gap(n=8){y-=n}
+      function section(t){if(y<100){page=pdf.addPage([W,H]);y=H-55}gap(7);page.drawText(t,{x:margin,y,size:13,font:bold,color:blue});y-=23}
+      // Cover and readable index
+      page.drawRectangle({x:0,y:H-13,width:W,height:13,color:blue});
+      page.drawText("ESIP ESCRITÓRIO VIRTUAL",{x:margin,y:y,size:10,font:bold,color:blue});y-=35;
+      title(kind==="docs"?"DOSSIÊ DOCUMENTAL":"RELATÓRIO DE PROCESSOS");
+      line("Responsável: "+(profile.n||"Não informado"),{bold:true});
+      line("Emitido em: "+new Date().toLocaleString("pt-BR"));
+      line("Documento de organização pessoal elaborado a partir das informações e arquivos selecionados pelo usuário.",{color:muted});
+      gap(12);
+      if(kind==="process"){
+        section("PROCESSOS E REGISTROS");
+        if(!processes.length)line("Nenhum processo foi cadastrado.");
+        processes.forEach((p,i)=>{section(`${i+1}. ${p.name||"Registro sem título"}`);line("Referência: "+(p.number||"Não informada"));line("Situação: "+(p.status||"Não informada"));line("Próxima providência: "+(p.next||"Não informada"));});
+      }else{
+        section("DOCUMENTOS REGISTRADOS");
+        if(!docs.length)line("Nenhum documento foi cadastrado.");
+        docs.forEach((d,i)=>{
+          section(`${i+1}. ${d.name||"Documento sem título"}`);
+          line("Data: "+(d.date||"Não informada")+" | Categoria: "+(d.cat||"Não informada"));
+          if(d.notes)line("Observações: "+d.notes);
+          const refs=d.attachments||[];
+          if(refs.length){line("Arquivos vinculados:",{bold:true});refs.forEach(a=>line("• "+a.name+" ("+(a.type||"arquivo")+")",{indent:10,color:muted}));}
+          else line("Nenhum arquivo anexado a este registro.",{color:muted});
+        });
+        // Include every original PDF page in the same final PDF.
+        for(const d of docs){
+          for(const ref of (d.attachments||[])){
+            const rec=fileMap.get(ref.id);if(!rec?.blob)continue;
+            const type=(rec.type||ref.type||"").toLowerCase();
+            if(type.includes("pdf")||/\.pdf$/i.test(rec.name||ref.name||"")){
+              try{
+                const bytes=await rec.blob.arrayBuffer();
+                const source=await PDFDocument.load(bytes,{ignoreEncryption:false});
+                const copied=await pdf.copyPages(source,source.getPageIndices());
+                copied.forEach(pg=>pdf.addPage(pg));
+              }catch(err){
+                section("ARQUIVO PDF NÃO INCORPORADO");
+                line("O arquivo "+(rec.name||ref.name)+" não pôde ser incorporado (pode estar protegido por senha ou danificado). Baixe o original separadamente.",{color:muted});
+              }
+            }
+          }
+        }
+        // Append attached photographs as pages in the dossier.
+        for(const d of docs){
+          for(const ref of (d.attachments||[])){
+            const rec=fileMap.get(ref.id);if(!rec?.blob)continue;
+            const type=(rec.type||ref.type||"").toLowerCase();
+            if(type.startsWith("image/")){
+              try{
+                const bytes=await rec.blob.arrayBuffer();
+                const img=type.includes("png")?await pdf.embedPng(bytes):await pdf.embedJpg(bytes);
+                const pg=pdf.addPage([W,H]);
+                pg.drawText("FOTOGRAFIA ANEXADA",{x:margin,y:H-48,size:12,font:bold,color:blue});
+                pg.drawText(rec.name||ref.name||"Imagem",{x:margin,y:H-68,size:9,font:regular,color:muted});
+                const maxW=W-2*margin,maxH=H-130,scale=Math.min(maxW/img.width,maxH/img.height);
+                const iw=img.width*scale,ih=img.height*scale;
+                pg.drawImage(img,{x:(W-iw)/2,y:(H-95-ih)/2,width:iw,height:ih});
+              }catch(err){
+                section("FOTOGRAFIA NÃO INCORPORADA");line("Não foi possível incorporar a imagem "+(rec.name||ref.name)+". Baixe o arquivo original separadamente.",{color:muted});
+              }
+            }
+          }
+        }
+      }
+      // Footer note is placed on a final page to remain clear and readable.
+      page=pdf.addPage([W,H]);y=H-65;title("INFORMAÇÕES IMPORTANTES");
+      line("Este arquivo reúne registros e documentos selecionados pelo próprio usuário. O relatório não é certidão judicial, não confirma a autenticidade dos fatos e não substitui a análise de uma advogada ou advogado.");
+      gap(12);line("Os PDFs compatíveis e as fotografias anexadas foram incorporados ao final deste dossiê. Arquivos de outros formatos permanecem disponíveis para download individual na Central de Documentos.");
+      gap(12);line("Recomendação: mantenha uma cópia deste dossiê e dos arquivos originais em outro local seguro.",{bold:true,color:blue});
+      const bytes=await pdf.save();
+      const blob=new Blob([bytes],{type:"application/pdf"});const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");a.href=url;a.download=safeFileName((profile.n||"Meu")+"_"+(kind==="docs"?"Dossie_ESIP":"Relatorio_Processos"))+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      alert("Seu PDF foi preparado. Confira a pasta de downloads do aparelho e guarde uma cópia em outro local.");
+    }catch(err){
+      console.error(err);
+      alert("Não foi possível montar o PDF neste momento. Seus arquivos originais continuam guardados no navegador; use os botões de download individuais para salvar uma cópia.");
+    }finally{if(btn){btn.disabled=false;btn.textContent=old}}
+  }
+  $("#exportDocsPdf")?.addEventListener("click",()=>makeReport("docs"));
+  $("#exportProcessPdf")?.addEventListener("click",()=>makeReport("process"));
+  renderPending();
+})();
+</script>
+
+</body></html>
