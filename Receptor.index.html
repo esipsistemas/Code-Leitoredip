@@ -1,1 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📡 ESIP-Sistemas — Cruzamento Central & Emergência</title>
 
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+
+  <style>
+    :root {
+      --bg-navy: #061020;
+      --bg-card: #0c1f3a;
+      --bg-input: #071529;
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --neon-green: #2dff7a;
+      --neon-green-soft: rgba(45, 255, 122, 0.14);
+      --danger: #ff2449;
+      --danger-dark: #9e0b24;
+      --ok: #2dff7a;
+      --text: #f3f9ff;
+      --muted: #9bb4d4;
+      --border: rgba(0, 240, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #102b54 0%, var(--bg-navy) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--cyan);
+    }
+
+    .badge-neon {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--neon-green-soft);
+      color: var(--neon-green);
+      border: 1px solid var(--neon-green);
+      font-weight: 800;
+    }
+
+    .screen {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .box-neon {
+      background: var(--neon-green-soft);
+      border: 1px solid var(--neon-green);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(155, 180, 212, 0.3);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .btn-neon {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2dff7a, #00d668);
+      color: #03160c;
+      font-weight: 900;
+      font-size: 0.96rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-cyan {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .link-box {
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px dashed var(--neon-green);
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--neon-green);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sos-btn {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 5px solid var(--neon-green);
+      background: radial-gradient(circle at top, #ff5977, var(--danger) 62%, var(--danger-dark));
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin: 12px auto;
+      display: block;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid rgba(155, 180, 212, 0.25);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .ok { color: var(--ok); font-weight: 800; }
+    .err { color: #ff6b86; font-weight: 800; }
+
+    .cta-email {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--neon-green-soft);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>📡 ESIP-Sistemas</h1>
+        <span class="badge-neon" id="modeBadge">GERADORA</span>
+      </div>
+    </header>
+
+    <!-- 1. GERADORA -->
+    <section class="screen" id="screenGeradora">
+      <div class="field">
+        <label for="genChave">Chave de Cruzamento (Central ↔ Emergência)</label>
+        <input type="text" id="genChave" value="ESIP-CRUZ-2026" />
+      </div>
+      <div class="field">
+        <label for="genIds">ID do Telegram (Bot)</label>
+        <input type="text" id="genIds" placeholder="Seu ID numérico do Telegram" />
+      </div>
+      <div class="field">
+        <label for="genBot">Token do Robô</label>
+        <input type="text" id="genBot" value="9250333109:AAHS4AHntGdc2F4aeJFZJIPuxOSoWOEWKOI" />
+      </div>
+      <button class="btn-neon" onclick="gerarLinks()">⚡ GERAR CENTRAL & EMERGÊNCIA</button>
+
+      <div class="link-box" id="boxCentral" style="display:none;"></div>
+      <div class="row-2" id="rowCentral" style="display:none;">
+        <button class="btn-cyan" onclick="copiar(linkCentral)">📋 Copiar Central</button>
+        <button class="btn-cyan" onclick="abrir(linkCentral)">🚀 Abrir Central</button>
+      </div>
+
+      <div class="link-box" id="boxPonta" style="display:none;"></div>
+      <div class="row-2" id="rowPonta" style="display:none;">
+        <button class="btn-cyan" onclick="copiar(linkPonta)">📋 Copiar Emergência</button>
+        <button class="btn-cyan" onclick="abrir(linkPonta)">🚨 Abrir Emergência</button>
+      </div>
+
+      <div class="status-box" id="geradoraStatus">Pronto.</div>
+    </section>
+
+    <!-- 2. CENTRAL -->
+    <section class="screen" id="screenCentral">
+      <div class="box-neon">
+        <strong>Chave na Central:</strong> <span id="centralChaveTxt">—</span><br>
+        <strong>Cruzamento:</strong> <span id="centralCruzStatus">Aguardando cruzamento...</span><br>
+        <strong>Som da Emergência:</strong> <span id="centralSomStatus">Aguardando som...</span>
+      </div>
+      <audio id="audioRecebidoCentral" autoplay playsinline controls style="width:100%;"></audio>
+      <div class="status-box" id="centralStatus">Central escutando a chave para cruzar com a Emergência e receber o som.</div>
+    </section>
+
+    <!-- 3. EMERGÊNCIA -->
+    <section class="screen" id="screenPonta">
+      <div class="box-neon">
+        <strong>Chave na Emergência:</strong> <span id="pontaChaveTxt">—</span><br>
+        <strong>Cruzamento:</strong> <span id="pontaCruzStatus">Procurando a Central...</span><br>
+        <strong>Som:</strong> <span id="pontaSomStatus">Pronto</span>
+      </div>
+      <button class="sos-btn" onclick="enviarSomParaCentral()">ENVIAR SOM</button>
+      <button class="btn-cyan" onclick="forcarCruzamento()">🔄 Cruzar Agora</button>
+      <button class="btn-cyan" onclick="pararEnvioSom()">⏹️ Parar Som</button>
+      <div class="status-box" id="pontaStatus">As duas pontas usam a mesma chave para se acharem e conectarem.</div>
+    </section>
+
+    <a class="cta-email" href="mailto:Esip-telecomunicacaoveloz@outlook.com.br?subject=Contato%20%E2%80%94%20ESIP-Sistemas">
+      ✉️ Esip-telecomunicacaoveloz@outlook.com.br
+    </a>
+  </div>
+
+  <script>
+    const DEFAULT_BOT_TOKEN = "9250333109:AAHS4AHntGdc2F4aeJFZJIPuxOSoWOEWKOI";
+    const PEER_OPT = {
+      debug: 1,
+      config: {
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" },
+          { urls: "stun:stun2.l.google.com:19302" }
+        ]
+      }
+    };
+
+    let modo = "geradora";
+    let chaveCruzamento = "ESIP-CRUZ-2026";
+    let idsBot = "";
+    let botToken = DEFAULT_BOT_TOKEN;
+    let linkCentral = "";
+    let linkPonta = "";
+
+    let peerCentral = null;
+    let peerPonta = null;
+    let connDados = null;
+    let chamadaAtiva = null;
+    let streamLocal = null;
+    let querEnviarSom = false;
+    let timerBusca = null;
+
+    function limparChave(v) {
+      return String(v || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    function idPeerCentralDaChave() {
+      return "ESIP-CHAVE-" + limparChave(chaveCruzamento || "ESIP-CRUZ-2026");
+    }
+
+    function gerarLinks() {
+      chaveCruzamento = limparChave(document.getElementById("genChave").value || "ESIP-CRUZ-2026");
+      idsBot = document.getElementById("genIds").value.trim();
+      botToken = document.getElementById("genBot").value.trim() || DEFAULT_BOT_TOKEN;
+
+      const base = window.location.href.split("?")[0];
+      const params = { chave: chaveCruzamento, ids: idsBot, bot: botToken };
+      linkCentral = `${base}?${new URLSearchParams({ modo: "central", ...params }).toString()}`;
+      linkPonta = `${base}?${new URLSearchParams({ modo: "ponta", ...params }).toString()}`;
+
+      document.getElementById("boxCentral").style.display = "block";
+      document.getElementById("boxCentral").textContent = "Central: " + linkCentral;
+      document.getElementById("rowCentral").style.display = "grid";
+
+      document.getElementById("boxPonta").style.display = "block";
+      document.getElementById("boxPonta").textContent = "Emergência: " + linkPonta;
+      document.getElementById("rowPonta").style.display = "grid";
+
+      document.getElementById("geradoraStatus").innerHTML = `<span class="ok">✔ Chave gerada: ${chaveCruzamento}</span>`;
+    }
+
+    function copiar(t) { if (t) navigator.clipboard?.writeText(t).catch(() => {}); }
+    function abrir(u) { if (u) window.location.href = u; }
+
+    function iniciarCentral() {
+      const alvoPeerId = idPeerCentralDaChave();
+      document.getElementById("centralChaveTxt").textContent = `${chaveCruzamento} (${alvoPeerId})`;
+      const stCruz = document.getElementById("centralCruzStatus");
+      const stSom = document.getElementById("centralSomStatus");
+      const stBox = document.getElementById("centralStatus");
+      const audioEl = document.getElementById("audioRecebidoCentral");
+
+      if (typeof Peer === "undefined") {
+        stCruz.textContent = "PeerJS não carregou";
+        return;
+      }
+
+      if (peerCentral && !peerCentral.destroyed) {
+        try { peerCentral.destroy(); } catch {}
+      }
+
+      stCruz.textContent = "Abrindo chave na Central...";
+      peerCentral = new Peer(alvoPeerId, PEER_OPT);
+
+      peerCentral.on("open", (id) => {
+        stCruz.textContent = "🟢 Chave aberta — aguardando Emergência (" + id + ")";
+        stBox.textContent = "Central pronta na chave. Quando a Emergência cruzar, conecta e recebe o som.";
+      });
+
+      peerCentral.on("connection", (conn) => {
+        connDados = conn;
+        conn.on("open", () => {
+          stCruz.textContent = "🟢 CRUZADO — Emergência conectada";
+          stBox.innerHTML = `<span class="ok">✔ Linha cruzada com a Emergência!</span>`;
+          try { conn.send({ tipo: "cruzou", chave: chaveCruzamento }); } catch {}
+        });
+        conn.on("data", (d) => {
+          if (d && d.tipo === "sinal_som") {
+            stSom.textContent = "🔊 Emergência enviando som...";
+          }
+        });
+      });
+
+      peerCentral.on("call", (call) => {
+        chamadaAtiva = call;
+        stCruz.textContent = "🟢 CRUZADO — recebendo áudio";
+        stSom.textContent = "🔊 Som chegando da Emergência...";
+        stBox.innerHTML = `<span class="ok">✔ Som da Emergência conectado na Central!</span>`;
+
+        call.answer();
+        call.on("stream", (remoteStream) => {
+          audioEl.srcObject = remoteStream;
+          audioEl.play().catch(() => {});
+          stSom.textContent = "🔊 Tocando som da Emergência";
+        });
+        call.on("close", () => {
+          stSom.textContent = "Som encerrado";
+        });
+      });
+
+      peerCentral.on("error", (err) => {
+        stCruz.textContent = "Aguardando / aviso (" + (err && err.type ? err.type : "rede") + ")";
+      });
+    }
+
+    function tentarCruzarLinha() {
+      const alvoPeerId = idPeerCentralDaChave();
+      document.getElementById("pontaChaveTxt").textContent = `${chaveCruzamento} (${alvoPeerId})`;
+      const stCruz = document.getElementById("pontaCruzStatus");
+
+      if (!peerPonta || peerPonta.destroyed || !peerPonta.open) return;
+
+      try {
+        if (!connDados || !connDados.open) {
+          const c = peerPonta.connect(alvoPeerId, { reliable: true });
+          connDados = c;
+          c.on("open", () => {
+            stCruz.textContent = "🟢 CRUZADO com a Central";
+            if (querEnviarSom && streamLocal) {
+              try { c.send({ tipo: "sinal_som" }); } catch {}
+              const call = peerPonta.call(alvoPeerId, streamLocal);
+              chamadaAtiva = call;
+              document.getElementById("pontaSomStatus").textContent = "🔴 Enviando som para a Central";
+            }
+          });
+          c.on("data", (d) => {
+            if (d && d.tipo === "cruzou") {
+              stCruz.textContent = "🟢 CRUZADO — linha fechada";
+            }
+          });
+          c.on("close", () => {
+            stCruz.textContent = "🟡 Procurando Central na chave...";
+          });
+        } else if (querEnviarSom && streamLocal && !chamadaAtiva) {
+          const call = peerPonta.call(alvoPeerId, streamLocal);
+          chamadaAtiva = call;
+          document.getElementById("pontaSomStatus").textContent = "🔴 Enviando som para a Central";
+        }
+      } catch {}
+    }
+
+    function iniciarPonta() {
+      const alvoPeerId = idPeerCentralDaChave();
+      document.getElementById("pontaChaveTxt").textContent = `${chaveCruzamento} (${alvoPeerId})`;
+      const stCruz = document.getElementById("pontaCruzStatus");
+
+      if (typeof Peer === "undefined") {
+        stCruz.textContent = "PeerJS não carregou";
+        return;
+      }
+
+      if (peerPonta && !peerPonta.destroyed) {
+        try { peerPonta.destroy(); } catch {}
+      }
+
+      stCruz.textContent = "Procurando a Central na chave...";
+      peerPonta = new Peer(undefined, PEER_OPT);
+
+      peerPonta.on("open", () => {
+        tentarCruzarLinha();
+        clearInterval(timerBusca);
+        timerBusca = setInterval(() => {
+          if (!connDados || !connDados.open) {
+            tentarCruzarLinha();
+          }
+        }, 2500);
+      });
+
+      peerPonta.on("error", () => {
+        stCruz.textContent = "🟡 Tentando cruzar na chave...";
+      });
+    }
+
+    function forcarCruzamento() {
+      connDados = null;
+      chamadaAtiva = null;
+      iniciarPonta();
+      document.getElementById("pontaStatus").textContent = "Procurando a Central com a mesma chave...";
+    }
+
+    async function enviarSomParaCentral() {
+      const stSom = document.getElementById("pontaSomStatus");
+      const stBox = document.getElementById("pontaStatus");
+
+      try {
+        if (!streamLocal) {
+          streamLocal = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        }
+      } catch {
+        stSom.textContent = "Microfone bloqueado";
+        stBox.innerHTML = `<span class="err">Permita o microfone para enviar o som.</span>`;
+        return;
+      }
+
+      querEnviarSom = true;
+      chamadaAtiva = null;
+      stSom.textContent = "🔴 Cruzando e enviando som...";
+      stBox.innerHTML = `<span class="ok">✔ Enviando som na chave ${chaveCruzamento}...</span>`;
+
+      if (!peerPonta || peerPonta.destroyed) {
+        iniciarPonta();
+      } else {
+        const alvoPeerId = idPeerCentralDaChave();
+        if (connDados && connDados.open) {
+          try { connDados.send({ tipo: "sinal_som" }); } catch {}
+        }
+        const call = peerPonta.call(alvoPeerId, streamLocal);
+        chamadaAtiva = call;
+      }
+    }
+
+    function pararEnvioSom() {
+      querEnviarSom = false;
+      try { if (chamadaAtiva) chamadaAtiva.close(); } catch {}
+      try { if (streamLocal) streamLocal.getTracks().forEach((t) => t.stop()); } catch {}
+      streamLocal = null;
+      chamadaAtiva = null;
+      document.getElementById("pontaSomStatus").textContent = "Parado";
+      document.getElementById("pontaStatus").textContent = "Envio de som parado.";
+    }
+
+    (function init() {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get("chave")) chaveCruzamento = limparChave(q.get("chave"));
+      if (q.get("ids")) idsBot = q.get("ids");
+      if (q.get("bot")) botToken = q.get("bot");
+
+      modo = q.get("modo") === "central" ? "central" : (q.get("modo") === "ponta" ? "ponta" : "geradora");
+
+      document.getElementById("screenGeradora").classList.toggle("active", modo === "geradora");
+      document.getElementById("screenCentral").classList.toggle("active", modo === "central");
+      document.getElementById("screenPonta").classList.toggle("active", modo === "ponta");
+      document.getElementById("modeBadge").textContent = modo.toUpperCase();
+
+      if (modo === "central") {
+        iniciarCentral();
+      } else if (modo === "ponta") {
+        iniciarPonta();
+      }
+    })();
+  </script>
+</body>
+</html>
