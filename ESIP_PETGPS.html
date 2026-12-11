@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>📡 ESIP-Sistemas · Geradora, Escritório & QR Pet</title>
+<style>
+:root{--bg:#061326;--panel:#0b1d34;--panel2:#102744;--line:rgba(91,173,255,.19);--blue:#28a8ff;--cyan:#63dcff;--text:#edf6ff;--muted:#9bb2ca;--good:#5de0b0;--warn:#ffc86b;--bad:#ff8a80;--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12345a 0,transparent 35%),radial-gradient(ellipse at 95% 15%,#0b3150 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#0c3e70,#071a30);border:1px solid #277ab6;display:grid;place-items:center;box-shadow:0 0 25px #168de533;color:var(--cyan);font-weight:900;font-size:20px}
+.brand h1{font-size:18px;letter-spacing:1.5px;margin:0}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.8px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.select,.ghost,.primary,.soft,.wa-btn,.tg-btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--text);background:#0b2038;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.select{max-width:145px}
+.ghost:hover,.soft:hover{border-color:#43b8ff;background:#102b49}
+.tg-btn{background:linear-gradient(110deg,#0c6fb3,#19a7e6);border:0;font-weight:700;color:#fff}
+.tg-btn:hover{filter:brightness(1.1)}
+.wa-btn{background:linear-gradient(110deg,#128c58,#1db974);border:0;font-weight:700;color:#fff}
+.wa-btn:hover{filter:brightness(1.1)}
+.hero{display:grid;grid-template-columns:1.45fr .85fr;gap:18px;margin-bottom:18px}
+.hero-main,.hero-side,.card,.assistant,.workspace{background:linear-gradient(145deg,rgba(14,38,65,.96),rgba(7,24,43,.96));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.hero-main{padding:28px;position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-130px;background:radial-gradient(circle,#159eea2b,transparent 70%)}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h2{font-size:clamp(24px,3.8vw,37px);line-height:1.14;margin:12px 0 10px;max-width:740px}
+.hero p{color:var(--muted);line-height:1.6;max-width:700px;margin:0}
+.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.profile{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:14px;background:#153e63;display:grid;place-items:center;color:var(--cyan);font-weight:800;flex-shrink:0}
+.profile small{display:block;color:var(--muted);margin-top:3px}
+.status{display:inline-flex;align-items:center;gap:7px;color:#a9f4d8;font-size:12px}
+.status.expired{color:var(--bad)}
+.dot{width:7px;height:7px;background:var(--good);border-radius:50%;box-shadow:0 0 12px var(--good)}
+.dot.expired{background:var(--bad);box-shadow:0 0 12px var(--bad)}
+.token{border:1px dashed #3986bb;border-radius:14px;padding:13px;background:#071a2c}
+.token label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;margin-bottom:6px}
+.token strong{font-size:13px;letter-spacing:1.2px;color:#c9edff;word-break:break-all}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px}
+.sidebar{background:rgba(8,26,46,.85);border:1px solid var(--line);border-radius:18px;padding:13px;height:max-content;position:sticky;top:14px}
+.navtitle{color:#6f91af;font-size:10px;letter-spacing:1.7px;padding:10px 10px 8px}
+.nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid transparent;color:#b8cce0;background:transparent;padding:12px;border-radius:11px;margin:2px 0}
+.nav span:first-child{width:22px;text-align:center;color:#65caff}
+.nav.active,.nav:hover{background:#102c49;border-color:#20537c;color:white}
+.nav.active{box-shadow:inset 3px 0 var(--blue)}
+.nav-note{font-size:10px;color:#7895b1;line-height:1.5;padding:12px 10px}
+.main{min-width:0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:3px 0 14px;flex-wrap:wrap}
+.section-head h3{margin:0;font-size:21px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{padding:18px;min-height:158px;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-2px);border-color:#3b9ed8}
+.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#103456;border:1px solid #235d88;color:var(--cyan);font-size:20px;margin-bottom:15px}
+.card h4{margin:0 0 7px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.tag{display:inline-block;margin-top:12px;color:#85d9ff;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.assistant{margin-top:16px;padding:18px}
+.assistant-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.assistant-title{display:flex;align-items:center;gap:11px}
+.assistant-title .ico{margin:0}
+.assistant-title h3{margin:0;font-size:16px}
+.assistant-title p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.chat{height:225px;overflow:auto;padding:12px;background:#06182a;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#102c49;border:1px solid #1e527b;align-self:flex-start}
+.user{background:#075b91;align-self:flex-end}
+.chat-compose{display:flex;gap:9px;margin-top:10px}
+.chat-compose input,.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#06182a;color:var(--text);padding:12px;border-radius:11px;outline:none}
+.chat-compose input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#3caeff}
+.primary{background:linear-gradient(110deg,#087ac3,#13a6dc);border:0;font-weight:700;padding:11px 17px;color:#fff}
+.primary:hover{filter:brightness(1.12)}
+.soft{background:#102b49}
+.workspace{padding:20px;min-height:360px}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.field label{font-size:12px;color:#a9bfd5}
+.field textarea{min-height:90px;resize:vertical}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.item{padding:14px;border:1px solid var(--line);background:#081c31;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item strong{font-size:13px}
+.item small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;font-size:13px}
+.notice{padding:12px 14px;border-radius:12px;background:#102b43;border:1px solid #245578;color:#b8d6ec;font-size:12px;line-height:1.55;margin:12px 0}
+.notice.warn{border-color:#80612b;background:#342912;color:#ffe1a7}
+.notice.danger-box{border-color:#8a3b3b;background:#361418;color:#ffc4be}
+.footer{color:#708ba5;text-align:center;font-size:11px;padding:22px 0 10px;line-height:1.6}
+.pill{font-size:10px;padding:5px 9px;border-radius:20px;background:#123a58;color:#8edbff;font-weight:700;letter-spacing:.5px}
+.danger{color:#ffb4a9;border-color:#713b3b}
+.smallbtn{padding:7px 11px;font-size:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.kpi{padding:14px;background:#081c31;border:1px solid var(--line);border-radius:13px}
+.kpi b{font-size:22px;display:block;color:var(--cyan)}
+.kpi small{color:var(--muted)}
+.language-note{font-size:10px;color:#7e9bb6}
+.offer-box{border:1px solid #278bd0;border-radius:16px;padding:16px;background:#071b30;margin-top:14px}
+.offer-box pre{white-space:pre-wrap;word-break:break-word;background:#051322;border:1px solid var(--line);border-radius:12px;padding:12px;color:#d6eeff;font-size:12px;line-height:1.55;margin:10px 0}
+.link-out{width:100%;background:#051322;border:1px solid #2c6f9e;border-radius:11px;padding:11px;color:#8fe2ff;font-size:12px;word-break:break-all}
+.pet-banner{border:1px solid #2c84c7;border-radius:16px;padding:18px;background:linear-gradient(135deg,#0d2e4e,#081d33);margin-bottom:14px}
+.pet-banner h4{margin:0 0 6px;font-size:18px;color:#eaf7ff}
+.pet-banner p{margin:0;color:#b8d2ea;font-size:13px;line-height:1.55}
+.loc-box{border:1px dashed #3a8ec9;border-radius:14px;padding:14px;background:#061729;margin:12px 0}
+.doc-group{border:1px solid var(--line);background:#081c31;border-radius:12px;padding:14px}
+.doc-attach-bar{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(91,173,255,.2);display:flex;flex-wrap:wrap;gap:8px}
+.download-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0;padding:19px;border:1px solid #278bd0;border-radius:17px;background:linear-gradient(120deg,#10385b,#0a2038);box-shadow:0 0 28px #168de522}
+.download-panel strong{font-size:16px;color:#eaf7ff}
+.download-panel p{font-size:12px;color:#b5cce0;line-height:1.55;margin:6px 0 0;max-width:650px}
+.download-hero{border:0;border-radius:13px;padding:15px 20px;background:linear-gradient(110deg,#087ac3,#12b8e8);color:white;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 25px #058bd755;white-space:nowrap}
+.download-hero:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);background:#081c31;border-radius:11px}
+.file-row small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;display:flex;overflow:auto;gap:5px}
+  .navtitle,.nav-note{display:none}
+  .nav{white-space:nowrap;width:auto;flex:0 0 auto}
+  .grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .app{padding:13px}
+  .top{align-items:flex-start}
+  .brand h1{font-size:15px}
+  .top-actions{gap:6px}
+  .select,.ghost,.tg-btn,.wa-btn{padding:9px;font-size:11px}
+  .hero-main{padding:21px}
+  .hero-side{padding:17px}
+  .grid,.three{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:13px;min-height:155px}
+  .card h4{font-size:13px}
+  .card p{font-size:11px}
+  .layout{gap:12px}
+  .sidebar{padding:7px}
+  .nav{padding:9px;font-size:11px}
+  .two{grid-template-columns:1fr}
+  .chat-compose{flex-direction:column}
+  .chat-compose .primary{width:100%}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .item{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:650px){
+  .download-panel{align-items:stretch;flex-direction:column}
+  .download-hero{width:100%;white-space:normal}
+  .file-row{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <div class="logo">📡</div>
+    <div>
+      <h1>📡 ESIP-Sistemas <span style="color:#65d9ff">ESCRITÓRIO DIGITAL</span></h1>
+      <small id="brandSub">GERADORA, ESCRITÓRIO & QR PET</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="ghost admin-only" id="openGeneratorTop">⚡ Painel Gerador</button>
+    <select class="select" id="lang" aria-label="Idioma">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+    <button class="ghost" id="profileBtn">Meu ambiente</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="eyebrow" data-i18n="eyebrow">📡 ESIP-Sistemas · SEU ESPAÇO DIGITAL</div>
+    <h2 data-i18n="heroTitle">Tenha seu próprio escritório digital, localização QR e central de contato.</h2>
+    <p data-i18n="heroText">Organize processos, reúna documentos, gere relatórios em PDF com links organizados, use a página de localização QR Pet com Bot do Telegram e WhatsApp, e conte com Chip Token Digital sem chave pública.</p>
+  </div>
+  <div class="hero-side">
+    <div>
+      <div class="profile">
+        <div class="avatar" id="avatar">E</div>
+        <div>
+          <strong id="welcomeName">Escritório 📡 ESIP-Sistemas</strong>
+          <small id="planLabel" data-i18n="privateArea">Área pessoal do assinante</small>
+        </div>
+      </div>
+      <div class="status" id="tokenStatusBox" style="margin-top:14px">
+        <span class="dot" id="tokenDot"></span>
+        <span id="tokenStatusText">Chip Token ativo</span>
+      </div>
+    </div>
+    <div class="token">
+      <label>CHIP TOKEN DIGITAL · 📡 ESIP-Sistemas</label>
+      <strong id="tokenDisplay">ESIP-2026-ATIVO</strong>
+      <div class="language-note" id="tokenExpiryDisplay" style="margin-top:6px">Validade: sem vencimento definido</div>
+    </div>
+  </div>
+</section>
+
+<div id="expiredBanner" class="notice danger-box hidden">
+  <strong>Chip Token Digital expirado ou inválido:</strong> o prazo de validade deste token terminou. Para renovar o acesso, entre em contato com o suporte em <strong>Esip-telecomunicacaoveloz@outlook.com.br</strong>.
+</div>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="navtitle" data-i18n="menu">MENU PRINCIPAL</div>
+  <button class="nav admin-only" data-page="generator"><span>⚡</span><span>Geradora & Ofertas</span></button>
+  <button class="nav" data-page="qrpet"><span>🐾</span><span>QR Pet & Localização</span></button>
+  <button class="nav" data-page="home"><span>⌂</span><span data-i18n="overview">Visão geral</span></button>
+  <button class="nav" data-page="processes"><span>▤</span><span data-i18n="processes">Gestor de processos</span></button>
+  <button class="nav" data-page="documents"><span>▧</span><span data-i18n="documents">Documentos</span></button>
+  <button class="nav" data-page="assistant"><span>✧</span><span data-i18n="assistant">Assistente virtual</span></button>
+  <button class="nav" data-page="services"><span>◇</span><span data-i18n="services">Serviços ESIP</span></button>
+  <button class="nav" data-page="lawyer"><span>☏</span><span data-i18n="lawyer">Contato profissional</span></button>
+  <button class="nav" data-page="profile"><span>⚙</span><span data-i18n="settings">Meu ambiente</span></button>
+  <div class="nav-note" data-i18n="localNote">Sem chave pública: Chip Token validado direto no link/sistema e dados salvos no navegador.</div>
+</aside>
+
+<main class="main">
+<!-- PAINEL GERADOR -->
+<section id="page-generator" class="hidden admin-only">
+  <div class="section-head">
+    <div>
+      <h3>Painel Gerador · Emitir Escritório / QR Pet do Cliente</h3>
+      <p>Gera o link funcional do cliente (sem geradora dentro dele), já com Chip Token, validade, Bot Telegram, WhatsApp e oferta pronta.</p>
+    </div>
+    <span class="pill">GERADORA 📡 ESIP-Sistemas</span>
+  </div>
+
+  <div class="three">
+    <div class="kpi"><b id="genTotalCount">0</b><small>Links gerados</small></div>
+    <div class="kpi"><b id="genActiveCount">0</b><small>Tokens ativos</small></div>
+    <div class="kpi"><b>0</b><small>Chave pública (dispensada)</small></div>
+  </div>
+
+  <div class="workspace" style="margin-top:14px">
+    <div class="two">
+      <div class="field">
+        <label for="genClientName">Nome do cliente / dono / escritório</label>
+        <input id="genClientName" placeholder="Ex.: João / Escritório Dr. Carlos">
+      </div>
+      <div class="field">
+        <label for="genPlan">Plano / Pacote oferecido</label>
+        <select id="genPlan">
+          <option value="Escritório Digital + QR Pet">Escritório Digital + QR Pet</option>
+          <option value="Escritório Digital Essencial">Escritório Digital Essencial</option>
+          <option value="Pacote Completo 📡 ESIP-Sistemas">Pacote Completo 📡 ESIP-Sistemas</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="genTokenCode">Chip Token Digital (sem chave pública)</label>
+        <div class="row">
+          <input id="genTokenCode" placeholder="Ex.: ESIP-7842-9010">
+          <button type="button" class="soft smallbtn" id="btnNewToken">Gerar token</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="genValidUntil">Validade do Chip Token</label>
+        <input type="date" id="genValidUntil">
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="genPetName">Nome e raça do Pet (QR Pet)</label>
+        <input id="genPetName" placeholder="Ex.: Thor · Caramelo / SRD">
+      </div>
+      <div class="field">
+        <label for="genOwnerPhone">WhatsApp do dono / central (com DDD)</label>
+        <input id="genOwnerPhone" placeholder="Ex.: 62999999999">
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="genTelegramBot">@usuario do Bot do Telegram (ou link t.me/...)</label>
+        <input id="genTelegramBot" placeholder="Ex.: @seu_bot_pet ou https://t.me/seu_bot_pet">
+      </div>
+      <div class="field">
+        <label for="genBaseUrl">URL base do seu sistema (GitHub / Google Sites)</label>
+        <input id="genBaseUrl" placeholder="Ex.: https://seusite.github.io/sistema.html">
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="genOfferPrice">Condição / Valor da oferta</label>
+        <input id="genOfferPrice" placeholder="Ex.: R$ 149,90/mês ou R$ 1.500 anual">
+      </div>
+      <div class="field">
+        <label for="genPetNotes">Observações do Pet / dono</label>
+        <input id="genPetNotes" placeholder="Ex.: Toma remédio contínuo · Falar com o dono">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="genOfferPitch">Argumento da oferta (sisteminha de oferecer)</label>
+      <textarea id="genOfferPitch" placeholder="Mensagem pronta para oferecer o sistema ao cliente..."></textarea>
+    </div>
+
+    <div class="row">
+      <button type="button" class="primary" id="btnGenerateOffice">⚡ Gerar Link & Oferta</button>
+      <button type="button" class="soft" id="btnPreviewClient">👁 Simular visão do cliente</button>
+      <button type="button" class="soft" id="btnResetAdmin">↩ Voltar para modo geradora</button>
+    </div>
+
+    <div class="offer-box" id="generatorOutput">
+      <div class="row" style="justify-content:space-between">
+        <strong>Link funcional gerado (modo cliente — sem geradora dentro)</strong>
+        <span class="pill" id="outTokenBadge">CHIP TOKEN PRONTO</span>
+      </div>
+      <div class="field" style="margin:10px 0">
+        <label>Link direto do cliente</label>
+        <input type="text" readonly class="link-out" id="generatedLinkBox" value="">
+      </div>
+      <div class="row">
+        <button type="button" class="primary smallbtn" id="btnCopyLink">📋 Copiar link</button>
+        <a class="soft smallbtn" id="btnOpenGenerated" href="#" target="_blank" rel="noopener">↗ Abrir link gerado</a>
+        <a class="soft smallbtn" id="btnEmailOffer" href="mailto:Esip-telecomunicacaoveloz@outlook.com.br">✉ Enviar oferta por e-mail</a>
+      </div>
+
+      <div style="margin-top:14px">
+        <strong style="font-size:13px">Modelo de vendas pronto para oferecer</strong>
+        <pre id="offerTextBox"></pre>
+        <button type="button" class="soft smallbtn" id="btnCopyOffer">📋 Copiar texto da oferta</button>
+      </div>
+    </div>
+
+    <div id="generatedHistory" class="list"></div>
+  </div>
+</section>
+
+<!-- PÁGINA QR PET + LOCALIZAÇÃO + BOT TELEGRAM + WHATSAPP -->
+<section id="page-qrpet" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3>🐾 QR Pet · Conhecer o Dono & Enviar Localização</h3>
+      <p>Central de contato para quem encontrou o pet: conheça o responsável e envie a localização pelo Bot do Telegram ou pelo WhatsApp.</p>
+    </div>
+    <span class="pill">LOCALIZAÇÃO QR · 📡 ESIP-Sistemas</span>
+  </div>
+
+  <div class="workspace">
+    <div class="pet-banner">
+      <h4 id="qrPetHeading">Pet: Thor · Responsável: Escritório 📡 ESIP-Sistemas</h4>
+      <p id="qrPetSub">Sistema de identificação e localização operado pela 📡 ESIP-Sistemas. Se você encontrou este pet, capture a localização abaixo e envie para o Bot do Telegram ou para o WhatsApp.</p>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="qrPetNameInput">Identificação do Pet</label>
+        <input id="qrPetNameInput" placeholder="Ex.: Thor · Cachorro caramelo">
+      </div>
+      <div class="field">
+        <label for="qrOwnerNameInput">Quem é o dono / responsável</label>
+        <input id="qrOwnerNameInput" placeholder="Nome do dono ou responsável">
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="qrBotInput">Bot do Telegram (@usuario ou link t.me)</label>
+        <input id="qrBotInput" placeholder="Ex.: @seu_bot_pet ou https://t.me/seu_bot_pet">
+      </div>
+      <div class="field">
+        <label for="qrWaInput">WhatsApp para envio direto (com DDD)</label>
+        <input id="qrWaInput" placeholder="Ex.: 62999999999">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="qrNotesInput">Observações do pet / quem é o dono</label>
+      <input id="qrNotesInput" placeholder="Ex.: Dócil, usa coleira azul, falar com o dono">
+    </div>
+
+    <div class="loc-box">
+      <div class="row" style="justify-content:space-between">
+        <strong>📍 Localização atual para envio</strong>
+        <button type="button" class="primary smallbtn" id="btnGetGps">📡 Capturar localização do aparelho (GPS)</button>
+      </div>
+      <div class="field" style="margin:10px 0">
+        <label for="qrAddressInput">Endereço, bairro ou ponto de referência</label>
+        <input id="qrAddressInput" placeholder="Ex.: Próximo à Praça do Centro, Anápolis - GO">
+      </div>
+      <div class="field" style="margin:10px 0">
+        <label for="qrCoordsInput">Coordenadas / Link do mapa (preenchido automaticamente pelo GPS ou digitado)</label>
+        <input id="qrCoordsInput" placeholder="Ex.: https://maps.google.com/?q=-16.3285,-48.9534">
+      </div>
+      <small class="language-note" id="gpsStatusText">Aguardando captura de GPS ou endereço/referência.</small>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="soft" id="btnSaveQrPet">💾 Salvar dados do QR Pet</button>
+      <a class="tg-btn" id="btnSendTelegramLoc" href="#" target="_blank" rel="noopener">✈ Enviar localização pelo Bot do Telegram</a>
+      <a class="wa-btn" id="btnSendWhatsappLoc" href="#" target="_blank" rel="noopener">💬 Enviar localização pelo WhatsApp</a>
+    </div>
+
+    <div class="notice" style="margin-top:14px">
+      <strong>Como funciona:</strong> ao clicar no botão do <strong>Bot do Telegram</strong>, a localização e os dados do pet/dono já vão montados para enviar no bot. Se preferir falar direto pelo <strong>WhatsApp</strong>, basta clicar no botão verde do WhatsApp.
+    </div>
+  </div>
+</section>
+
+<!-- VISÃO GERAL -->
+<section id="page-home" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="yourOffice">Seu escritório</h3>
+      <p data-i18n="homeSub">Acesse suas ferramentas e continue de onde parou.</p>
+    </div>
+    <span class="pill">📡 ESIP-Sistemas</span>
+  </div>
+  <div class="grid">
+    <div class="card" data-open="qrpet"><div class="ico">🐾</div><h4>QR Pet & Localização</h4><p>Conheça o dono e envie localização via Bot do Telegram ou WhatsApp.</p><span class="tag">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="processes"><div class="ico">▤</div><h4 data-i18n="cardProcess">Gestor de processos</h4><p data-i18n="cardProcessDesc">Organize processos, etapas, datas e pendências.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="documents"><div class="ico">▧</div><h4 data-i18n="cardDocs">Central de documentos</h4><p data-i18n="cardDocsDesc">Registre documentos, comprovantes e observações.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="assistant"><div class="ico">✧</div><h4 data-i18n="cardAssistant">Assistente virtual</h4><p data-i18n="cardAssistantDesc">Faça perguntas e receba orientações de organização.</p><span class="tag" data-i18n="openModule">ABRIR MÓDULO →</span></div>
+    <div class="card" data-open="lawyer"><div class="ico">☏</div><h4 data-i18n="cardLawyer">Contato profissional</h4><p data-i18n="cardLawyerDesc">Configure um contato profissional ou fale com a 📡 ESIP-Sistemas.</p><span class="tag" data-i18n="openModule">CONFIGURAR →</span></div>
+    <div class="card" data-open="services"><div class="ico">◇</div><h4 data-i18n="cardServices">Serviços ESIP</h4><p data-i18n="cardServicesDesc">Assinatura, comunicação privada e controle QR.</p><span class="tag" data-i18n="openModule">CONHECER →</span></div>
+  </div>
+  <section class="assistant">
+    <div class="assistant-top">
+      <div class="assistant-title">
+        <div class="ico">✧</div>
+        <div>
+          <h3 data-i18n="assistantTitle">Assistente do seu escritório</h3>
+          <p data-i18n="assistantSub">Faça uma pergunta sobre organização e uso da plataforma.</p>
+        </div>
+      </div>
+      <span class="pill">📡 ESIP-Sistemas AI</span>
+    </div>
+    <div class="chat" id="chatHome">
+      <div class="bubble bot" data-i18n="welcomeBot">Olá! Sou o assistente do seu Escritório Digital 📡 ESIP-Sistemas. Posso ajudar a organizar documentos, registrar acontecimentos, usar o QR Pet com localização e encontrar os módulos disponíveis.</div>
+    </div>
+    <form class="chat-compose" data-chat="chatHome">
+      <input id="questionHome" data-i18n-placeholder="askPlaceholder" placeholder="Digite sua pergunta..." required>
+      <button class="primary" type="submit" data-i18n="send">Enviar</button>
+    </form>
+  </section>
+</section>
+
+<!-- GESTOR DE PROCESSOS -->
+<section id="page-processes" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="processTitle">Gestor de processos</h3>
+      <p data-i18n="processSub">Mantenha etapas, datas e pendências organizadas.</p>
+    </div>
+    <button class="primary" id="addProcessBtn" data-i18n="newProcess">+ Novo registro</button>
+  </div>
+  <div class="two">
+    <div class="kpi"><b id="processCount">0</b><small data-i18n="registeredItems">Registros cadastrados</small></div>
+    <div class="kpi"><b id="pendingCount">0</b><small data-i18n="pendingItems">Pendências anotadas</small></div>
+  </div>
+  <div id="processForm" class="workspace hidden" style="margin-top:14px">
+    <h4 data-i18n="newProcess">Novo registro</h4>
+    <div class="field"><label data-i18n="processName">Nome ou identificação</label><input id="pName" placeholder="Ex.: Partilha do imóvel"></div>
+    <div class="two">
+      <div class="field"><label data-i18n="processNumber">Número (opcional)</label><input id="pNumber" placeholder="Número ou referência"></div>
+      <div class="field"><label data-i18n="processStatus">Situação</label><select id="pStatus"><option value="Em andamento">Em andamento</option><option value="Aguardando documento">Aguardando documento</option><option value="Concluído">Concluído</option></select></div>
+    </div>
+    <div class="field"><label data-i18n="nextStep">Próxima providência / pendência</label><input id="pNext" placeholder="Ex.: Aguardar emissão de documento"></div>
+    <div class="row"><button class="primary" id="saveProcess" data-i18n="save">Salvar registro</button><button class="soft" id="cancelProcess" data-i18n="cancel">Cancelar</button></div>
+  </div>
+  <div id="processList" class="list"><div class="empty" data-i18n="noProcesses">Nenhum registro ainda. Use “Novo registro” para começar.</div></div>
+  <div class="download-panel">
+    <div><strong>Guarde uma cópia do seu trabalho</strong><p>Gere um relatório bem dividido com os registros e as providências anotadas neste módulo.</p></div>
+    <button class="download-hero" id="exportProcessPdf">⬇ BAIXAR MEU RELATÓRIO</button>
+  </div>
+  <div class="notice" data-i18n="processDisclaimer">Este módulo organiza informações fornecidas pelo usuário. Não consulta tribunais, não verifica andamento processual e não substitui orientação jurídica.</div>
+</section>
+
+<!-- CENTRAL DE DOCUMENTOS -->
+<section id="page-documents" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="docsTitle">Central de documentos</h3>
+      <p data-i18n="docsSub">Crie um índice dos documentos, anexe PDFs/fotos e gere o relatório com links organizados.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="docTitle">Nome do documento</label><input id="docName" placeholder="Ex.: Boletim de ocorrência"></div>
+    <div class="two">
+      <div class="field"><label data-i18n="docDate">Data do documento</label><input type="date" id="docDate"></div>
+      <div class="field"><label data-i18n="docCategory">Categoria</label><select id="docCategory"><option>Processo</option><option>Comprovante</option><option>Contrato</option><option>Ocorrência</option><option>Outro</option></select></div>
+    </div>
+    <div class="field"><label data-i18n="docNotes">Observações / localização do arquivo</label><textarea id="docNotes" placeholder="Anote o que é importante localizar..."></textarea></div>
+    <button class="primary" id="saveDoc" data-i18n="saveDoc">Adicionar ao índice</button>
+    <div id="docList" class="list"><div class="empty" data-i18n="noDocs">Nenhum documento indexado.</div></div>
+  </div>
+
+  <div class="workspace" style="margin-top:14px">
+    <div class="section-head">
+      <div><h3>📎 Anexos e digitalização</h3><p>Fotografe um documento ou selecione PDFs e arquivos do seu aparelho.</p></div>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="cameraFiles">Fotografar com a câmera</label>
+        <input id="cameraFiles" type="file" accept="image/*" capture="environment">
+        <small class="language-note">Em celulares compatíveis, abre a câmera traseira.</small>
+      </div>
+      <div class="field">
+        <label for="attachFiles">Anexar PDF, foto ou arquivo</label>
+        <input id="attachFiles" type="file" accept="image/*,application/pdf,.doc,.docx,.txt" multiple>
+        <small class="language-note">PDFs e imagens ficam lincados no relatório para o advogado abrir.</small>
+      </div>
+    </div>
+    <div id="pendingFiles" class="list"><div class="empty">Nenhum anexo selecionado.</div></div>
+    <div class="notice warn"><strong>Proteja seu trabalho:</strong> os anexos ficam neste aparelho/navegador. Baixe os originais e o relatório. Limpar os dados do navegador pode apagar os anexos locais.</div>
+  </div>
+
+  <div class="download-panel">
+    <div>
+      <strong>Seu material está organizado?</strong>
+      <p>Gere agora um relatório dividido em blocos com os PDFs e anexos lincados para abrir, pronto para salvar como PDF.</p>
+    </div>
+    <button class="download-hero" id="exportDocsPdf">⬇ GERAR MEU PDF AGORA</button>
+  </div>
+  <div class="notice" data-i18n="docDisclaimer">Este sistema guarda o índice e os anexos locais no navegador. Dúvidas ou suporte: Esip-telecomunicacaoveloz@outlook.com.br.</div>
+</section>
+
+<!-- ASSISTENTE VIRTUAL -->
+<section id="page-assistant" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="assistantPageTitle">Assistente virtual</h3>
+      <p data-i18n="assistantPageSub">Um ponto de apoio para organizar informações e usar seu escritório.</p>
+    </div>
+    <span class="pill">📡 ESIP-Sistemas</span>
+  </div>
+  <div class="assistant" style="margin:0">
+    <div class="chat" id="chatFull" style="height:360px">
+      <div class="bubble bot" data-i18n="welcomeBot">Olá! Sou o assistente do seu Escritório Digital 📡 ESIP-Sistemas. Posso ajudar a organizar documentos, registrar acontecimentos, usar o QR Pet com localização e encontrar os módulos disponíveis.</div>
+    </div>
+    <form class="chat-compose" data-chat="chatFull">
+      <input id="questionFull" data-i18n-placeholder="askPlaceholder" placeholder="Digite sua pergunta..." required>
+      <button class="primary" type="submit" data-i18n="send">Enviar</button>
+    </form>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="soft smallbtn quick" data-q="Como envio a localização do pet pelo bot do Telegram?">Localização no Bot Telegram</button>
+      <button type="button" class="soft smallbtn quick" data-q="Como preparo uma lista de documentos para minha advogada?">Preparar lista para advogada</button>
+      <button type="button" class="soft smallbtn quick" data-q="Como funciona o Chip Token sem chave pública?">Chip Token sem chave pública</button>
+    </div>
+  </div>
+  <div class="notice warn" data-i18n="aiDisclaimer">Assistente de apoio à organização documental. Não analisa processos reais, não prevê decisões e não substitui advogado.</div>
+</section>
+
+<!-- SERVIÇOS ESIP -->
+<section id="page-services" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="servicesTitle">Serviços ESIP</h3>
+      <p data-i18n="servicesSub">Soluções digitais zero-install da 📡 ESIP-Sistemas.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ico">🐾</div><h4>QR Pet & Localização</h4><p>Identificação do dono, localização via GPS/mapa, Bot do Telegram e WhatsApp.</p><span class="tag">MÓDULO 📡 ESIP-Sistemas</span></div>
+    <div class="card"><div class="ico">✍</div><h4>ESIP ASSINA</h4><p data-i18n="signDesc">Assinatura de documentos e geração de PDF direto no navegador.</p><span class="tag">MÓDULO 📡 ESIP-Sistemas</span></div>
+    <div class="card"><div class="ico">▦</div><h4 data-i18n="qrAccess">Controle de acesso QR</h4><p data-i18n="qrDesc">Credenciais individuais QR ID Único, permissões e controle de validade.</p><span class="tag">MÓDULO 📡 ESIP-Sistemas</span></div>
+  </div>
+  <div class="notice">Atendimento e contratação direta pelo e-mail <strong>Esip-telecomunicacaoveloz@outlook.com.br</strong>.</div>
+</section>
+
+<!-- CONTATO PROFISSIONAL -->
+<section id="page-lawyer" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="lawyerTitle">Contato profissional</h3>
+      <p data-i18n="lawyerSub">Configure o contato profissional do escritório ou fale com o suporte 📡 ESIP-Sistemas.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="contactName">Nome / identificação</label><input id="lawyerName" placeholder="Ex.: Dra. Ana / Escritório Jurídico"></div>
+    <div class="field"><label data-i18n="contactLink">Link ou e-mail de contato</label><input id="lawyerLink" placeholder="Ex.: https://... ou Esip-telecomunicacaoveloz@outlook.com.br"></div>
+    <div class="row">
+      <button type="button" class="primary" id="saveLawyer" data-i18n="saveContact">Salvar contato</button>
+      <a class="soft" href="mailto:Esip-telecomunicacaoveloz@outlook.com.br?subject=Suporte%20%E2%93%A2%20ESIP-Sistemas">✉ Falar com 📡 ESIP-Sistemas</a>
+    </div>
+    <div class="notice" data-i18n="lawyerPrivacy">O contato fica salvo neste navegador. Central de atendimento 📡 ESIP-Sistemas: Esip-telecomunicacaoveloz@outlook.com.br.</div>
+    <div id="lawyerResult" class="item" style="margin-top:14px">
+      <div><strong data-i18n="noContact">Nenhum contato configurado</strong><small data-i18n="configureContact">Adicione o link ou e-mail profissional acima.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEU AMBIENTE -->
+<section id="page-profile" class="hidden">
+  <div class="section-head">
+    <div>
+      <h3 data-i18n="profileTitle">Meu ambiente</h3>
+      <p data-i18n="profileSub">Personalize a identificação do escritório e consulte seu Chip Token Digital.</p>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="field"><label data-i18n="yourName">Como deseja ser identificado?</label><input id="userName" placeholder="Nome do cliente ou escritório"></div>
+    <div class="two">
+      <div class="field"><label>Chip Token Digital</label><input id="userToken" placeholder="ESIP-2026-ATIVO"></div>
+      <div class="field"><label>Data de validade (opcional)</label><input type="date" id="userTokenExpiry"></div>
+    </div>
+    <button type="button" class="primary" id="saveProfile" data-i18n="saveProfile">Salvar preferências</button>
+    <div class="notice" data-i18n="profileNotice">Validação direta pelo Chip Token e data de validade, sem necessidade de baixar ou administrar chave pública.</div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="footer">
+  📡 ESIP-Sistemas · Geradora, Escritório & QR Pet · Contato: Esip-telecomunicacaoveloz@outlook.com.br
+</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const translations = {
+  pt:{eyebrow:"📡 ESIP-Sistemas · SEU ESPAÇO DIGITAL",heroTitle:"Tenha seu próprio escritório digital, localização QR e central de contato.",heroText:"Organize processos, reúna documentos, gere relatórios em PDF com links organizados, use a página de localização QR Pet com Bot do Telegram e WhatsApp, e conte com Chip Token Digital sem chave pública.",privateArea:"Área pessoal do assinante",menu:"MENU PRINCIPAL",overview:"Visão geral",processes:"Gestor de processos",documents:"Documentos",assistant:"Assistente virtual",services:"Serviços ESIP",lawyer:"Contato profissional",settings:"Meu ambiente",localNote:"Sem chave pública: Chip Token validado direto no link/sistema e dados salvos no navegador.",yourOffice:"Seu escritório",homeSub:"Acesse suas ferramentas e continue de onde parou.",cardProcess:"Gestor de processos",cardProcessDesc:"Organize processos, etapas, datas e pendências.",cardDocs:"Central de documentos",cardDocsDesc:"Registre documentos, comprovantes e observações.",cardAssistant:"Assistente virtual",cardAssistantDesc:"Faça perguntas e receba orientações de organização.",cardLawyer:"Contato profissional",cardLawyerDesc:"Configure um contato profissional ou fale com a 📡 ESIP-Sistemas.",cardServices:"Serviços ESIP",cardServicesDesc:"Assinatura, comunicação privada e controle QR.",openModule:"ABRIR MÓDULO →",assistantTitle:"Assistente do seu escritório",assistantSub:"Faça uma pergunta sobre organização e uso da plataforma.",welcomeBot:"Olá! Sou o assistente do seu Escritório Digital 📡 ESIP-Sistemas. Posso ajudar a organizar documentos, registrar acontecimentos, usar o QR Pet com localização e encontrar os módulos disponíveis.",askPlaceholder:"Digite sua pergunta...",send:"Enviar",processTitle:"Gestor de processos",processSub:"Mantenha etapas, datas e pendências organizadas.",newProcess:"+ Novo registro",registeredItems:"Registros cadastrados",pendingItems:"Pendências anotadas",processName:"Nome ou identificação",processNumber:"Número (opcional)",processStatus:"Situação",nextStep:"Próxima providência / pendência",save:"Salvar registro",cancel:"Cancelar",noProcesses:"Nenhum registro ainda. Use “Novo registro” para começar.",processDisclaimer:"Este módulo organiza informações fornecidas pelo usuário. Não consulta tribunais, não verifica andamento processual e não substitui orientação jurídica.",docsTitle:"Central de documentos",docsSub:"Crie um índice dos documentos, anexe PDFs/fotos e gere o relatório com links organizados.",docTitle:"Nome do documento",docDate:"Data do documento",docCategory:"Categoria",docNotes:"Observações / localização do arquivo",saveDoc:"Adicionar ao índice",noDocs:"Nenhum documento indexado.",docDisclaimer:"Este sistema guarda o índice e os anexos locais no navegador. Dúvidas ou suporte: Esip-telecomunicacaoveloz@outlook.com.br.",assistantPageTitle:"Assistente virtual",assistantPageSub:"Um ponto de apoio para organizar informações e usar seu escritório.",aiDisclaimer:"Assistente de apoio à organização documental. Não analisa processos reais, não prevê decisões e não substitui advogado.",servicesTitle:"Serviços ESIP",servicesSub:"Soluções digitais zero-install da 📡 ESIP-Sistemas.",signDesc:"Assinatura de documentos e geração de PDF direto no navegador.",qrAccess:"Controle de acesso QR",qrDesc:"Credenciais individuais QR ID Único, permissões e controle de validade.",lawyerTitle:"Contato profissional",lawyerSub:"Configure o contato profissional do escritório ou fale com o suporte 📡 ESIP-Sistemas.",contactName:"Nome / identificação",contactLink:"Link ou e-mail de contato",saveContact:"Salvar contato",lawyerPrivacy:"O contato fica salvo neste navegador. Central de atendimento 📡 ESIP-Sistemas: Esip-telecomunicacaoveloz@outlook.com.br.",noContact:"Nenhum contato configurado",configureContact:"Adicione o link ou e-mail profissional acima.",profileTitle:"Meu ambiente",profileSub:"Personalize a identificação do escritório e consulte seu Chip Token Digital.",yourName:"Como deseja ser identificado?",saveProfile:"Salvar preferências",profileNotice:"Validação direta pelo Chip Token e data de validade, sem necessidade de baixar ou administrar chave pública."},
+  en:{eyebrow:"📡 ESIP-Sistemas · YOUR DIGITAL SPACE",heroTitle:"Have your own digital office, QR location and contact hub.",heroText:"Organize matters, index documents, export PDF reports with organized links, use QR Pet location with Telegram Bot and WhatsApp, and use Chip Token Digital without public keys.",privateArea:"Subscriber personal area",menu:"MAIN MENU",overview:"Overview",processes:"Matter manager",documents:"Documents",assistant:"Virtual assistant",services:"ESIP services",lawyer:"Professional contact",settings:"My workspace",localNote:"No public key needed: Chip Token validated directly in link/system and stored in browser.",yourOffice:"Your workspace",homeSub:"Open your tools and pick up where you left off.",cardProcess:"Matter manager",cardProcessDesc:"Organize matters, stages, dates and pending tasks.",cardDocs:"Document center",cardDocsDesc:"Index documents, receipts and notes.",cardAssistant:"Virtual assistant",cardAssistantDesc:"Ask questions and get organization guidance.",cardLawyer:"Professional contact",cardLawyerDesc:"Set a professional contact or reach 📡 ESIP-Sistemas.",cardServices:"ESIP services",cardServicesDesc:"Signing, private communication and QR access.",openModule:"OPEN MODULE →",assistantTitle:"Your office assistant",assistantSub:"Ask about organizing information and using the platform.",welcomeBot:"Hello! I am the assistant for your 📡 ESIP-Sistemas Digital Office. I can help organize documents, record events, use QR Pet location and find available modules.",askPlaceholder:"Type your question...",send:"Send",processTitle:"Matter manager",processSub:"Keep stages, dates and pending tasks organized.",newProcess:"+ New record",registeredItems:"Records created",pendingItems:"Pending tasks",processName:"Name or reference",processNumber:"Number (optional)",processStatus:"Status",nextStep:"Next step / pending task",save:"Save record",cancel:"Cancel",noProcesses:"No records yet. Select “New record” to begin.",processDisclaimer:"This module organizes user-provided information. It does not access court systems, verify case status or replace legal advice.",docsTitle:"Document center",docsSub:"Create a document index, attach PDFs/photos and export a report with organized links.",docTitle:"Document name",docDate:"Document date",docCategory:"Category",docNotes:"Notes / file location",saveDoc:"Add to index",noDocs:"No documents indexed.",docDisclaimer:"This system stores the index and local attachments in the browser. Support: Esip-telecomunicacaoveloz@outlook.com.br.",assistantPageTitle:"Virtual assistant",assistantPageSub:"A place to organize information and use your workspace.",aiDisclaimer:"Document organization assistant. It does not analyze real cases, predict decisions or replace a lawyer.",servicesTitle:"ESIP services",servicesSub:"Zero-install digital solutions from 📡 ESIP-Sistemas.",signDesc:"Document signing and browser PDF generation.",qrAccess:"QR access control",qrDesc:"Individual QR ID Único credentials, permissions and validity control.",lawyerTitle:"Professional contact",lawyerSub:"Set the office professional contact or reach 📡 ESIP-Sistemas support.",contactName:"Name / label",contactLink:"Contact link or email",saveContact:"Save contact",lawyerPrivacy:"Saved locally in this browser. 📡 ESIP-Sistemas support: Esip-telecomunicacaoveloz@outlook.com.br.",noContact:"No contact configured",configureContact:"Add the professional link or email above.",profileTitle:"My workspace",profileSub:"Customize workspace identity and view Chip Token Digital.",yourName:"How would you like to be identified?",saveProfile:"Save preferences",profileNotice:"Direct validation by Chip Token and expiration date, without downloading or managing public keys."},
+  es:{eyebrow:"📡 ESIP-Sistemas · TU ESPACIO DIGITAL",heroTitle:"Ten tu propia oficina digital, ubicación QR y central de contacto.",heroText:"Organiza asuntos, indexa documentos, genera reportes en PDF con enlaces organizados, usa ubicación QR Pet con Bot de Telegram y WhatsApp, y usa Chip Token Digital sin clave pública.",privateArea:"Área personal del suscriptor",menu:"MENÚ PRINCIPAL",overview:"Resumen",processes:"Gestor de asuntos",documents:"Documentos",assistant:"Asistente virtual",services:"Servicios ESIP",lawyer:"Contacto profesional",settings:"Mi espacio",localNote:"Sin clave pública: Chip Token validado directo en enlace/sistema y guardado en el navegador.",yourOffice:"Tu espacio",homeSub:"Accede a tus herramientas y continúa donde lo dejaste.",cardProcess:"Gestor de asuntos",cardProcessDesc:"Organiza asuntos, etapas, fechas y tareas pendientes.",cardDocs:"Centro de documentos",cardDocsDesc:"Registra documentos, comprobantes y notas.",cardAssistant:"Asistente virtual",cardAssistantDesc:"Haz preguntas y recibe orientación de organización.",cardLawyer:"Contacto profesional",cardLawyerDesc:"Configura un contacto profesional o habla con 📡 ESIP-Sistemas.",cardServices:"Servicios ESIP",cardServicesDesc:"Firma, comunicación privada y acceso QR.",openModule:"ABRIR MÓDULO →",assistantTitle:"Asistente de tu oficina",assistantSub:"Pregunta sobre organización y uso de la plataforma.",welcomeBot:"¡Hola! Soy el asistente de tu Oficina Digital 📡 ESIP-Sistemas. Puedo ayudarte a organizar documentos, registrar acontecimientos, usar QR Pet con ubicación y encontrar módulos disponibles.",askPlaceholder:"Escribe tu pregunta...",send:"Enviar",processTitle:"Gestor de asuntos",processSub:"Mantén organizadas las etapas, fechas y tareas pendientes.",newProcess:"+ Nuevo registro",registeredItems:"Registros creados",pendingItems:"Tareas pendientes",processName:"Nombre o referencia",processNumber:"Número (opcional)",processStatus:"Estado",nextStep:"Próximo paso / tarea pendiente",save:"Guardar registro",cancel:"Cancelar",noProcesses:"Todavía no hay registros. Selecciona “Nuevo registro” para comenzar.",processDisclaimer:"Este módulo organiza información proporcionada por el usuario. No consulta tribunales, no verifica el estado de expedientes ni sustituye el asesoramiento jurídico.",docsTitle:"Centro de documentos",docsSub:"Crea un índice de documentos, adjunta PDFs/fotos y genera un reporte con enlaces organizados.",docTitle:"Nombre del documento",docDate:"Fecha del documento",docCategory:"Categoría",docNotes:"Notas / ubicación del archivo",saveDoc:"Añadir al índice",noDocs:"No hay documentos indexados.",docDisclaimer:"Este sistema guarda el índice y adjuntos locales en el navegador. Soporte: Esip-telecomunicacaoveloz@outlook.com.br.",assistantPageTitle:"Asistente virtual",assistantPageSub:"Un espacio para organizar información y utilizar tu oficina.",aiDisclaimer:"Asistente de apoyo documental. No analiza casos reales, no predice decisiones ni sustituye a un abogado.",servicesTitle:"Servicios ESIP",servicesSub:"Soluciones digitales zero-install de 📡 ESIP-Sistemas.",signDesc:"Firma de documentos y generación de PDF en el navegador.",qrAccess:"Control de acceso QR",qrDesc:"Credenciales individuales QR ID Único, permisos y control de validez.",lawyerTitle:"Contacto profesional",lawyerSub:"Configura el contacto profesional o habla con soporte 📡 ESIP-Sistemas.",contactName:"Nombre / identificación",contactLink:"Enlace o correo de contacto",saveContact:"Guardar contacto",lawyerPrivacy:"Guardado en este navegador. Soporte 📡 ESIP-Sistemas: Esip-telecomunicacaoveloz@outlook.com.br.",noContact:"Ningún contacto configurado",configureContact:"Añade arriba el enlace o correo profesional.",profileTitle:"Mi espacio",profileSub:"Personaliza la identificación de la oficina y consulta el Chip Token Digital.",yourName:"¿Cómo deseas que te identifiquen?",saveProfile:"Guardar preferencias",profileNotice:"Validación directa mediante Chip Token y fecha de vencimiento, sin descargar ni administrar claves públicas."}
+};
+
+function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+let isClientMode = false;
+
+function applyAudienceMode(clientOnly){
+  isClientMode = !!clientOnly;
+  $$(".admin-only").forEach(el => {
+    if(isClientMode) el.classList.add("hidden");
+  });
+  $("#brandSub").textContent = isClientMode
+    ? "AMBIENTE PESSOAL · QR PET & ESCRITÓRIO"
+    : "GERADORA, ESCRITÓRIO & QR PET";
+}
+
+function setLang(lang){
+  const t = translations[lang] || translations.pt;
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  $$("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if(t[k]) el.textContent = t[k]; });
+  $$("[data-i18n-placeholder]").forEach(el => { const k = el.dataset.i18nPlaceholder; if(t[k]) el.placeholder = t[k]; });
+  localStorage.setItem("esip_lang", lang);
+}
+$("#lang").value = localStorage.getItem("esip_lang") || "pt";
+setLang($("#lang").value);
+$("#lang").addEventListener("change", e => setLang(e.target.value));
+
+function showPage(page){
+  if(page === "generator" && isClientMode) page = "qrpet";
+  $$("main section[id^='page-']").forEach(s => s.classList.add("hidden"));
+  const target = $("#page-" + page);
+  if(target) target.classList.remove("hidden");
+  $$(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === page));
+  if(page === "processes") renderProcesses();
+  if(page === "documents") renderDocs();
+  if(page === "qrpet") syncQrPetLinks();
+  if(page === "generator" && !isClientMode) renderGeneratedHistory();
+}
+$$(".nav").forEach(n => n.addEventListener("click", () => showPage(n.dataset.page)));
+$$("[data-open]").forEach(c => c.addEventListener("click", () => showPage(c.dataset.open)));
+$("#openGeneratorTop").onclick = () => showPage("generator");
+$("#profileBtn").onclick = () => showPage("profile");
+
+function createChipToken(){
+  const a = Math.floor(1000 + Math.random() * 9000);
+  const b = Math.floor(1000 + Math.random() * 9000);
+  return `ESIP-${a}-${b}`;
+}
+
+function isTokenExpired(expiryStr){
+  if(!expiryStr) return false;
+  const parts = expiryStr.split("-");
+  if(parts.length !== 3) return false;
+  const endOfDay = new Date(+parts[0], +parts[1] - 1, +parts[2], 23, 59, 59, 999);
+  return Date.now() > endOfDay.getTime();
+}
+
+function formatDateBr(iso){
+  if(!iso) return "sem vencimento definido";
+  const parts = iso.split("-");
+  if(parts.length !== 3) return iso;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function applyTokenState(){
+  const p = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  const token = (p.t || "ESIP-2026-ATIVO").trim();
+  const expiry = p.exp || "";
+  const expired = !token || isTokenExpired(expiry);
+
+  $("#welcomeName").textContent = p.n || "Escritório 📡 ESIP-Sistemas";
+  $("#planLabel").textContent = p.plan || "Área pessoal do assinante";
+  $("#avatar").textContent = (p.n || "E").trim().charAt(0).toUpperCase() || "E";
+  $("#tokenDisplay").textContent = token || "SEM TOKEN";
+  $("#tokenExpiryDisplay").textContent = expiry ? `Validade: ${formatDateBr(expiry)}` : "Validade: sem vencimento definido";
+
+  const dot = $("#tokenDot");
+  const statusBox = $("#tokenStatusBox");
+  const statusText = $("#tokenStatusText");
+  const banner = $("#expiredBanner");
+
+  if(expired){
+    dot.classList.add("expired");
+    statusBox.classList.add("expired");
+    statusText.textContent = "Chip Token expirado — renovação necessária";
+    banner.classList.remove("hidden");
+  } else {
+    dot.classList.remove("expired");
+    statusBox.classList.remove("expired");
+    statusText.textContent = "Chip Token ativo · acesso liberado";
+    banner.classList.add("hidden");
+  }
+}
+
+function guardActiveToken(){
+  const p = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  if(!p.t || isTokenExpired(p.exp || "")){
+    alert("Chip Token expirado. Solicite a renovação em Esip-telecomunicacaoveloz@outlook.com.br.");
+    return false;
+  }
+  return true;
+}
+
+// --- QR PET: LOCALIZAÇÃO + BOT TELEGRAM + WHATSAPP ---
+function getQrPetState(){
+  const p = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  const saved = JSON.parse(localStorage.getItem("esip_qr_pet") || "{}");
+  return {
+    petName: saved.petName ?? "Thor · Cachorro",
+    ownerName: saved.ownerName ?? (p.n || "Responsável 📡 ESIP-Sistemas"),
+    tgBot: saved.tgBot ?? "",
+    waPhone: saved.waPhone ?? "",
+    notes: saved.notes ?? "Falar com o dono do pet",
+    address: saved.address ?? "",
+    coords: saved.coords ?? "",
+    token: p.t || "ESIP-2026-ATIVO"
+  };
+}
+
+function loadQrPetInputs(){
+  const st = getQrPetState();
+  $("#qrPetNameInput").value = st.petName;
+  $("#qrOwnerNameInput").value = st.ownerName;
+  $("#qrBotInput").value = st.tgBot;
+  $("#qrWaInput").value = st.waPhone;
+  $("#qrNotesInput").value = st.notes;
+  $("#qrAddressInput").value = st.address;
+  $("#qrCoordsInput").value = st.coords;
+  syncQrPetLinks();
+}
+
+function buildLocationMessage(st){
+  const lines = [
+    `🐾 QR Pet · 📡 ESIP-Sistemas`,
+    `Pet: ${st.petName || "Não informado"}`,
+    `Dono / Responsável: ${st.ownerName || "Não informado"}`,
+    `Chip Token: ${st.token}`,
+    st.notes ? `Observação: ${st.notes}` : "",
+    st.address ? `Local / Referência: ${st.address}` : "",
+    st.coords ? `Localização / Mapa: ${st.coords}` : ""
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+
+function buildTelegramBotUrl(botVal, text){
+  const raw = (botVal || "").trim();
+  const encoded = encodeURIComponent(text);
+  if(!raw){
+    return `https://t.me/share/url?text=${encoded}`;
+  }
+  if(/^https?:\/\//i.test(raw)){
+    const sep = raw.includes("?") ? "&" : "?";
+    return `${raw}${sep}text=${encoded}`;
+  }
+  const cleanUser = raw.replace(/^@+/, "");
+  return `https://t.me/${encodeURIComponent(cleanUser)}?text=${encoded}`;
+}
+
+function buildWhatsappUrl(phoneVal, text){
+  const digits = (phoneVal || "").replace(/\D+/g, "");
+  const encoded = encodeURIComponent(text);
+  if(digits){
+    const full = digits.length <= 11 ? `55${digits}` : digits;
+    return `https://wa.me/${full}?text=${encoded}`;
+  }
+  return `https://wa.me/?text=${encoded}`;
+}
+
+function syncQrPetLinks(){
+  const p = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  const st = {
+    petName: $("#qrPetNameInput").value.trim(),
+    ownerName: $("#qrOwnerNameInput").value.trim(),
+    tgBot: $("#qrBotInput").value.trim(),
+    waPhone: $("#qrWaInput").value.trim(),
+    notes: $("#qrNotesInput").value.trim(),
+    address: $("#qrAddressInput").value.trim(),
+    coords: $("#qrCoordsInput").value.trim(),
+    token: p.t || "ESIP-2026-ATIVO"
+  };
+
+  $("#qrPetHeading").textContent = `Pet: ${st.petName || "Identificação do Pet"} · Dono: ${st.ownerName || "Responsável"}`;
+  $("#qrPetSub").textContent = `${st.notes || "Identificação QR Pet"} · Chip Token: ${st.token} · 📡 ESIP-Sistemas`;
+
+  const msg = buildLocationMessage(st);
+  $("#btnSendTelegramLoc").href = buildTelegramBotUrl(st.tgBot, msg);
+  $("#btnSendWhatsappLoc").href = buildWhatsappUrl(st.waPhone, msg);
+}
+
+["#qrPetNameInput","#qrOwnerNameInput","#qrBotInput","#qrWaInput","#qrNotesInput","#qrAddressInput","#qrCoordsInput"].forEach(sel => {
+  $(sel)?.addEventListener("input", syncQrPetLinks);
+});
+
+$("#btnSaveQrPet").onclick = () => {
+  const st = {
+    petName: $("#qrPetNameInput").value.trim(),
+    ownerName: $("#qrOwnerNameInput").value.trim(),
+    tgBot: $("#qrBotInput").value.trim(),
+    waPhone: $("#qrWaInput").value.trim(),
+    notes: $("#qrNotesInput").value.trim(),
+    address: $("#qrAddressInput").value.trim(),
+    coords: $("#qrCoordsInput").value.trim()
+  };
+  save("esip_qr_pet", st);
+  syncQrPetLinks();
+  alert("Dados do QR Pet e localização salvos neste navegador!");
+};
+
+$("#btnGetGps").onclick = () => {
+  if(!("geolocation" in navigator)){
+    $("#gpsStatusText").textContent = "GPS não disponível neste navegador. Preencha o endereço ou link do mapa manualmente.";
+    return;
+  }
+  $("#gpsStatusText").textContent = "Buscando localização atual do aparelho...";
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      $("#qrCoordsInput").value = `https://maps.google.com/?q=${lat},${lng}`;
+      $("#gpsStatusText").textContent = `Localização capturada (${lat}, ${lng}). Pronto para enviar no Bot do Telegram ou WhatsApp!`;
+      syncQrPetLinks();
+    },
+    () => {
+      $("#gpsStatusText").textContent = "Permissão de GPS negada ou indisponível. Digite o endereço ou ponto de referência acima.";
+      syncQrPetLinks();
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+};
+
+// --- LINK DO CLIENTE (SEM GERADORA DENTRO) ---
+function loadFromUrlHash(){
+  const h = window.location.hash || "";
+  if(!h.startsWith("#office=")) return false;
+  try{
+    const raw = decodeURIComponent(h.slice(8));
+    const json = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if(json && (json.name || json.token)){
+      localStorage.setItem("esip_profile", JSON.stringify({
+        n: json.name || "Escritório do Cliente",
+        t: json.token || "ESIP-2026-ATIVO",
+        exp: json.exp || "",
+        plan: json.plan || "Escritório Digital + QR Pet"
+      }));
+      localStorage.setItem("esip_qr_pet", JSON.stringify({
+        petName: json.petName || "Thor · Cachorro",
+        ownerName: json.name || "Responsável",
+        tgBot: json.tgBot || "",
+        waPhone: json.waPhone || "",
+        notes: json.notes || "Falar com o dono do pet",
+        address: "",
+        coords: ""
+      }));
+      applyAudienceMode(true);
+      showPage("home");
+      return true;
+    }
+  }catch(_){}
+  return false;
+}
+
+function buildOfferText(data){
+  const validText = data.exp ? formatDateBr(data.exp) : "Ativo";
+  return [
+    `📡 ESIP-Sistemas — Seu Escritório Digital & QR Pet`,
+    `Cliente / Dono: ${data.name}`,
+    `Plano: ${data.plan}`,
+    data.petName ? `Pet: ${data.petName}` : "",
+    `Chip Token Digital: ${data.token} (Validade: ${validText})`,
+    `Condição: ${data.offerPrice || "Consulte condições"}`,
+    ``,
+    data.pitch || `Tenha seu próprio Escritório Digital e página QR Pet com localização, Bot do Telegram, WhatsApp e relatórios em PDF com links organizados.`,
+    ``,
+    `Acesse seu link: ${data.link}`,
+    `Atendimento e suporte: Esip-telecomunicacaoveloz@outlook.com.br`
+  ].filter(Boolean).join("\n");
+}
+
+function generateClientOfficeLink(data){
+  const baseInput = (data.baseUrl || window.location.href.split("#")[0].split("?")[0]).trim();
+  const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+    view: "office",
+    name: data.name,
+    token: data.token,
+    exp: data.exp || "",
+    plan: data.plan || "Escritório Digital + QR Pet",
+    petName: data.petName || "",
+    tgBot: data.tgBot || "",
+    waPhone: data.waPhone || "",
+    notes: data.notes || ""
+  }))));
+  return `${baseInput}#office=${encodeURIComponent(payload)}`;
+}
+
+function updateGeneratorOutput(data){
+  const link = generateClientOfficeLink(data);
+  const fullData = { ...data, link };
+  const offerText = buildOfferText(fullData);
+
+  $("#generatedLinkBox").value = link;
+  $("#outTokenBadge").textContent = `${data.token} · ${data.exp ? "Válido até " + formatDateBr(data.exp) : "Sem vencimento"}`;
+  $("#offerTextBox").textContent = offerText;
+  $("#btnOpenGenerated").href = link;
+
+  const subject = encodeURIComponent(`Seu Escritório Digital 📡 ESIP-Sistemas — ${data.name}`);
+  const body = encodeURIComponent(offerText);
+  $("#btnEmailOffer").href = `mailto:Esip-telecomunicacaoveloz@outlook.com.br?subject=${subject}&body=${body}`;
+}
+
+function renderGeneratedHistory(){
+  const items = JSON.parse(localStorage.getItem("esip_generated_offices") || "[]");
+  const activeCount = items.filter(x => !isTokenExpired(x.exp)).length;
+  $("#genTotalCount").textContent = items.length;
+  $("#genActiveCount").textContent = activeCount;
+
+  const box = $("#generatedHistory");
+  if(!items.length){
+    box.innerHTML = '<div class="empty">Nenhum link gerado ainda. Preencha os campos acima e clique em “Gerar Link & Oferta”.</div>';
+    return;
+  }
+  box.innerHTML = items.map((it, idx) => {
+    const expired = isTokenExpired(it.exp);
+    return `<div class="item">
+      <div>
+        <strong>${esc(it.name)} · <span style="color:var(--cyan)">${esc(it.token)}</span></strong>
+        <small>${esc(it.plan)} · ${expired ? "Expirado" : "Ativo"} · Validade: ${esc(formatDateBr(it.exp))}${it.petName ? " · Pet: " + esc(it.petName) : ""}</small>
+      </div>
+      <div class="row">
+        <button type="button" class="soft smallbtn" data-use-gen="${idx}">Carregar</button>
+        <button type="button" class="ghost smallbtn danger" data-del-gen="${idx}">Excluir</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.querySelectorAll("[data-use-gen]").forEach(btn => {
+    btn.onclick = () => {
+      const it = items[+btn.dataset.useGen];
+      if(!it) return;
+      $("#genClientName").value = it.name || "";
+      $("#genPlan").value = it.plan || "Escritório Digital + QR Pet";
+      $("#genTokenCode").value = it.token || "";
+      $("#genValidUntil").value = it.exp || "";
+      $("#genPetName").value = it.petName || "";
+      $("#genOwnerPhone").value = it.waPhone || "";
+      $("#genTelegramBot").value = it.tgBot || "";
+      $("#genBaseUrl").value = it.baseUrl || "";
+      $("#genOfferPrice").value = it.offerPrice || "";
+      $("#genPetNotes").value = it.notes || "";
+      $("#genOfferPitch").value = it.pitch || "";
+      updateGeneratorOutput(it);
+    };
+  });
+
+  box.querySelectorAll("[data-del-gen]").forEach(btn => {
+    btn.onclick = () => {
+      items.splice(+btn.dataset.delGen, 1);
+      save("esip_generated_offices", items);
+      renderGeneratedHistory();
+    };
+  });
+}
+
+$("#btnNewToken").onclick = () => { $("#genTokenCode").value = createChipToken(); };
+
+$("#btnGenerateOffice").onclick = () => {
+  const name = $("#genClientName").value.trim() || "Cliente Escritório Digital";
+  const token = $("#genTokenCode").value.trim() || createChipToken();
+  $("#genTokenCode").value = token;
+  const exp = $("#genValidUntil").value;
+  const plan = $("#genPlan").value;
+  const petName = $("#genPetName").value.trim();
+  const waPhone = $("#genOwnerPhone").value.trim();
+  const tgBot = $("#genTelegramBot").value.trim();
+  const baseUrl = $("#genBaseUrl").value.trim() || window.location.href.split("#")[0].split("?")[0];
+  const offerPrice = $("#genOfferPrice").value.trim();
+  const notes = $("#genPetNotes").value.trim();
+  const pitch = $("#genOfferPitch").value.trim();
+
+  const record = { name, token, exp, plan, petName, waPhone, tgBot, baseUrl, offerPrice, notes, pitch, createdAt: new Date().toISOString() };
+  updateGeneratorOutput(record);
+
+  const items = JSON.parse(localStorage.getItem("esip_generated_offices") || "[]");
+  items.unshift(record);
+  save("esip_generated_offices", items);
+  renderGeneratedHistory();
+};
+
+$("#btnPreviewClient").onclick = () => {
+  const name = $("#genClientName").value.trim() || "Escritório do Cliente";
+  const token = $("#genTokenCode").value.trim() || "ESIP-2026-ATIVO";
+  const exp = $("#genValidUntil").value;
+  const plan = $("#genPlan").value;
+  localStorage.setItem("esip_admin_backup", localStorage.getItem("esip_profile") || "{}");
+  localStorage.setItem("esip_profile", JSON.stringify({ n: name, t: token, exp, plan }));
+  localStorage.setItem("esip_qr_pet", JSON.stringify({
+    petName: $("#genPetName").value.trim() || "Thor · Cachorro",
+    ownerName: name,
+    tgBot: $("#genTelegramBot").value.trim(),
+    waPhone: $("#genOwnerPhone").value.trim(),
+    notes: $("#genPetNotes").value.trim() || "Falar com o dono do pet",
+    address: $("#qrAddressInput")?.value || "",
+    coords: $("#qrCoordsInput")?.value || ""
+  }));
+  loadQrPetInputs();
+  applyAudienceMode(true);
+  applyTokenState();
+  showPage("qrpet");
+};
+
+$("#btnResetAdmin").onclick = () => {
+  const backup = localStorage.getItem("esip_admin_backup");
+  if(backup) localStorage.setItem("esip_profile", backup);
+  applyAudienceMode(false);
+  applyTokenState();
+  showPage("generator");
+};
+
+$("#btnCopyLink").onclick = async () => {
+  const val = $("#generatedLinkBox").value;
+  if(!val) return;
+  try{ await navigator.clipboard.writeText(val); alert("Link copiado!"); }
+  catch(_){ $("#generatedLinkBox").select(); document.execCommand("copy"); alert("Link copiado!"); }
+};
+
+$("#btnCopyOffer").onclick = async () => {
+  const val = $("#offerTextBox").textContent;
+  if(!val) return;
+  try{ await navigator.clipboard.writeText(val); alert("Texto da oferta copiado!"); }
+  catch(_){ alert("Selecione e copie o texto da oferta."); }
+};
+
+let processes = JSON.parse(localStorage.getItem("esip_processes") || "[]");
+let docs = JSON.parse(localStorage.getItem("esip_docs") || "[]");
+
+function renderProcesses(){
+  const list = $("#processList");
+  $("#processCount").textContent = processes.length;
+  $("#pendingCount").textContent = processes.filter(x => x.next).length;
+  if(!processes.length){
+    list.innerHTML = '<div class="empty">Nenhum registro ainda. Use “Novo registro” para começar.</div>';
+    return;
+  }
+  list.innerHTML = processes.map((p,i) => `
+    <div class="item">
+      <div>
+        <strong>${esc(p.name)}</strong>
+        <small>${esc(p.number || "Sem número")} · ${esc(p.status)}${p.next ? " · " + esc(p.next) : ""}</small>
+      </div>
+      <button type="button" class="ghost smallbtn danger" data-del-p="${i}">Excluir</button>
+    </div>`).join("");
+  $$("[data-del-p]").forEach(b => b.onclick = () => {
+    processes.splice(+b.dataset.delP, 1);
+    save("esip_processes", processes);
+    renderProcesses();
+  });
+}
+
+$("#addProcessBtn").onclick = () => { if(!guardActiveToken()) return; $("#processForm").classList.remove("hidden"); };
+$("#cancelProcess").onclick = () => $("#processForm").classList.add("hidden");
+$("#saveProcess").onclick = () => {
+  if(!guardActiveToken()) return;
+  const name = $("#pName").value.trim();
+  if(!name){ alert("Informe o nome ou identificação."); return; }
+  processes.push({ name, number: $("#pNumber").value.trim(), status: $("#pStatus").value, next: $("#pNext").value.trim() });
+  save("esip_processes", processes);
+  ["pName","pNumber","pNext"].forEach(id => $("#"+id).value = "");
+  $("#processForm").classList.add("hidden");
+  renderProcesses();
+};
+
+function renderDocs(){
+  const list = $("#docList");
+  if(!docs.length){
+    list.innerHTML = '<div class="empty">Nenhum documento indexado.</div>';
+    return;
+  }
+  list.innerHTML = docs.map((d,i) => {
+    const atts = (d.attachments || []).map(a =>
+      `<button type="button" class="soft smallbtn" data-dl-att="${esc(a.id)}" data-dl-name="${esc(a.name)}">⬇ ${esc(a.name)}</button>`
+    ).join("");
+    return `<div class="doc-group">
+      <div class="item" style="border:0;background:transparent;padding:0">
+        <div>
+          <strong>${esc(d.name)}</strong>
+          <small>${esc(d.date || "Data não informada")} · ${esc(d.cat)}${d.notes ? " · " + esc(d.notes) : ""}</small>
+        </div>
+        <button type="button" class="ghost smallbtn danger" data-del-d="${i}">Excluir</button>
+      </div>
+      ${atts ? `<div class="doc-attach-bar">${atts}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  $$("[data-del-d]").forEach(b => b.onclick = () => {
+    docs.splice(+b.dataset.delD, 1);
+    save("esip_docs", docs);
+    renderDocs();
+  });
+
+  if(typeof window.bindDocDownloads === "function") window.bindDocDownloads();
+}
+
+$("#saveDoc").onclick = () => {
+  if(!guardActiveToken()) return;
+  const name = $("#docName").value.trim();
+  if(!name){ alert("Informe o nome do documento."); return; }
+  docs.push({ name, date: $("#docDate").value, cat: $("#docCategory").value, notes: $("#docNotes").value.trim(), attachments: [] });
+  save("esip_docs", docs);
+  ["docName","docDate","docNotes"].forEach(id => $("#"+id).value = "");
+  renderDocs();
+};
+
+function reply(q){
+  const s = q.toLowerCase();
+  if(/pet|cachorro|localiz|bot|telegram|whats/.test(s)) return "Na aba “QR Pet & Localização”, quem encontrar o pet pode ver quem é o dono, capturar a localização via GPS ou endereço e enviar pelo Bot do Telegram ou pelo WhatsApp.";
+  if(/prazo|venc|data/.test(s)) return "Você pode registrar a data e a providência no Gestor de Processos. Anote a fonte da informação e confirme prazos diretamente com seu profissional.";
+  if(/advog|contato|email|e-mail|suporte/.test(s)) return "Você pode configurar o contato profissional na aba “Contato profissional” ou falar com a 📡 ESIP-Sistemas pelo e-mail Esip-telecomunicacaoveloz@outlook.com.br.";
+  if(/document|boletim|prova|arquivo|certid/.test(s)) return "Use a Central de Documentos para criar um índice com nome, data, categoria e localização, além de anexar PDFs ou fotos e exportar seu relatório com links organizados.";
+  if(/token|chip|validade/.test(s)) return "O Chip Token Digital controla o acesso e a validade sem exigir baixar ou administrar chave pública.";
+  return "Posso ajudar com QR Pet e localização, organização de documentos, pendências, Chip Token e navegação nos módulos 📡 ESIP-Sistemas.";
+}
+
+function sendChat(form){
+  const id = form.dataset.chat, input = form.querySelector("input"), chat = $("#"+id), q = input.value.trim();
+  if(!q) return;
+  const u = document.createElement("div"); u.className = "bubble user"; u.textContent = q; chat.appendChild(u);
+  const b = document.createElement("div"); b.className = "bubble bot"; b.textContent = reply(q); chat.appendChild(b);
+  input.value = ""; chat.scrollTop = chat.scrollHeight;
+}
+$$("form[data-chat]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); sendChat(f); }));
+$$(".quick").forEach(b => b.onclick = () => { showPage("assistant"); $("#questionFull").value = b.dataset.q; $("#questionFull").focus(); });
+
+function normalizeContactHref(val){
+  const v = (val || "").trim();
+  if(!v) return "";
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return `mailto:${v}`;
+  if(/^https?:\/\//i.test(v)) return v;
+  return `https://${v}`;
+}
+
+$("#saveLawyer").onclick = () => {
+  const name = $("#lawyerName").value.trim(), link = $("#lawyerLink").value.trim();
+  localStorage.setItem("esip_lawyer", JSON.stringify({ name, link }));
+  renderLawyer();
+};
+
+function renderLawyer(){
+  const c = JSON.parse(localStorage.getItem("esip_lawyer") || "null"), r = $("#lawyerResult");
+  if(!c || !c.link){
+    r.innerHTML = '<div><strong>Nenhum contato configurado</strong><small>Adicione o link ou e-mail profissional acima.</small></div>';
+    return;
+  }
+  const href = normalizeContactHref(c.link);
+  r.innerHTML = `<div><strong>${esc(c.name || "Contato profissional")}</strong><small>${esc(c.link)}</small></div><a class="primary" href="${esc(href)}" target="_blank" rel="noopener">Abrir contato ↗</a>`;
+  $("#lawyerName").value = c.name || "";
+  $("#lawyerLink").value = c.link || "";
+}
+
+$("#saveProfile").onclick = () => {
+  const current = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  const n = $("#userName").value.trim();
+  const t = $("#userToken").value.trim() || "ESIP-2026-ATIVO";
+  const exp = $("#userTokenExpiry").value || "";
+  localStorage.setItem("esip_profile", JSON.stringify({ ...current, n, t, exp }));
+  applyTokenState();
+  syncQrPetLinks();
+  alert("Preferências salvas!");
+};
+
+function loadProfile(){
+  const p = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+  $("#userName").value = p.n || "";
+  $("#userToken").value = p.t || "ESIP-2026-ATIVO";
+  $("#userTokenExpiry").value = p.exp || "";
+  applyTokenState();
+}
+
+const initialToken = createChipToken();
+const defaultExp = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+$("#genTokenCode").value = initialToken;
+$("#genValidUntil").value = defaultExp;
+$("#genBaseUrl").value = window.location.href.split("#")[0].split("?")[0];
+$("#genOfferPrice").value = "Plano Mensal / Anual · 📡 ESIP-Sistemas";
+$("#genOfferPitch").value = "Tenha seu próprio Escritório Digital e QR Pet com localização, Bot do Telegram, WhatsApp e relatórios em PDF com links organizados.";
+
+const openedAsClient = loadFromUrlHash();
+loadProfile();
+loadQrPetInputs();
+renderLawyer();
+renderProcesses();
+renderDocs();
+
+if(!openedAsClient){
+  applyAudienceMode(false);
+  showPage("generator");
+  updateGeneratorOutput({
+    name: "Cliente Escritório Digital",
+    token: initialToken,
+    exp: defaultExp,
+    plan: "Escritório Digital + QR Pet",
+    petName: "",
+    waPhone: "",
+    tgBot: "",
+    baseUrl: $("#genBaseUrl").value,
+    offerPrice: $("#genOfferPrice").value,
+    notes: "",
+    pitch: $("#genOfferPitch").value
+  });
+  renderGeneratedHistory();
+}
+</script>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const DB_NAME = "esip_escritorio_anexos_v2", STORE = "files";
+  let db, pending = [];
+
+  const openDB = () => new Promise((resolve, reject) => {
+    if(!("indexedDB" in window)){ reject(new Error("IndexedDB indisponível")); return; }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => { if(!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "id" }); };
+    req.onsuccess = () => { db = req.result; resolve(db); };
+    req.onerror = () => reject(req.error);
+  });
+
+  const putFile = record => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+
+  const getFile = id => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readonly");
+    const r = tx.objectStore(STORE).get(id);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+
+  const getAll = () => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readonly");
+    const r = tx.objectStore(STORE).getAll();
+    r.onsuccess = () => resolve(r.result || []);
+    r.onerror = () => reject(r.error);
+  });
+
+  const readAsDataURL = blob => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+
+  const fmtSize = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n/1024).toFixed(1)} KB` : `${(n/1048576).toFixed(2)} MB`;
+  const makeId = () => `anx-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const pendingBox = $("#pendingFiles");
+
+  function renderPending(){
+    if(!pending.length){ pendingBox.innerHTML = '<div class="empty">Nenhum anexo selecionado.</div>'; return; }
+    pendingBox.innerHTML = pending.map((f,i) => `
+      <div class="file-row">
+        <div><strong>${esc(f.name)}</strong><small>${esc(f.type || "Arquivo")} · ${fmtSize(f.size)}</small></div>
+        <button type="button" class="ghost smallbtn danger" data-remove-pending="${i}">Remover</button>
+      </div>`).join("");
+    pendingBox.querySelectorAll("[data-remove-pending]").forEach(b => b.onclick = () => {
+      pending.splice(+b.dataset.removePending, 1);
+      renderPending();
+    });
+  }
+
+  async function addFiles(fileList){
+    for(const file of [...fileList]){
+      if(file.size > 20 * 1024 * 1024){
+        alert(`O arquivo "${file.name}" ultrapassa 20 MB.`);
+        continue;
+      }
+      pending.push({ id: makeId(), name: file.name, type: file.type || "application/octet-stream", size: file.size, blob: file, createdAt: new Date().toISOString() });
+    }
+    renderPending();
+  }
+
+  $("#cameraFiles")?.addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  $("#attachFiles")?.addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+
+  $("#saveDoc")?.addEventListener("click", async () => {
+    if(!pending.length) return;
+    try{
+      await openDB();
+      for(const f of pending){
+        await putFile({ id: f.id, name: f.name, type: f.type, size: f.size, blob: f.blob, createdAt: f.createdAt });
+      }
+      const all = JSON.parse(localStorage.getItem("esip_docs") || "[]");
+      const latest = all[all.length - 1];
+      if(latest){
+        latest.attachments = [...(latest.attachments || []), ...pending.map(f => ({ id: f.id, name: f.name, type: f.type, size: f.size }))];
+        localStorage.setItem("esip_docs", JSON.stringify(all));
+        window.dispatchEvent(new Event("esipDocsUpdated"));
+      }
+      pending = [];
+      renderPending();
+    }catch(_){
+      alert("Não foi possível guardar os anexos localmente.");
+    }
+  });
+
+  window.bindDocDownloads = function(){
+    document.querySelectorAll("[data-dl-att]").forEach(btn => {
+      btn.onclick = async () => {
+        try{
+          await openDB();
+          const rec = await getFile(btn.dataset.dlAtt);
+          if(!rec || !rec.blob){ alert("Anexo não encontrado neste navegador."); return; }
+          const url = URL.createObjectURL(rec.blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = rec.name || btn.dataset.dlName || "anexo";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }catch(_){
+          alert("Não foi possível baixar o anexo.");
+        }
+      };
+    });
+  };
+
+  window.addEventListener("esipDocsUpdated", () => {
+    const all = JSON.parse(localStorage.getItem("esip_docs") || "[]");
+    const list = $("#docList");
+    if(!list || !all.length) return;
+    list.innerHTML = all.map((d,i) => {
+      const atts = (d.attachments || []).map(a =>
+        `<button type="button" class="soft smallbtn" data-dl-att="${esc(a.id)}" data-dl-name="${esc(a.name)}">⬇ ${esc(a.name)}</button>`
+      ).join("");
+      return `<div class="doc-group">
+        <div class="item" style="border:0;background:transparent;padding:0">
+          <div>
+            <strong>${esc(d.name)}</strong>
+            <small>${esc(d.date || "Data não informada")} · ${esc(d.cat)}${d.notes ? " · " + esc(d.notes) : ""}</small>
+          </div>
+          <button type="button" class="ghost smallbtn danger" data-del-sync="${i}">Excluir</button>
+        </div>
+        ${atts ? `<div class="doc-attach-bar">${atts}</div>` : ""}
+      </div>`;
+    }).join("");
+    list.querySelectorAll("[data-del-sync]").forEach(b => b.onclick = () => {
+      all.splice(+b.dataset.delSync, 1);
+      localStorage.setItem("esip_docs", JSON.stringify(all));
+      window.dispatchEvent(new Event("esipDocsUpdated"));
+    });
+    window.bindDocDownloads();
+  });
+
+  async function makeReport(kind){
+    const profile = JSON.parse(localStorage.getItem("esip_profile") || "{}");
+    const processes = JSON.parse(localStorage.getItem("esip_processes") || "[]");
+    const docs = JSON.parse(localStorage.getItem("esip_docs") || "[]");
+    const attachments = await (async () => { try{ await openDB(); return await getAll(); }catch(_){ return []; } })();
+    const attMap = new Map(attachments.map(a => [a.id, a]));
+    const date = new Date().toLocaleString("pt-BR");
+
+    let body = "";
+    let indexLinksHtml = "";
+
+    if(kind === "process"){
+      body = `<h1>Relatório de organização de processos</h1><p class="lead">Total de registros organizados: <b>${processes.length}</b></p>` +
+        (processes.length ? processes.map((p, idx) => `
+          <article class="block-card">
+            <div class="block-top">
+              <span class="badge">PROCESSO #${idx + 1}</span>
+              <span class="status-pill">${esc(p.status)}</span>
+            </div>
+            <h2>${esc(p.name)}</h2>
+            <p><b>Número / Referência:</b> ${esc(p.number || "Não informada")}</p>
+            <p><b>Próxima providência:</b> ${esc(p.next || "Não informada")}</p>
+          </article>`).join("") : `<div class="empty-box">Nenhum registro cadastrado.</div>`);
+    } else {
+      const allLinkedFiles = [];
+      for(const d of docs){
+        for(const ref of (d.attachments || [])){
+          const rec = attMap.get(ref.id);
+          let href = "";
+          if(rec && rec.blob){
+            try{ href = await readAsDataURL(rec.blob); }catch(_){}
+          }
+          allLinkedFiles.push({
+            docName: d.name,
+            name: ref.name || (rec && rec.name) || "Arquivo",
+            type: ref.type || (rec && rec.type) || "Arquivo",
+            size: ref.size || (rec && rec.size) || 0,
+            href
+          });
+        }
+      }
+
+      if(allLinkedFiles.length){
+        indexLinksHtml = `
+          <section class="index-box">
+            <h2>🔗 Índice rápido de PDFs e arquivos lincados</h2>
+            <p class="lead">Clique em qualquer arquivo abaixo para abrir ou baixar diretamente:</p>
+            <div class="link-grid">
+              ${allLinkedFiles.map((f, idx) => {
+                const isPdf = /pdf/i.test(f.type) || /\.pdf$/i.test(f.name);
+                const label = isPdf ? `📄 PDF ${idx + 1}: ${esc(f.name)}` : `📎 ${esc(f.name)}`;
+                const actionTag = f.href
+                  ? `<a class="doc-link" href="${f.href}" target="_blank" rel="noopener" download="${esc(f.name)}">Abrir / Baixar arquivo ↗</a>`
+                  : `<span class="missing-tag">Arquivo local não encontrado neste navegador</span>`;
+                return `<div class="link-card">
+                  <div><b>${label}</b><small>Documento: ${esc(f.docName)} · ${fmtSize(f.size)}</small></div>
+                  <div>${actionTag}</div>
+                </div>`;
+              }).join("")}
+            </div>
+          </section>`;
+      }
+
+      body = `<h1>Relatório organizado de documentos e PDFs</h1><p class="lead">Documentos catalogados: <b>${docs.length}</b> · Arquivos vinculados: <b>${allLinkedFiles.length}</b></p>` +
+        indexLinksHtml +
+        (docs.length ? await (async () => {
+          const cards = [];
+          for(let i = 0; i < docs.length; i++){
+            const d = docs[i];
+            const itemsHtml = [];
+            for(const ref of (d.attachments || [])){
+              const rec = attMap.get(ref.id);
+              let href = "";
+              if(rec && rec.blob){
+                try{ href = await readAsDataURL(rec.blob); }catch(_){}
+              }
+              const isPdf = /pdf/i.test(ref.type || "") || /\.pdf$/i.test(ref.name || "");
+              const icon = isPdf ? "📄" : "📎";
+              const linkEl = href
+                ? `<a class="doc-link" href="${href}" target="_blank" rel="noopener" download="${esc(ref.name)}">${icon} ${esc(ref.name)} (${fmtSize(ref.size || 0)}) — Abrir ↗</a>`
+                : `<span class="missing-tag">${icon} ${esc(ref.name)} (${fmtSize(ref.size || 0)}) — Manter arquivo original junto</span>`;
+              itemsHtml.push(`<li>${linkEl}</li>`);
+            }
+            cards.push(`
+              <article class="block-card">
+                <div class="block-top">
+                  <span class="badge">DOCUMENTO #${i + 1}</span>
+                  <span class="status-pill">${esc(d.cat || "Geral")}</span>
+                </div>
+                <h2>${esc(d.name)}</h2>
+                <p><b>Data do documento:</b> ${esc(d.date || "Não informada")}</p>
+                <p><b>Observações / localização:</b> ${esc(d.notes || "Sem observações")}</p>
+                ${itemsHtml.length
+                  ? `<div class="linked-section"><h3>PDFs e anexos lincados deste item</h3><ul>${itemsHtml.join("")}</ul></div>`
+                  : `<p class="muted-line">Sem anexos vinculados a este documento.</p>`}
+              </article>`);
+          }
+          return cards.join("");
+        })() : `<div class="empty-box">Nenhum documento indexado.</div>`);
+
+      const images = attachments.filter(a => a.type?.startsWith("image/") && a.blob);
+      for(let i = 0; i < images.length; i++){
+        const a = images[i];
+        try{
+          const dataUrl = await readAsDataURL(a.blob);
+          body += `
+            <article class="block-card image-attachment">
+              <div class="block-top"><span class="badge">IMAGEM DIGITALIZADA #${i + 1}</span></div>
+              <h2>${esc(a.name)}</h2>
+              <p><a class="doc-link" href="${dataUrl}" target="_blank" rel="noopener" download="${esc(a.name)}">Abrir imagem em tamanho original ↗</a></p>
+              <img src="${dataUrl}" alt="${esc(a.name)}">
+            </article>`;
+        }catch(_){}
+      }
+    }
+
+    const w = window.open("", "_blank");
+    if(!w){ alert("Permita a abertura de pop-ups/novas janelas para gerar o relatório."); return; }
+    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>📡 ESIP-Sistemas — Relatório</title><style>
+      body{font:14px/1.6 Arial,sans-serif;color:#172433;max-width:880px;margin:32px auto;padding:0 24px;background:#f7fbff}
+      header{border-bottom:3px solid #087ac3;padding-bottom:14px;margin-bottom:24px}
+      header b{color:#087ac3;letter-spacing:1px;font-size:15px}
+      .meta{background:#fff;border:1px solid #d5e4f0;border-radius:10px;padding:14px 18px;margin-bottom:20px}
+      h1{font-size:24px;color:#103252;margin:18px 0 6px}
+      h2{font-size:17px;color:#15436b;margin:8px 0}
+      h3{font-size:14px;color:#1f4e78;margin:14px 0 8px}
+      .lead{color:#486078;margin:0 0 18px}
+      .index-box{background:#eef7ff;border:1px solid #9ec9eb;border-radius:12px;padding:18px;margin:22px 0 28px}
+      .link-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+      .link-card{background:#fff;border:1px solid #c9dceb;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+      .link-card small{display:block;color:#5a7188;margin-top:3px}
+      .block-card{background:#fff;border:1px solid #cfe0ee;border-left:5px solid #087ac3;border-radius:12px;padding:20px 22px;margin:22px 0;break-inside:avoid}
+      .block-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+      .badge{background:#e3f2fd;color:#08649f;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+      .status-pill{background:#f0f4f8;color:#334e68;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:999px}
+      .linked-section{margin-top:14px;padding-top:12px;border-top:1px dashed #c8daea}
+      .linked-section ul{margin:8px 0 0;padding-left:20px}
+      .linked-section li{margin:9px 0}
+      .doc-link{color:#0769ad;font-weight:bold;text-decoration:underline}
+      .missing-tag{color:#7c5a17;font-size:12px}
+      .muted-line{color:#688096;font-style:italic}
+      .empty-box{background:#fff;border:1px dashed #b9cde0;border-radius:12px;padding:24px;text-align:center;color:#5a7188;margin:20px 0}
+      .image-attachment img{display:block;max-width:100%;max-height:820px;object-fit:contain;margin:14px auto;border-radius:8px;border:1px solid #dce8f2}
+      .warning{background:#fff8e6;border:1px solid #e5c56c;padding:14px 16px;border-radius:10px;margin:18px 0 24px;color:#5c450d}
+      footer{margin-top:36px;border-top:1px solid #ccd8e2;padding-top:14px;color:#607080;font-size:12px;text-align:center}
+      .actions{position:sticky;top:0;background:#e4f2fc;border:1px solid #b4d8f2;padding:14px;text-align:center;border-radius:12px;margin-bottom:22px;z-index:10}
+      .actions button{background:#087ac3;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+      @media print{body{background:#fff;margin:12mm auto;padding:0 10mm}.actions{display:none}.block-card,.index-box{break-inside:avoid;margin:18px 0}}
+    </style></head><body>
+      <div class="actions"><button onclick="window.print()">IMPRIMIR / SALVAR COMO PDF</button><div style="font-size:12px;color:#35536d;margin-top:6px">Na tela de impressão, escolha “Salvar como PDF”.</div></div>
+      <header><b>📡 ESIP-Sistemas · ESCRITÓRIO DIGITAL</b><div>Relatório organizado para consulta e acompanhamento</div></header>
+      <div class="meta"><b>Responsável pelo registro:</b> ${esc(profile.n || "Não informado")}<br><b>Chip Token Digital:</b> ${esc(profile.t || "Não informado")}<br><b>Emitido em:</b> ${esc(date)}</div>
+      <div class="warning"><b>Aviso:</b> este relatório reúne informações fornecidas pelo próprio usuário para organização pessoal. Os links de arquivos anexados abrem os anexos armazenados no navegador/dispositivo; mantenha também os arquivos originais salvos junto com este relatório.</div>
+      ${body}
+      <footer>📡 ESIP-Sistemas · Contato: Esip-telecomunicacaoveloz@outlook.com.br</footer>
+    </body></html>`);
+    w.document.close();
+  }
+
+  $("#exportDocsPdf")?.addEventListener("click", () => makeReport("docs"));
+  $("#exportProcessPdf")?.addEventListener("click", () => makeReport("process"));
+  renderPending();
+})();
+</script>
+</body>
+</html>
