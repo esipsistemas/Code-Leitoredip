@@ -1,1 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFS - GRUPO FAUNA SERVIÇOS | Anápolis - GO</title>
+  <style>
+    :root {
+      --bg: #081224;
+      --card: #0f1f3d;
+      --card-2: #142a52;
+      --accent: #00d4ff;
+      --accent-dark: #009ec2;
+      --text: #eef4ff;
+      --muted: #b7c6e4;
+      --ok: #25d366;
+      --warn: #ffcc4d;
+      --border: rgba(255, 255, 255, 0.14);
+    }
 
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #071020 0%, #0b1830 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 31, 61, 0.92);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+    .lead { color: var(--text); font-size: 1rem; }
+
+    ul, ol {
+      margin: 8px 0 12px 18px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    li { margin-bottom: 6px; }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 10px 0 4px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #08142a;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--accent); color: #051120; }
+    .btn-ok { background: var(--ok); color: #052212; }
+    .btn-sec {
+      background: var(--card-2);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--warn);
+      min-height: 20px;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    .foot {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.85;
+      cursor: pointer;
+      user-select: none;
+      padding: 10px 6px;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 20, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: rgba(0, 212, 255, 0.1);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-bar">
+      <div>
+        <div class="brand-title">GFS - GRUPO FAUNA SERVIÇOS</div>
+        <div class="brand-sub">Anápolis - Goiás • Atendimento Profissional</div>
+      </div>
+      <div class="badge" id="modo-badge">Parceiros</div>
+    </div>
+
+    <!-- MODO 1: CENTRAL DE PARCEIROS (PADRÃO) -->
+    <section id="view-parceiro">
+      <div class="card">
+        <h1>Seja Parceiro Oficial GFS em Anápolis</h1>
+        <p class="lead">
+          Transforme sua rede de contatos em renda mensal indicando serviços profissionais de
+          <strong>higienização de estofados, jardinagem, poda técnica, limpeza, conservação e manutenção</strong>.
+        </p>
+        <div class="pill-grid">
+          <div class="pill">✅ Sem investir em equipamento</div>
+          <div class="pill">✅ Você divulga, a GFS executa</div>
+          <div class="pill">✅ Link exclusivo de vendas</div>
+          <div class="pill">✅ Comissão por fechamento</div>
+        </div>
+        <button class="btn btn-sec" id="btn-pdf-manual" type="button">📄 Abrir / Imprimir Manual do Parceiro (PDF)</button>
+      </div>
+
+      <div class="card">
+        <h2>Cadastro para Análise de Parceiro</h2>
+        <p>Preencha seus dados abaixo. Após a análise, enviaremos seu link exclusivo de vendas.</p>
+        <form id="form-parceiro">
+          <label for="p-nome">Nome completo *</label>
+          <input id="p-nome" type="text" required placeholder="Seu nome completo" />
+
+          <div class="row">
+            <div>
+              <label for="p-zap">WhatsApp com DDD *</label>
+              <input id="p-zap" type="tel" required placeholder="(62) 9XXXX-XXXX" />
+            </div>
+            <div>
+              <label for="p-cidade">Bairro / Cidade *</label>
+              <input id="p-cidade" type="text" required value="Anápolis - GO" />
+            </div>
+          </div>
+
+          <label for="p-canal">Onde você pretende divulgar? *</label>
+          <select id="p-canal" required>
+            <option value="Instagram / Stories / Reels">Instagram / Stories / Reels</option>
+            <option value="Status e grupos do WhatsApp">Status e grupos do WhatsApp</option>
+            <option value="Indicação direta para contatos e clientes">Indicação direta para contatos e clientes</option>
+            <option value="Síndicos, corretores ou imobiliárias">Síndicos, corretores ou imobiliárias</option>
+            <option value="Todos os canais acima">Todos os canais acima</option>
+          </select>
+
+          <label for="p-obs">Observação (opcional)</label>
+          <textarea id="p-obs" placeholder="Ex.: tenho contato com condomínios, lojas ou famílias na região..."></textarea>
+
+          <button class="btn btn-primary" type="submit">Enviar Cadastro para Análise</button>
+          <div class="status" id="p-status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MODO 2: VITRINE DO CLIENTE (?ref=CODIGO) -->
+    <section id="view-cliente" class="hidden">
+      <div class="card">
+        <h1>Soluções Profissionais para sua Casa ou Empresa</h1>
+        <p class="lead">
+          Equipe padronizada, atendimento agendado em <strong>Anápolis - GO</strong> e várias linhas de serviços em um só lugar com a qualidade da <strong>GFS - GRUPO FAUNA SERVIÇOS</strong>.
+        </p>
+        <div class="ref-tag" id="cliente-ref-info">Atendimento direto GFS</div>
+        <div class="pill-grid">
+          <div class="pill">🛋️ Limpeza e higienização de estofados</div>
+          <div class="pill">🌿 Jardinagem e poda técnica</div>
+          <div class="pill">🛠️ Manutenção residencial e comercial</div>
+          <div class="pill">🧹 Limpeza e conservação</div>
+        </div>
+        <a id="btn-ir-catalogo" class="btn btn-ok" href="#" target="_blank" rel="noopener">
+          📲 Ver Catálogo Oficial no WhatsApp
+        </a>
+        <a id="btn-falar-gfs" class="btn btn-sec" href="#" target="_blank" rel="noopener">
+          💬 Solicitar Atendimento / Orçamento
+        </a>
+      </div>
+    </section>
+
+    <!-- MODO 3: PAINEL DO DONO (?dono=1 ou 5 toques no rodapé) -->
+    <section id="view-dono" class="hidden">
+      <div class="card">
+        <h2>Painel do Dono — Configuração</h2>
+        <p>Os dados ficam salvos neste navegador. Preencha e clique em <strong>Salvar Configurações</strong>.</p>
+
+        <label for="cfg-base">URL base pública (GitHub Pages)</label>
+        <input id="cfg-base" type="url" placeholder="https://seuusuario.github.io/central_vendas_parceiros_gfs.html" />
+
+        <label for="cfg-catalogo">Link do Catálogo WhatsApp Business (cliente)</label>
+        <input id="cfg-catalogo" type="url" placeholder="https://wa.me/c/5562..." />
+
+        <label for="cfg-whatsapp">Link direto de Atendimento WhatsApp (cliente)</label>
+        <input id="cfg-whatsapp" type="url" placeholder="https://wa.me/5562..." />
+
+        <label for="cfg-email">E-mail de contato oficial</label>
+        <input id="cfg-email" type="email" placeholder="Esip-telecomunicacaoveloz@outlook.com.br" />
+
+        <div class="row">
+          <div>
+            <label for="cfg-token">Token do Bot (notificação interna)</label>
+            <input id="cfg-token" type="text" placeholder="Opcional" />
+          </div>
+          <div>
+            <label for="cfg-chat">Chat ID (notificação interna)</label>
+            <input id="cfg-chat" type="text" placeholder="Opcional" />
+          </div>
+        </div>
+
+        <label for="cfg-pin">PIN de acesso do dono (padrão: 2026)</label>
+        <input id="cfg-pin" type="text" inputmode="numeric" placeholder="2026" />
+
+        <button class="btn btn-primary" id="btn-salvar-cfg" type="button">💾 Salvar Configurações</button>
+      </div>
+
+      <div class="card">
+        <h2>Gerador de Link Exclusivo de Parceiro</h2>
+        <p>Digite o código do parceiro (ex.: <strong>GFS01</strong>) e clique em <strong>Gerar link</strong>.</p>
+
+        <label for="gen-codigo">Código do parceiro *</label>
+        <input id="gen-codigo" type="text" placeholder="Ex.: GFS01" />
+
+        <button class="btn btn-primary" id="btn-gerar-link" type="button">🔗 Gerar link</button>
+
+        <label for="gen-resultado">Link pronto para enviar ao parceiro</label>
+        <input id="gen-resultado" type="text" readonly placeholder="O link aparecerá aqui..." />
+
+        <button class="btn btn-ok" id="btn-copiar-link" type="button">📋 Copiar link</button>
+        <div class="status" id="cfg-status"></div>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-sec" id="btn-voltar-padrao" type="button">⬅ Voltar para Central de Parceiros</button>
+      </div>
+    </section>
+
+    <div class="foot" id="rodape-gfs">
+      GFS - GRUPO FAUNA SERVIÇOS • Anápolis - GO<br />
+      CNPJ: 35.992.149/0001-89 • Setor Operacional e Gestão de Contratos
+    </div>
+  </div>
+
+  <!-- MODAL DE PIN -->
+  <div id="modal-pin" class="modal-bg hidden">
+    <div class="modal">
+      <h2>Acesso do Dono</h2>
+      <p>Digite o PIN para abrir as configurações e o gerador de links.</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="Digite o PIN" />
+      <button class="btn btn-primary" id="btn-entrar-pin" type="button">Entrar</button>
+      <button class="btn btn-sec" id="btn-cancelar-pin" type="button">Cancelar</button>
+      <div class="status" id="pin-status"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "gfs_central_parceiros_cfg_v1";
+      const DEFAULT_PIN = "2026";
+      const el = (id) => document.getElementById(id);
+
+      function getCfg() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return {
+            base: saved.base || "",
+            catalogo: saved.catalogo || "",
+            whatsapp: saved.whatsapp || "",
+            email: saved.email || "Esip-telecomunicacaoveloz@outlook.com.br",
+            token: saved.token || "",
+            chat: saved.chat || "",
+            pin: saved.pin || DEFAULT_PIN
+          };
+        } catch (e) {
+          return {
+            base: "",
+            catalogo: "",
+            whatsapp: "",
+            email: "Esip-telecomunicacaoveloz@outlook.com.br",
+            token: "",
+            chat: "",
+            pin: DEFAULT_PIN
+          };
+        }
+      }
+
+      function saveCfg(obj) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      }
+
+      function notificarSilencioso(texto) {
+        const cfg = getCfg();
+        if (!cfg.token || !cfg.chat) return Promise.resolve(false);
+        const url = "https://api.telegram.org/bot" + encodeURIComponent(cfg.token) + "/sendMessage";
+        return fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: cfg.chat, text: texto })
+        }).then(() => true).catch(() => false);
+      }
+
+      function showView(name) {
+        el("view-parceiro").classList.toggle("hidden", name !== "parceiro");
+        el("view-cliente").classList.toggle("hidden", name !== "cliente");
+        el("view-dono").classList.toggle("hidden", name !== "dono");
+        if (name === "cliente") el("modo-badge").textContent = "Anápolis - GO";
+        else if (name === "dono") el("modo-badge").textContent = "Painel do Dono";
+        else el("modo-badge").textContent = "Parceiros";
+      }
+
+      function loadOwnerFields() {
+        const cfg = getCfg();
+        el("cfg-base").value = cfg.base || window.location.href.split("?")[0].split("#")[0];
+        el("cfg-catalogo").value = cfg.catalogo;
+        el("cfg-whatsapp").value = cfg.whatsapp;
+        el("cfg-email").value = cfg.email;
+        el("cfg-token").value = cfg.token;
+        el("cfg-chat").value = cfg.chat;
+        el("cfg-pin").value = cfg.pin;
+      }
+
+      function abrirModalPin() {
+        el("pin-input").value = "";
+        el("pin-status").textContent = "";
+        el("modal-pin").classList.remove("hidden");
+        setTimeout(() => el("pin-input").focus(), 60);
+      }
+
+      function fecharModalPin() {
+        el("modal-pin").classList.add("hidden");
+      }
+
+      // Leitura de parâmetros da URL
+      const params = new URLSearchParams(window.location.search);
+      const ref = (params.get("ref") || params.get("parceiro") || "").trim().toUpperCase();
+      const dono = params.get("dono") === "1";
+
+      if (dono) {
+        showView("parceiro");
+        abrirModalPin();
+      } else if (ref) {
+        showView("cliente");
+        const cfg = getCfg();
+        el("cliente-ref-info").textContent = "Atendimento direcionado • Código: " + ref;
+        const linkCatalogo = cfg.catalogo || cfg.whatsapp || "#";
+        const linkZap = cfg.whatsapp || cfg.catalogo || "#";
+        el("btn-ir-catalogo").href = linkCatalogo;
+        el("btn-falar-gfs").href = linkZap;
+        notificarSilencioso("Acesso de cliente na vitrine GFS\nCódigo do parceiro: " + ref);
+      } else {
+        showView("parceiro");
+      }
+
+      // 5 toques no rodapé para abrir o PIN
+      let taps = 0;
+      let tapTimer = null;
+      el("rodape-gfs").addEventListener("click", () => {
+        taps++;
+        clearTimeout(tapTimer);
+        if (taps >= 5) {
+          taps = 0;
+          abrirModalPin();
+        } else {
+          tapTimer = setTimeout(() => { taps = 0; }, 1400);
+        }
+      });
+
+      el("btn-cancelar-pin").addEventListener("click", fecharModalPin);
+      el("btn-entrar-pin").addEventListener("click", () => {
+        const cfg = getCfg();
+        const digitado = (el("pin-input").value || "").trim();
+        if (digitado === String(cfg.pin || DEFAULT_PIN)) {
+          fecharModalPin();
+          loadOwnerFields();
+          showView("dono");
+          el("cfg-status").textContent = "Acesso liberado.";
+        } else {
+          el("pin-status").textContent = "PIN incorreto. Tente novamente.";
+        }
+      });
+
+      el("btn-voltar-padrao").addEventListener("click", () => showView("parceiro"));
+
+      // Salvar configurações do dono
+      el("btn-salvar-cfg").addEventListener("click", () => {
+        const nextCfg = {
+          base: (el("cfg-base").value || "").trim(),
+          catalogo: (el("cfg-catalogo").value || "").trim(),
+          whatsapp: (el("cfg-whatsapp").value || "").trim(),
+          email: (el("cfg-email").value || "").trim(),
+          token: (el("cfg-token").value || "").trim(),
+          chat: (el("cfg-chat").value || "").trim(),
+          pin: (el("cfg-pin").value || DEFAULT_PIN).trim()
+        };
+        saveCfg(nextCfg);
+        el("cfg-status").textContent = "Configurações salvas neste navegador!";
+      });
+
+      // Gerador de link de parceiro (corrigido com validações e avisos claros)
+      function gerarLink() {
+        const cfg = getCfg();
+        const rawBase = (el("cfg-base").value || cfg.base || window.location.href).trim();
+        const base = rawBase.split("?")[0].split("#")[0];
+        const rawCode = (el("gen-codigo").value || "").trim().toUpperCase().replace(/\s+/g, "");
+
+        if (!rawCode) {
+          el("gen-resultado").value = "";
+          el("cfg-status").textContent = "Digite um código de parceiro (ex.: GFS01) antes de gerar.";
+          el("gen-codigo").focus();
+          return "";
+        }
+
+        if (!base) {
+          el("gen-resultado").value = "";
+          el("cfg-status").textContent = "Preencha a URL base pública (GitHub Pages) primeiro.";
+          el("cfg-base").focus();
+          return "";
+        }
+
+        const out = base + "?ref=" + encodeURIComponent(rawCode);
+        el("gen-resultado").value = out;
+        el("cfg-status").textContent = "Link gerado com sucesso: " + rawCode;
+        return out;
+      }
+
+      el("btn-gerar-link").addEventListener("click", gerarLink);
+
+      el("btn-copiar-link").addEventListener("click", () => {
+        const out = gerarLink();
+        if (!out) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out)
+            .then(() => { el("cfg-status").textContent = "Link copiado para a área de transferência!"; })
+            .catch(() => {
+              el("gen-resultado").select();
+              el("cfg-status").textContent = "Link gerado! Copie manualmente do campo acima.";
+            });
+        } else {
+          el("gen-resultado").select();
+          el("cfg-status").textContent = "Link gerado! Copie manualmente do campo acima.";
+        }
+      });
+
+      // Cadastro de parceiro
+      el("form-parceiro").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = el("p-nome").value.trim();
+        const zap = el("p-zap").value.trim();
+        const cidade = el("p-cidade").value.trim();
+        const canal = el("p-canal").value;
+        const obs = el("p-obs").value.trim();
+
+        const msg =
+          "Novo cadastro de parceiro GFS\n" +
+          "Nome: " + nome + "\n" +
+          "WhatsApp: " + zap + "\n" +
+          "Cidade: " + cidade + "\n" +
+          "Canal: " + canal +
+          (obs ? "\nObs.: " + obs : "");
+
+        el("p-status").textContent = "Enviando cadastro...";
+        notificarSilencioso(msg).then(() => {
+          el("p-status").textContent = "Cadastro enviado com sucesso! Aguarde nossa análise e retorno.";
+          el("form-parceiro").reset();
+          el("p-cidade").value = "Anápolis - GO";
+        });
+      });
+
+      // Manual do Parceiro (PDF / impressão)
+      el("btn-pdf-manual").addEventListener("click", () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
