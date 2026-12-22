@@ -177,15 +177,34 @@ function renderAll(){
  el("lista-campos-dono").querySelectorAll("[data-del-campo]").forEach(b=>b.addEventListener("click",()=>{const x=getCfg();x.campos.splice(+b.dataset.delCampo,1);saveCfg(x);renderAll()}));
 }
 function showView(n){["parceiro","manual","cliente","dono"].forEach(v=>el("view-"+v).classList.toggle("hidden",v!==n));el("modo-badge").textContent=({parceiro:"Parceiros",manual:"Manual PDF",cliente:"Anápolis - GO",dono:"Painel do Dono"})[n]}
-function encodeCfg(c){
+function bytesToB64Url(bytes){let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")}
+function b64UrlToBytes(s){let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const raw=atob(b);return Uint8Array.from(raw,ch=>ch.charCodeAt(0))}
+async function encodeCfg(c){
  const publicCfg=clone(c);
  delete publicCfg.pin; // O PIN administrativo nunca vai dentro do link público do parceiro.
  const bytes=new TextEncoder().encode(JSON.stringify(publicCfg));
- let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));
- return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ // Compacta o conteúdo no próprio navegador; não usa servidor nem arquivo externo.
+ if(typeof CompressionStream!=="undefined"){
+  const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+  const packed=new Uint8Array(await new Response(stream).arrayBuffer());
+  return "z1"+bytesToB64Url(packed);
+ }
+ return "b1"+bytesToB64Url(bytes);
 }
-function decodeCfg(s){
- try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const raw=atob(b),bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));return normalizeCfg(JSON.parse(new TextDecoder().decode(bytes)))}catch(e){return null}
+async function decodeCfg(s){
+ try{
+  if(!s)return null;
+  const mode=s.slice(0,2),payload=s.slice(2);let bytes=b64UrlToBytes(payload);
+  if(mode==="z1"){
+   if(typeof DecompressionStream==="undefined")return null;
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+   bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  }else if(mode!=="b1"){
+   // Compatibilidade com links gerados pela versão anterior, sem prefixo.
+   bytes=b64UrlToBytes(s);
+  }
+  return normalizeCfg(JSON.parse(new TextDecoder().decode(bytes)));
+ }catch(e){return null}
 }
 function bindClientLinks(c,ref){
  const cat=cleanUrl(c.catalogo),zap=cleanUrl(c.whatsapp);
@@ -200,8 +219,10 @@ function closePin(){el("modal-pin").classList.add("hidden")}
 renderAll();
 const params=new URLSearchParams(location.search),ref=(params.get("ref")||params.get("parceiro")||"").trim().toUpperCase(),isOwner=params.get("dono")==="1";
 let linkCfg=null;
-if(ref){linkCfg=decodeCfg(params.get("cfg")||"");if(!linkCfg)linkCfg=getCfg();renderAllForClient(linkCfg);showView("cliente");bindClientLinks(linkCfg,ref)}
-else if(isOwner){showView("parceiro");openPin()}else showView("parceiro");
+if(ref){
+ showView("cliente");
+ (async()=>{linkCfg=await decodeCfg(params.get("cfg")||"");if(!linkCfg)linkCfg=getCfg();renderAllForClient(linkCfg);showView("cliente");bindClientLinks(linkCfg,ref)})();
+}else if(isOwner){showView("parceiro");openPin()}else showView("parceiro");
 function renderAllForClient(c){
  const current=getCfg();saveCfg(c);renderAll();saveCfg(current);
 }
@@ -223,15 +244,16 @@ el("btn-salvar-cfg").addEventListener("click",()=>{
 });
 el("btn-add-atividade").addEventListener("click",()=>{const cat=el("atv-cat").value,nome=el("atv-nome").value.trim(),escopo=el("atv-escopo").value.trim(),comissao=el("atv-comissao").value.trim()||"10%";if(!nome){el("cfg-status").textContent="Informe o nome do serviço/produto/profissão.";return}const c=getCfg();c.atividades.push({cat,icon:"🛠️",nome,escopo,comissao});saveCfg(c);el("atv-nome").value="";el("atv-escopo").value="";el("atv-comissao").value="";renderAll();el("cfg-status").textContent="Item adicionado à categoria "+cat+"."});
 el("btn-add-campo").addEventListener("click",()=>{const rotulo=el("campo-rotulo").value.trim(),valor=el("campo-valor").value.trim();if(!rotulo||!valor){el("cfg-status").textContent="Preencha o nome e o valor do campo.";return}const c=getCfg();c.campos.push({rotulo,valor});saveCfg(c);el("campo-rotulo").value="";el("campo-valor").value="";renderAll();el("cfg-status").textContent="Campo adicionado."});
-function gerarLink(){
+async function gerarLink(){
  const c=getCfg(),base=cleanUrl(el("cfg-base").value||c.base||location.href.split("?")[0].split("#")[0]),code=el("gen-codigo").value.trim().toUpperCase().replace(/\s+/g,"");
  if(!code){el("gen-resultado").value="";el("cfg-status").textContent="Digite o código do parceiro (ex.: GFS01).";el("gen-codigo").focus();return""}
  if(!base){el("cfg-status").textContent="Informe e salve a URL base pública no painel.";return""}
- const u=new URL(base);u.searchParams.set("ref",code);u.searchParams.set("cfg",encodeCfg(c));const out=u.toString();el("gen-resultado").value=out;
- el("cfg-status").textContent="Link individual gerado com as configurações atuais: "+code+". Cada novo link recebe uma cópia atualizada dos dados.";return out;
+ el("cfg-status").textContent="Compactando configurações e gerando link...";
+ const u=new URL(base);u.searchParams.set("ref",code);u.searchParams.set("cfg",await encodeCfg(c));const out=u.toString();el("gen-resultado").value=out;
+ el("cfg-status").textContent="Link individual compacto gerado: "+code+". As configurações continuam incorporadas no próprio link.";return out;
 }
-el("btn-gerar-link").addEventListener("click",gerarLink);
-el("btn-copiar-link").addEventListener("click",()=>{const out=gerarLink();if(!out)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out).then(()=>el("cfg-status").textContent="Link copiado para enviar ao parceiro.").catch(()=>{el("gen-resultado").select();el("cfg-status").textContent="Link gerado. Copie manualmente."})}else{el("gen-resultado").select();el("cfg-status").textContent="Link gerado. Copie manualmente."}});
+el("btn-gerar-link").addEventListener("click",()=>{gerarLink()});
+el("btn-copiar-link").addEventListener("click",async()=>{const out=await gerarLink();if(!out)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out).then(()=>el("cfg-status").textContent="Link compacto copiado para enviar ao parceiro.").catch(()=>{el("gen-resultado").select();el("cfg-status").textContent="Link gerado. Copie manualmente."})}else{el("gen-resultado").select();el("cfg-status").textContent="Link gerado. Copie manualmente."}});
 el("form-parceiro").addEventListener("submit",e=>{
  e.preventDefault();const c=getCfg(),nome=el("p-nome").value.trim(),zap=el("p-zap").value.trim(),cidade=el("p-cidade").value.trim(),canal=el("p-canal").value,obs=el("p-obs").value.trim();
  const subject=encodeURIComponent("Cadastro de parceiro GFS - "+nome),body=encodeURIComponent("Novo cadastro de parceiro GFS\nNome: "+nome+"\nWhatsApp: "+zap+"\nBairro/Cidade: "+cidade+"\nCanal: "+canal+(obs?"\nObservação: "+obs:""));
