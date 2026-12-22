@@ -92,6 +92,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
       <label for="cfg-catalogo">Link do Catálogo WhatsApp Business (cliente)</label><input id="cfg-catalogo" type="url" placeholder="https://wa.me/c/...">
       <label for="cfg-whatsapp">Link direto de Atendimento WhatsApp (cliente)</label><input id="cfg-whatsapp" type="url" placeholder="https://wa.me/5562...">
       <label for="cfg-email">E-mail de contato oficial</label><input id="cfg-email" type="email" placeholder="contato@empresa.com.br">
+      <h3 style="margin-top:18px">Notificações do Bot Telegram</h3>
+      <label for="cfg-telegram-token">Token do bot Telegram</label><input id="cfg-telegram-token" type="password" autocomplete="off" placeholder="Cole aqui o token fornecido pelo BotFather">
+      <label for="cfg-telegram-chat">Chat ID de destino</label><input id="cfg-telegram-chat" type="text" inputmode="text" placeholder="Ex.: 123456789 ou -100...">
+      <p style="font-size:.8rem">Esses dados serão incorporados aos próximos links individuais para permitir o aviso direto ao bot quando o cliente clicar no botão do WhatsApp. Como o envio é feito diretamente pelo navegador, o token poderá ser visto no código/link público. Use um bot exclusivo para essas notificações.</p>
       <label for="cfg-pin">PIN de acesso do painel (padrão inicial: 2026)</label><input id="cfg-pin" type="password" inputmode="numeric" placeholder="Defina seu PIN">
       <button class="btn btn-primary" id="btn-salvar-cfg" type="button">💾 Salvar Configurações</button>
       <p style="font-size:.8rem;margin-top:8px">As configurações ficam guardadas neste navegador e são incorporadas aos próximos links de parceiro gerados aqui. Guarde o link administrativo em local privado: o PIN no HTML não equivale a uma autenticação segura.</p>
@@ -125,7 +129,7 @@ const STORAGE_KEY="gfs_central_parceiros_cfg_v15", DEFAULT_PIN="2026", el=id=>do
 const EMAIL_PADRAO="Esip-telecomunicacaoveloz@outlook.com.br";
 const CATEGORIAS=["Serviços Administrativos","Portaria e Gestão","Serviços Externos","Serviços de Limpeza"];
 const DEFAULT_CFG={
- base:"",catalogo:"",whatsapp:"",email:EMAIL_PADRAO,pin:DEFAULT_PIN,
+ base:"",catalogo:"",whatsapp:"",email:EMAIL_PADRAO,telegramToken:"",telegramChatId:"",pin:DEFAULT_PIN,
  atividades:[
  {cat:"Serviços Administrativos",icon:"🗂️",nome:"Secretária Executiva",escopo:"Secretária Executiva em Anápolis",comissao:"12%"},
  {cat:"Serviços Administrativos",icon:"☎️",nome:"Telefonista",escopo:"Telefonista em Anápolis GO",comissao:"10%"},
@@ -155,7 +159,7 @@ function normalizeCfg(c){
  const x=Object.assign(clone(DEFAULT_CFG),c||{});
  x.atividades=Array.isArray(x.atividades)?x.atividades:clone(DEFAULT_CFG.atividades);
  x.campos=Array.isArray(x.campos)?x.campos:clone(DEFAULT_CFG.campos);
- ["base","catalogo","whatsapp","email","pin"].forEach(k=>{if(typeof x[k]!=="string")x[k]=DEFAULT_CFG[k]});
+ ["base","catalogo","whatsapp","email","telegramToken","telegramChatId","pin"].forEach(k=>{if(typeof x[k]!=="string")x[k]=DEFAULT_CFG[k]||""});
  return x;
 }
 function getCfg(){try{return normalizeCfg(JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")||DEFAULT_CFG)}catch(e){return clone(DEFAULT_CFG)}}
@@ -206,14 +210,22 @@ async function decodeCfg(s){
   return normalizeCfg(JSON.parse(new TextDecoder().decode(bytes)));
  }catch(e){return null}
 }
+function sendTelegramClickNotice(c,ref){
+ const token=String(c.telegramToken||"").trim(),chatId=String(c.telegramChatId||"").trim();
+ if(!token||!chatId||!ref)return;
+ const message="GFS — NOVO CONTATO POR INDICAÇÃO\nParceiro: "+ref+"\nEvento: clique no botão WhatsApp\nOrigem: link individual do parceiro";
+ const url="https://api.telegram.org/bot"+encodeURIComponent(token)+"/sendMessage?chat_id="+encodeURIComponent(chatId)+"&text="+encodeURIComponent(message);
+ // Requisição simples por imagem: não bloqueia a navegação para o WhatsApp nem depende de resposta CORS.
+ const beacon=new Image();beacon.referrerPolicy="no-referrer";beacon.src=url;
+}
 function bindClientLinks(c,ref){
  const cat=cleanUrl(c.catalogo),zap=cleanUrl(c.whatsapp);
  const a=el("btn-ir-catalogo"),b=el("btn-falar-gfs");
  if(cat){a.href=cat;a.target="_blank";a.rel="noopener noreferrer";a.onclick=null}else{a.href="#cliente-status";a.removeAttribute("target");a.onclick=e=>{e.preventDefault();el("cliente-status").textContent="Catálogo ainda não configurado pela GFS."}}
- if(zap){b.href=zap;b.target="_blank";b.rel="noopener noreferrer";b.onclick=null}else{b.href="#cliente-status";b.removeAttribute("target");b.onclick=e=>{e.preventDefault();el("cliente-status").textContent="Atendimento WhatsApp ainda não configurado pela GFS."}}
+ if(zap){b.href=zap;b.target="_blank";b.rel="noopener noreferrer";b.onclick=()=>sendTelegramClickNotice(c,ref)}else{b.href="#cliente-status";b.removeAttribute("target");b.onclick=e=>{e.preventDefault();el("cliente-status").textContent="Atendimento WhatsApp ainda não configurado pela GFS."}}
  el("cliente-ref-info").textContent=ref?"Atendimento direcionado • Código: "+ref:"Atendimento direto GFS";
 }
-function loadOwner(){const c=getCfg();el("cfg-base").value=c.base||location.href.split("?")[0].split("#")[0];el("cfg-catalogo").value=c.catalogo;el("cfg-whatsapp").value=c.whatsapp;el("cfg-email").value=c.email;el("cfg-pin").value=c.pin}
+function loadOwner(){const c=getCfg();el("cfg-base").value=c.base||location.href.split("?")[0].split("#")[0];el("cfg-catalogo").value=c.catalogo;el("cfg-whatsapp").value=c.whatsapp;el("cfg-email").value=c.email;el("cfg-telegram-token").value=c.telegramToken||"";el("cfg-telegram-chat").value=c.telegramChatId||"";el("cfg-pin").value=c.pin}
 function openPin(){el("pin-input").value="";el("pin-status").textContent="";el("modal-pin").classList.remove("hidden");setTimeout(()=>el("pin-input").focus(),50)}
 function closePin(){el("modal-pin").classList.add("hidden")}
 renderAll();
@@ -235,12 +247,13 @@ el("btn-voltar-manual").addEventListener("click",()=>showView("parceiro"));
 el("btn-imprimir-manual").addEventListener("click",()=>window.print());
 el("btn-voltar-padrao").addEventListener("click",()=>showView("parceiro"));
 el("btn-salvar-cfg").addEventListener("click",()=>{
- const c=getCfg(),base=cleanUrl(el("cfg-base").value),cat=cleanUrl(el("cfg-catalogo").value),zap=cleanUrl(el("cfg-whatsapp").value),email=el("cfg-email").value.trim(),pin=el("cfg-pin").value.trim();
+ const c=getCfg(),base=cleanUrl(el("cfg-base").value),cat=cleanUrl(el("cfg-catalogo").value),zap=cleanUrl(el("cfg-whatsapp").value),email=el("cfg-email").value.trim(),telegramToken=el("cfg-telegram-token").value.trim(),telegramChatId=el("cfg-telegram-chat").value.trim(),pin=el("cfg-pin").value.trim();
  if(!base){el("cfg-status").textContent="Informe a URL pública correta da página GFS.";return}
  if(el("cfg-catalogo").value.trim()&&!cat){el("cfg-status").textContent="O link do catálogo não parece válido.";return}
  if(el("cfg-whatsapp").value.trim()&&!zap){el("cfg-status").textContent="O link do WhatsApp não parece válido.";return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el("cfg-status").textContent="Confira o endereço de e-mail.";return}
- Object.assign(c,{base,catalogo:cat,whatsapp:zap,email:email||EMAIL_PADRAO,pin:pin||DEFAULT_PIN});saveCfg(c);renderAll();el("cfg-status").textContent="Configurações salvas neste navegador. Gere os próximos links para incorporar os dados.";
+ if((telegramToken&&!telegramChatId)||(!telegramToken&&telegramChatId)){el("cfg-status").textContent="Preencha o Token e o Chat ID do Telegram juntos, ou deixe os dois vazios.";return}
+ Object.assign(c,{base,catalogo:cat,whatsapp:zap,email:email||EMAIL_PADRAO,telegramToken,telegramChatId,pin:pin||DEFAULT_PIN});saveCfg(c);renderAll();el("cfg-status").textContent="Configurações salvas neste navegador. Gere novamente os links dos parceiros para incorporar os dados do bot.";
 });
 el("btn-add-atividade").addEventListener("click",()=>{const cat=el("atv-cat").value,nome=el("atv-nome").value.trim(),escopo=el("atv-escopo").value.trim(),comissao=el("atv-comissao").value.trim()||"10%";if(!nome){el("cfg-status").textContent="Informe o nome do serviço/produto/profissão.";return}const c=getCfg();c.atividades.push({cat,icon:"🛠️",nome,escopo,comissao});saveCfg(c);el("atv-nome").value="";el("atv-escopo").value="";el("atv-comissao").value="";renderAll();el("cfg-status").textContent="Item adicionado à categoria "+cat+"."});
 el("btn-add-campo").addEventListener("click",()=>{const rotulo=el("campo-rotulo").value.trim(),valor=el("campo-valor").value.trim();if(!rotulo||!valor){el("cfg-status").textContent="Preencha o nome e o valor do campo.";return}const c=getCfg();c.campos.push({rotulo,valor});saveCfg(c);el("campo-rotulo").value="";el("campo-valor").value="";renderAll();el("cfg-status").textContent="Campo adicionado."});
